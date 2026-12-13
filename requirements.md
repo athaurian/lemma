@@ -83,17 +83,17 @@ The site should look and feel like a freshly typeset LaTeX article printed on cr
 
    - Compact, single-row filter bar (pure text/hairline controls, no bulky forms):
 
-     - **Topic** selector (All or specific syllabus topic)
+     - **Topic** selector (All or specific syllabus topic).
 
-     - **Difficulty** toggles (`1 Routine` | `2 Standard` | `3 Challenging`)
+     - **Difficulty** toggles (`1 Routine` | `2 Standard` | `3 Challenging`).
 
-     - **Type** toggles (`Exam` | `Quiz` | `Worksheet` | `Other`, covering textbook exercises, slides, and lecture notes)
+     - **Type** toggles (`Exam` | `Quiz` | `Worksheet` | `Other`, covering textbook exercises, slides, and lecture notes).
 
-     - **Status** filter (`All` | `Unseen` | `Solved` | `Flagged`)
+     - **Status** filter (`All` | `Unseen` | `Solved` | `Flagged`).
 
-     - **Verification** filter (`All` | `Verified Only` | `Unverified Only`)
+     - **Verification** filter (`All` | `Verified Only` | `Unverified Only`).
 
-     - **Deduplicate** checkbox (checked by default in Topic view: collapses `duplicate_of != null` entries while showing a subtle _"Also in 2022 Quiz 3"_ note on the canonical problem)
+     - **Deduplicate** checkbox (checked by default in Topic view: collapses `duplicate_of != null` entries while showing a subtle _"Also in 2022 Quiz 3"_ note on the canonical problem).
 
 4. **Single-Problem Permalink (`/problem/<id>`):**
 
@@ -161,12 +161,12 @@ Keep client JavaScript minimal and dependency-free (vanilla TypeScript modules o
 
        1. `[ILLEGIBLE]` problems (with exact file + page references).
 
-       2. `rubric_typo_suspected` problems.
+       2. `rubric_typo_suspected` problems
 
-       3. `self-derived` (`[Unverified]`) proofs.
+       3. `self-derived` (`[Unverified]`) proofs
 
-       4. `diagram_fallback` raster crops.
+       4. `diagram_fallback` raster crops
 
-       5. `proposed_topics` outside the initial syllabus.
+       5. `proposed_topics` outside the initial syllabus
 
        6. Ignored or failed files from `manifest.json`.
