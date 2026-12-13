@@ -7,7 +7,10 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "check": "astro check"
+    "check": "astro check",
+    "format": "biome format --write .",
+    "lint": "biome lint .",
+    "check:code": "biome check ."
   },
   "dependencies": {
     "@astrojs/markdown-remark": "^7.4.0",

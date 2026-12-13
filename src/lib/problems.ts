@@ -1,40 +1,40 @@
-import { getCollection, type CollectionEntry } from 'astro:content';
-import { unified } from 'unified';
-import remarkParse from 'remark-parse';
-import remarkMath from 'remark-math';
-import remarkGfm from 'remark-gfm';
-import remarkRehype from 'remark-rehype';
-import rehypeKatex from 'rehype-katex';
-import rehypeStringify from 'rehype-stringify';
-import { normalizeDisplayMath } from './display-math';
-import { normalizeLetteredLists } from './lettered-lists';
+import { type CollectionEntry, getCollection } from "astro:content";
+import rehypeKatex from "rehype-katex";
+import rehypeStringify from "rehype-stringify";
+import remarkGfm from "remark-gfm";
+import remarkMath from "remark-math";
+import remarkParse from "remark-parse";
+import remarkRehype from "remark-rehype";
+import { unified } from "unified";
+import { normalizeDisplayMath } from "./display-math";
+import { normalizeLetteredLists } from "./lettered-lists";
 
-export type Problem = CollectionEntry<'problems'>;
-export type Course = 'calc1' | 'dm1';
+export type Problem = CollectionEntry<"problems">;
+export type Course = "calc1" | "dm1";
 
 export const COURSE_NAMES: Record<Course, string> = {
-  calc1: 'Calculus 1',
-  dm1: 'Discrete Mathematics 1',
+  calc1: "Calculus 1",
+  dm1: "Discrete Mathematics 1",
 };
 
-export const TYPE_ORDER = ['uts', 'uas', 'quiz', 'worksheet', 'other'] as const;
+export const TYPE_ORDER = ["uts", "uas", "quiz", "worksheet", "other"] as const;
 
 export function difficultyLabel(d: number): string {
-  return d === 1 ? 'Routine' : d === 2 ? 'Standard' : 'Challenging';
+  return d === 1 ? "Routine" : d === 2 ? "Standard" : "Challenging";
 }
 
 export function assessmentLabel(t: string): string {
   switch (t) {
-    case 'uts':
-      return 'Midterm';
-    case 'uas':
-      return 'Final';
-    case 'quiz':
-      return 'Quiz';
-    case 'worksheet':
-      return 'Worksheet';
+    case "uts":
+      return "Midterm";
+    case "uas":
+      return "Final";
+    case "quiz":
+      return "Quiz";
+    case "worksheet":
+      return "Worksheet";
     default:
-      return 'Other';
+      return "Other";
   }
 }
 
@@ -43,31 +43,31 @@ export function typeLabel(t: string): string {
 }
 
 export function displayTitle(title: string): string {
-  return title.replace(/^UAS\s+/, 'Final exam, ').replace(/^UTS\s+/, 'Midterm exam, ');
+  return title.replace(/^UAS\s+/, "Final exam, ").replace(/^UTS\s+/, "Midterm exam, ");
 }
 
 export function verificationLabel(v: string): string {
   switch (v) {
-    case 'rubric-verified':
-      return 'Rubric verified';
-    case 'computed-verified':
-      return 'Computed check';
+    case "rubric-verified":
+      return "Rubric verified";
+    case "computed-verified":
+      return "Computed check";
     default:
-      return 'Self-derived';
+      return "Self-derived";
   }
 }
 
 export function languageLabel(v: string): string {
-  return v === 'id' ? 'Indonesian' : v === 'en' ? 'English' : 'Mixed';
+  return v === "id" ? "Indonesian" : v === "en" ? "English" : "Mixed";
 }
 
 const problemCache = new Map<string, Problem[]>();
 
 export async function getProblems(course?: Course): Promise<Problem[]> {
-  const key = course ?? 'all';
+  const key = course ?? "all";
   const cached = problemCache.get(key);
   if (cached) return cached;
-  const all = await getCollection('problems');
+  const all = await getCollection("problems");
   const filtered = course ? all.filter((p) => p.data.course === course) : all;
   filtered.sort(
     (a, b) =>
@@ -113,12 +113,16 @@ export function groupPapers(problems: Problem[]): Paper[] {
   }
   const papers = [...map.values()];
   for (const paper of papers) {
-    paper.problems.sort((a, b) => a.data.question_number - b.data.question_number || a.data.id.localeCompare(b.data.id));
+    paper.problems.sort(
+      (a, b) =>
+        a.data.question_number - b.data.question_number || a.data.id.localeCompare(b.data.id),
+    );
   }
   return papers.sort(
     (a, b) =>
       b.academicYear.localeCompare(a.academicYear) ||
-      TYPE_ORDER.indexOf(a.type as (typeof TYPE_ORDER)[number]) - TYPE_ORDER.indexOf(b.type as (typeof TYPE_ORDER)[number]) ||
+      TYPE_ORDER.indexOf(a.type as (typeof TYPE_ORDER)[number]) -
+        TYPE_ORDER.indexOf(b.type as (typeof TYPE_ORDER)[number]) ||
       a.title.localeCompare(b.title),
   );
 }
@@ -133,10 +137,10 @@ export function groupByYearTerm(papers: Paper[]): Map<string, Paper[]> {
   }
   return new Map(
     [...groups.entries()].sort((a, b) => {
-      const ay = a[0]?.split('\u0000')[0] ?? '';
-      const by = b[0]?.split('\u0000')[0] ?? '';
-      if (ay === 'Unknown') return 1;
-      if (by === 'Unknown') return -1;
+      const ay = a[0]?.split("\u0000")[0] ?? "";
+      const by = b[0]?.split("\u0000")[0] ?? "";
+      if (ay === "Unknown") return 1;
+      if (by === "Unknown") return -1;
       return by.localeCompare(ay);
     }),
   );
@@ -150,27 +154,34 @@ export interface Sections {
 }
 
 export function splitSections(body: string): Sections {
-  const out: Sections = { problem: '', hint: '', solution: '', rubric: '' };
+  const out: Sections = { problem: "", hint: "", solution: "", rubric: "" };
   const re = /^##\s+(.+)$/gm;
   const heads: { title: string; start: number; end: number }[] = [];
-  let m: RegExpExecArray | null;
-  while ((m = re.exec(body)) !== null) heads.push({ title: (m[1] ?? '').trim(), start: m.index ?? 0, end: (m.index ?? 0) + m[0].length });
+  let m: RegExpExecArray | null = re.exec(body);
+  while (m !== null) {
+    heads.push({
+      title: (m[1] ?? "").trim(),
+      start: m.index ?? 0,
+      end: (m.index ?? 0) + m[0].length,
+    });
+    m = re.exec(body);
+  }
   for (let i = 0; i < heads.length; i += 1) {
     const head = heads[i];
     if (!head) continue;
     const next = heads[i + 1];
     const content = body.slice(head.end, next ? next.start : body.length).trim();
     const key = head.title.toLowerCase();
-    if (key === 'problem') out.problem = content;
-    else if (key === 'hint') out.hint = content;
-    else if (key === 'solution') out.solution = content;
-    else if (key === 'rubric notes') out.rubric = content;
+    if (key === "problem") out.problem = content;
+    else if (key === "hint") out.hint = content;
+    else if (key === "solution") out.solution = content;
+    else if (key === "rubric notes") out.rubric = content;
   }
   return out;
 }
 
 interface HastElement {
-  type: 'element';
+  type: "element";
   tagName: string;
   children: HastNode[];
 }
@@ -182,7 +193,7 @@ interface HastNode {
 }
 
 interface HastRoot {
-  type: 'root';
+  type: "root";
   children: HastNode[];
 }
 
@@ -191,10 +202,10 @@ interface HastRoot {
 // so its content renders without the marker.
 function unwrapLeadingQuestionNumber() {
   return (tree: HastRoot) => {
-    const first = tree.children.find((child) => child.type === 'element');
-    if (!first || first.tagName !== 'ol' || !first.children) return;
+    const first = tree.children.find((child) => child.type === "element");
+    if (!first || first.tagName !== "ol" || !first.children) return;
     const items = first.children.filter(
-      (child): child is HastElement => child.type === 'element' && child.tagName === 'li',
+      (child): child is HastElement => child.type === "element" && child.tagName === "li",
     );
     if (items.length !== 1) return;
     const item = items[0];
@@ -205,22 +216,21 @@ function unwrapLeadingQuestionNumber() {
 }
 
 function createProcessor(unwrapQuestionNumber = false) {
-  const pipeline = unified()
-    .use(remarkParse)
-    .use(remarkMath)
-    .use(remarkGfm)
-    .use(remarkRehype);
+  const pipeline = unified().use(remarkParse).use(remarkMath).use(remarkGfm).use(remarkRehype);
   if (unwrapQuestionNumber) pipeline.use(unwrapLeadingQuestionNumber);
   return pipeline
-    .use(rehypeKatex, { throwOnError: true, strict: 'error' } as const)
+    .use(rehypeKatex, { throwOnError: true, strict: "error" } as const)
     .use(rehypeStringify);
 }
 
 const processor = createProcessor();
 const statementProcessor = createProcessor(true);
 
-export async function renderMd(markdown: string, options: { unwrapQuestionNumber?: boolean } = {}): Promise<string> {
-  if (!markdown.trim()) return '';
+export async function renderMd(
+  markdown: string,
+  options: { unwrapQuestionNumber?: boolean } = {},
+): Promise<string> {
+  if (!markdown.trim()) return "";
   const active = options.unwrapQuestionNumber ? statementProcessor : processor;
   const rendered = await active.process(normalizeLetteredLists(normalizeDisplayMath(markdown)));
   return String(rendered);
@@ -229,7 +239,7 @@ export async function renderMd(markdown: string, options: { unwrapQuestionNumber
 // Cached excerpts are verbatim PDF text, not authored Markdown. Escape the
 // characters Markdown and KaTeX would otherwise interpret.
 function escapeExcerpt(text: string): string {
-  return text.replace(/([\\`*_{}[\]()#+\-.!|>$~^])/g, '\\$1');
+  return text.replace(/([\\`*_{}[\]()#+\-.!|>$~^])/g, "\\$1");
 }
 
 export interface CourseIndexEntry {
@@ -327,13 +337,19 @@ export interface ProblemPayload {
 
 export async function problemPayload(problem: Problem): Promise<ProblemPayload> {
   const d = problem.data;
-  const sections = splitSections(problem.body ?? '');
+  const sections = splitSections(problem.body ?? "");
   const [statement, hint, solution, rubric, choices, references] = await Promise.all([
     renderMd(sections.problem, { unwrapQuestionNumber: true }),
     renderMd(sections.hint),
     renderMd(sections.solution),
     renderMd(sections.rubric),
-    Promise.all(d.choices.map(async (choice) => ({ key: choice.key, html: await renderMd(choice.text), source: choice.text }))),
+    Promise.all(
+      d.choices.map(async (choice) => ({
+        key: choice.key,
+        html: await renderMd(choice.text),
+        source: choice.text,
+      })),
+    ),
     Promise.all(
       d.references.map(async (reference) => ({
         kind: reference.kind,
@@ -342,7 +358,7 @@ export async function problemPayload(problem: Problem): Promise<ProblemPayload> 
         source: reference.source,
         page: reference.page,
         excerpt: reference.excerpt,
-        excerptHtml: reference.excerpt ? await renderMd(escapeExcerpt(reference.excerpt)) : '',
+        excerptHtml: reference.excerpt ? await renderMd(escapeExcerpt(reference.excerpt)) : "",
       })),
     ),
   ]);

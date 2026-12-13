@@ -1,9 +1,4 @@
-import {
-  clearProgress,
-  importState,
-  serializeState,
-  statusOf,
-} from './state';
+import { clearProgress, importState, serializeState, statusOf } from "./state";
 
 interface RandomEntry {
   id: string;
@@ -23,21 +18,23 @@ function qa<T extends Element>(selector: string, root: ParentNode = document): T
 function toggleOverlay(id: string, open?: boolean): void {
   const element = document.getElementById(id);
   if (!element) return;
-  const next = open ?? !element.classList.contains('open');
-  element.classList.toggle('open', next);
+  const next = open ?? !element.classList.contains("open");
+  element.classList.toggle("open", next);
   if (next) {
-    const focusable = q<HTMLElement>('button, a, textarea, input', element);
+    const focusable = q<HTMLElement>("button, a, textarea, input", element);
     focusable?.focus();
   }
 }
 
 function closeOverlays(): void {
-  qa('.overlay.open').forEach((overlay) => overlay.classList.remove('open'));
+  qa(".overlay.open").forEach((overlay) => {
+    overlay.classList.remove("open");
+  });
 }
 
 let toastTimer: number | undefined;
 function toast(message: string): void {
-  const element = document.getElementById('toast');
+  const element = document.getElementById("toast");
   if (!element) return;
   element.textContent = message;
   element.hidden = false;
@@ -50,7 +47,7 @@ function toast(message: string): void {
 async function randomUnsolved(): Promise<void> {
   const course = document.body.dataset.course;
   if (!course) {
-    toast('Open a course to use random.');
+    toast("Open a course to use random.");
     return;
   }
   let entries = randomCache.get(course);
@@ -62,13 +59,13 @@ async function randomUnsolved(): Promise<void> {
       entries = data.problems;
       randomCache.set(course, entries);
     } catch {
-      toast('The question index could not be loaded.');
+      toast("The question index could not be loaded.");
       return;
     }
   }
-  const candidates = entries.filter((entry) => !entry.duplicate && statusOf(entry.id) !== 'solved');
+  const candidates = entries.filter((entry) => !entry.duplicate && statusOf(entry.id) !== "solved");
   if (!candidates.length) {
-    toast('No unsolved questions match this course.');
+    toast("No unsolved questions match this course.");
     return;
   }
   const pick = candidates[Math.floor(Math.random() * candidates.length)];
@@ -76,61 +73,61 @@ async function randomUnsolved(): Promise<void> {
 }
 
 function syncProgressArea(): void {
-  const area = q<HTMLTextAreaElement>('#progress-area');
+  const area = q<HTMLTextAreaElement>("#progress-area");
   if (area) area.value = serializeState();
 }
 
 function initGlobalActions(): void {
-  document.addEventListener('click', (event) => {
-    const target = (event.target as HTMLElement).closest('[data-action]') as HTMLElement | null;
+  document.addEventListener("click", (event) => {
+    const target = (event.target as HTMLElement).closest("[data-action]") as HTMLElement | null;
     if (!target) return;
     switch (target.dataset.action) {
-      case 'random':
+      case "random":
         void randomUnsolved();
         break;
-      case 'shortcuts':
-        toggleOverlay('shortcut-overlay');
+      case "shortcuts":
+        toggleOverlay("shortcut-overlay");
         break;
-      case 'close-shortcuts':
+      case "close-shortcuts":
         closeOverlays();
         break;
-      case 'progress':
+      case "progress":
         syncProgressArea();
-        toggleOverlay('progress-overlay');
+        toggleOverlay("progress-overlay");
         break;
-      case 'progress-close':
+      case "progress-close":
         closeOverlays();
         break;
-      case 'progress-export': {
-        const blob = new Blob([serializeState()], { type: 'application/json' });
-        const link = document.createElement('a');
+      case "progress-export": {
+        const blob = new Blob([serializeState()], { type: "application/json" });
+        const link = document.createElement("a");
         link.href = URL.createObjectURL(blob);
-        link.download = 'math_archive_state.json';
+        link.download = "math_archive_state.json";
         link.click();
         URL.revokeObjectURL(link.href);
         break;
       }
-      case 'progress-import': {
-        const area = q<HTMLTextAreaElement>('#progress-area');
+      case "progress-import": {
+        const area = q<HTMLTextAreaElement>("#progress-area");
         let parsed: unknown;
         try {
-          parsed = JSON.parse(area?.value ?? '{}');
+          parsed = JSON.parse(area?.value ?? "{}");
         } catch {
-          toast('Import failed: the text is not valid JSON.');
+          toast("Import failed: the text is not valid JSON.");
           break;
         }
         if (!importState(parsed)) {
-          toast('Import failed: unrecognized progress format.');
+          toast("Import failed: unrecognized progress format.");
           break;
         }
         syncProgressArea();
-        toast('Progress imported.');
+        toast("Progress imported.");
         break;
       }
-      case 'progress-clear':
+      case "progress-clear":
         clearProgress();
         syncProgressArea();
-        toast('Progress cleared.');
+        toast("Progress cleared.");
         break;
       default:
         break;
@@ -139,15 +136,19 @@ function initGlobalActions(): void {
 }
 
 function initKeyboard(): void {
-  document.addEventListener('keydown', (event) => {
+  document.addEventListener("keydown", (event) => {
     if (event.ctrlKey || event.metaKey || event.altKey) return;
     const target = event.target instanceof HTMLElement ? event.target : document.activeElement;
-    if (target instanceof HTMLElement && target.closest('input, textarea, select, [contenteditable="true"]')) return;
-    if (event.key === '?') {
-      toggleOverlay('shortcut-overlay');
-    } else if (event.key === 'x') {
+    if (
+      target instanceof HTMLElement &&
+      target.closest('input, textarea, select, [contenteditable="true"]')
+    )
+      return;
+    if (event.key === "?") {
+      toggleOverlay("shortcut-overlay");
+    } else if (event.key === "x") {
       void randomUnsolved();
-    } else if (event.key === 'Escape') {
+    } else if (event.key === "Escape") {
       closeOverlays();
     } else {
       return;

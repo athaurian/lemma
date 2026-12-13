@@ -1,34 +1,34 @@
 @font-face {
-  font-family: 'Latin Modern Roman';
-  src: url('/fonts/lmroman10-regular.woff2') format('woff2');
+  font-family: "Latin Modern Roman";
+  src: url("/fonts/lmroman10-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Latin Modern Roman';
-  src: url('/fonts/lmroman10-bold.woff2') format('woff2');
+  font-family: "Latin Modern Roman";
+  src: url("/fonts/lmroman10-bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Latin Modern Roman';
-  src: url('/fonts/lmroman10-italic.woff2') format('woff2');
+  font-family: "Latin Modern Roman";
+  src: url("/fonts/lmroman10-italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Latin Modern Roman';
-  src: url('/fonts/lmroman10-bolditalic.woff2') format('woff2');
+  font-family: "Latin Modern Roman";
+  src: url("/fonts/lmroman10-bolditalic.woff2") format("woff2");
   font-weight: 700;
   font-style: italic;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Latin Modern Mono';
-  src: url('/fonts/lmmono10-regular.woff2') format('woff2');
+  font-family: "Latin Modern Mono";
+  src: url("/fonts/lmmono10-regular.woff2") format("woff2");
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -41,8 +41,8 @@
   --hair: #c9c9c9;
   --measure: 68ch;
   --sidebar: 18rem;
-  --serif: 'Latin Modern Roman', 'Computer Modern Serif', Georgia, serif;
-  --mono: 'Latin Modern Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --serif: "Latin Modern Roman", "Computer Modern Serif", Georgia, serif;
+  --mono: "Latin Modern Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 * {
@@ -360,12 +360,12 @@ hr {
   text-decoration: underline;
 }
 
-.topic-option[aria-pressed='true'] {
+.topic-option[aria-pressed="true"] {
   background: var(--ink);
   color: var(--bg);
 }
 
-.topic-option[aria-pressed='true'] .topic-count {
+.topic-option[aria-pressed="true"] .topic-count {
   color: var(--bg);
 }
 
@@ -498,8 +498,8 @@ hr {
   flex: none;
 }
 
-.info-button[data-attention='true']::after {
-  content: '';
+.info-button[data-attention="true"]::after {
+  content: "";
   position: absolute;
   top: 0.25rem;
   right: 0.25rem;
@@ -902,19 +902,19 @@ hr {
   border-bottom-color: var(--ink);
 }
 
-.question-actions button[aria-expanded='true'] {
+.question-actions button[aria-expanded="true"] {
   color: var(--ink);
   border-bottom-style: solid;
 }
 
-.question-actions button[data-state='on'] {
+.question-actions button[data-state="on"] {
   background: var(--ink);
   color: var(--bg);
   border-bottom: 0;
   padding: 0 0.35rem;
 }
 
-.question-actions button[data-copied='true'] {
+.question-actions button[data-copied="true"] {
   color: var(--ink);
   border-bottom-color: var(--ink);
 }
@@ -1361,12 +1361,12 @@ hr {
 }
 
 /* The same fallback applies at any width when the user agent is mobile. */
-html[data-mobile-device='true'] .desktop-only {
+html[data-mobile-device="true"] .desktop-only {
   display: grid;
 }
 
-html[data-mobile-device='true'] .site-head,
-html[data-mobile-device='true'] main.page {
+html[data-mobile-device="true"] .site-head,
+html[data-mobile-device="true"] main.page {
   display: none;
 }
 
