@@ -1,0 +1,202 @@
+---
+import Base from '../layouts/Base.astro';
+import auditJson from '../data/audit.json';
+
+interface AuditProblem {
+  id: string;
+  note?: string | null;
+  markers?: string[];
+}
+interface AuditFile {
+  path: string;
+  reason?: string;
+  course?: string;
+}
+interface AuditUnit {
+  unit_id: string;
+  status?: string;
+  notes?: string;
+}
+interface AuditDuplicate {
+  id: string;
+  duplicate_of: string;
+}
+interface AuditData {
+  generated_at: string;
+  stats: {
+    source_files: number;
+    units_total: number;
+    units_in_scope: number;
+    units_done: number;
+    problems_total: number;
+    verification: Record<string, number>;
+    diagrams: Record<string, number>;
+  };
+  illegible: AuditProblem[];
+  rubric_typo: AuditProblem[];
+  self_derived: AuditProblem[];
+  diagram_fallback: AuditProblem[];
+  proposed_topics: { id: string; topics: string[] }[];
+  ignored_files: AuditFile[];
+  failed_units: AuditUnit[];
+  duplicates: AuditDuplicate[];
+}
+
+const audit = auditJson as unknown as AuditData;
+const stats = audit.stats;
+
+function problemList(items: AuditProblem[]) {
+  return items;
+}
+---
+
+<Base title="Audit - Lemma" wide>
+  <h1 class="page-title">Audit</h1>
+  <p class="page-sub">Pipeline diagnostics and items that need a manual check. Generated {audit.generated_at}.</p>
+
+  <div class="stat-grid">
+    <div class="stat"><span>Source files indexed</span><strong>{stats.source_files}</strong></div>
+    <div class="stat"><span>Units total</span><strong>{stats.units_total}</strong></div>
+    <div class="stat"><span>Units in scope</span><strong>{stats.units_in_scope}</strong></div>
+    <div class="stat"><span>Units done</span><strong>{stats.units_done}</strong></div>
+    <div class="stat"><span>Problems</span><strong>{stats.problems_total}</strong></div>
+    <div class="stat"><span>Rubric-verified</span><strong>{stats.verification['rubric-verified'] ?? 0}</strong></div>
+    <div class="stat"><span>Computed-verified</span><strong>{stats.verification['computed-verified'] ?? 0}</strong></div>
+    <div class="stat"><span>Self-derived</span><strong>{stats.verification['self-derived'] ?? 0}</strong></div>
+    <div class="stat"><span>Vector diagrams</span><strong>{stats.diagrams.svg ?? 0}</strong></div>
+    <div class="stat"><span>Raster fallback diagrams</span><strong>{stats.diagrams.fallback ?? 0}</strong></div>
+  </div>
+
+  <section class="audit-section">
+    <h2>Needs Manual Check: Illegible Problems</h2>
+    {problemList(audit.illegible).length === 0 && <p class="audit-empty">None.</p>}
+    {audit.illegible.length > 0 && (
+      <table class="audit-table">
+        <thead><tr><th>Problem</th><th>Note</th></tr></thead>
+        <tbody>
+          {audit.illegible.map((item) => (
+            <tr>
+              <td><a href={`/problem/${item.id}`}>{item.id}</a></td>
+              <td>
+                {item.markers?.length ? (
+                  <ul class="audit-markers">
+                    {item.markers.map((marker) => (
+                      <li>{marker}</li>
+                    ))}
+                  </ul>
+                ) : (
+                  (item.note ?? '')
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+  </section>
+
+  <section class="audit-section">
+    <h2>Needs Manual Check: Rubric Typos Suspected</h2>
+    {audit.rubric_typo.length === 0 && <p class="audit-empty">None.</p>}
+    {audit.rubric_typo.length > 0 && (
+      <table class="audit-table">
+        <thead><tr><th>Problem</th><th>Note</th></tr></thead>
+        <tbody>
+          {audit.rubric_typo.map((item) => (
+            <tr><td><a href={`/problem/${item.id}`}>{item.id}</a></td><td>{item.note ?? ''}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+  </section>
+
+  <section class="audit-section">
+    <h2>Self-Derived (Unverified) Proofs</h2>
+    {audit.self_derived.length === 0 && <p class="audit-empty">None.</p>}
+    {audit.self_derived.length > 0 && (
+      <table class="audit-table">
+        <thead><tr><th>Problem</th></tr></thead>
+        <tbody>
+          {audit.self_derived.map((item) => (
+            <tr><td><a href={`/problem/${item.id}`}>{item.id}</a></td></tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+  </section>
+
+  <section class="audit-section">
+    <h2>Diagram Fallback Raster Crops</h2>
+    {audit.diagram_fallback.length === 0 && <p class="audit-empty">None.</p>}
+    {audit.diagram_fallback.length > 0 && (
+      <table class="audit-table">
+        <thead><tr><th>Problem</th><th>Note</th></tr></thead>
+        <tbody>
+          {audit.diagram_fallback.map((item) => (
+            <tr><td><a href={`/problem/${item.id}`}>{item.id}</a></td><td>{item.note ?? ''}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+  </section>
+
+  <section class="audit-section">
+    <h2>Proposed Topics Outside the Syllabus</h2>
+    {audit.proposed_topics.length === 0 && <p class="audit-empty">None.</p>}
+    {audit.proposed_topics.length > 0 && (
+      <table class="audit-table">
+        <thead><tr><th>Problem</th><th>Proposed</th></tr></thead>
+        <tbody>
+          {audit.proposed_topics.map((item) => (
+            <tr><td><a href={`/problem/${item.id}`}>{item.id}</a></td><td>{item.topics.join(', ')}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+  </section>
+
+  <section class="audit-section">
+    <h2>Duplicates</h2>
+    {audit.duplicates.length === 0 && <p class="audit-empty">None.</p>}
+    {audit.duplicates.length > 0 && (
+      <table class="audit-table">
+        <thead><tr><th>Problem</th><th>Duplicate of</th></tr></thead>
+        <tbody>
+          {audit.duplicates.map((item) => (
+            <tr><td><a href={`/problem/${item.id}`}>{item.id}</a></td><td><a href={`/problem/${item.duplicate_of}`}>{item.duplicate_of}</a></td></tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+  </section>
+
+  <section class="audit-section">
+    <h2>Failed or Partial Units</h2>
+    {audit.failed_units.length === 0 && <p class="audit-empty">None.</p>}
+    {audit.failed_units.length > 0 && (
+      <table class="audit-table">
+        <thead><tr><th>Unit</th><th>Status</th><th>Notes</th></tr></thead>
+        <tbody>
+          {audit.failed_units.map((item) => (
+            <tr><td class="mono">{item.unit_id}</td><td>{item.status ?? ''}</td><td>{item.notes ?? ''}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+  </section>
+
+  <section class="audit-section">
+    <h2>Ignored Archive Files</h2>
+    {audit.ignored_files.length === 0 && <p class="audit-empty">None.</p>}
+    {audit.ignored_files.length > 0 && (
+      <table class="audit-table">
+        <thead><tr><th>Path</th><th>Reason</th></tr></thead>
+        <tbody>
+          {audit.ignored_files.map((item) => (
+            <tr><td class="mono">{item.path}</td><td>{item.reason ?? ''}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    )}
+  </section>
+</Base>

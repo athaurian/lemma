@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+import { ArrowRight, BookOpen } from '@lucide/astro';
+import { COURSE_NAMES, getProblems, type Course } from '../lib/problems';
+
+const courses: Course[] = ['calc1', 'dm1'];
+const counts = new Map<Course, number>();
+for (const course of courses) counts.set(course, (await getProblems(course)).length);
+---
+
+<Base title="Lemma - Math archive">
+  <header class="home-head">
+    <h1 class="page-title">Past-paper archive</h1>
+    <p class="page-sub">Calculus 1 and Discrete Mathematics 1, post-midterm material, typeset with verified solutions.</p>
+  </header>
+
+  <div class="course-grid">
+    {courses.map((course) => (
+      <section class="course-card">
+        <h2>{COURSE_NAMES[course]}</h2>
+        <p class="course-count">{counts.get(course) ?? 0} questions</p>
+        <div class="course-actions">
+          <a class="primary-link" href={`/${course}`}><span>Open question browser</span><ArrowRight class="icon" /></a>
+          <a href={`/${course}/papers`}><BookOpen class="icon" /><span>Papers</span></a>
+        </div>
+      </section>
+    ))}
+  </div>
+</Base>

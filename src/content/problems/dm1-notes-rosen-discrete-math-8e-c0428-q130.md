@@ -1,0 +1,35 @@
+---
+id: "dm1-notes-rosen-discrete-math-8e-c0428-q130"
+course: "dm1"
+academic_year: "Unknown"
+term: "Unknown"
+assessment_type: "other"
+assessment_title: "Rosen, Discrete Mathematics and Its Applications, 8th ed. - Section 6.3 - Permutations and Combinations"
+paper_slug: "dm1-notes-rosen-discrete-math-8e-c0428"
+question_number: 3
+question_label: "6.3 Exercise 3"
+points: null
+language: "en"
+topics:
+  - "permutations-and-combinations"
+difficulty: 1
+question_format: "open"
+verification: "computed-verified"
+verification_script: "pipeline/verify/dm1-notes-rosen-discrete-math-8e-c0428-q130.py"
+source_files:
+  - "/home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf (p. 458)"
+rubric_files: []
+has_diagram: false
+---
+
+## Problem
+
+How many permutations of $\{a, b, c, d, e, f, g\}$ end with $a$?
+
+## Hint
+
+Fix $a$ at the end and permute the other six elements.
+
+## Solution
+
+The last element is fixed as $a$, so the first six can be any permutation of the remaining six letters: $6! = \boxed{720}$.

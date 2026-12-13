@@ -1,0 +1,86 @@
+---
+id: dm1-postclass-quiz-07-ab-q09
+course: dm1
+academic_year: 2026/2027
+term: Odd
+assessment_type: quiz
+assessment_title: Post-Class Quiz 07 – Soal B (Discrete Mathematics 1)
+paper_slug: dm1-postclass-quiz-07-b
+question_number: 3
+question_label: 3B
+points: 30
+language: id
+topics:
+- sets
+difficulty: 2
+question_format: open
+verification: rubric-verified
+source_files:
+- md_01/quizzes/postcq_07_ab_solusi.pdf (p. 3)
+rubric_files:
+- md_01/quizzes/postcq_07_ab_solusi.pdf (p. 3)
+has_diagram: true
+has_illegible: false
+audit_notes:
+- 'Rubric-only unit: the statement was recovered from the solution PDF, which restates it. No separate problem sheet exists in the archive.'
+- Academic year and term inferred from the printed date (27 November 2026) and the archive filename.
+- The solution's Venn diagram (M only / both / IK only) is reproduced as a TikZ figure from the numbers printed in the source.
+duplicate_of: null
+also_appeared_in:
+- dm1-postclass-quiz-07-ab-q03
+---
+
+## Problem
+
+3. [30 poin] Tipe B. Dalam sebuah kelas yang terdiri atas 60 mahasiswa, diketahui bahwa:
+
+- 30 mahasiswa mengambil mata kuliah Matematika.
+- 25 mahasiswa mengambil mata kuliah Ilmu Komputer.
+- 15 mahasiswa mengambil kedua mata kuliah tersebut.
+
+Jawab pertanyaan berikut ini, hitung sampai angka akhir!
+
+a. Banyak mahasiswa yang mengambil minimal salah satu dari kedua mata kuliah tersebut
+
+b. Banyak mahasiswa yang tidak mengambil kedua mata kuliah tersebut.
+
+c. Banyak mahasiswa yang hanya mengambil tepat satu dari kedua mata kuliah tersebut.
+
+## Hint
+
+Use inclusion-exclusion for the union. For "neither", take the complement of the union inside the 60-student universe. For "exactly one", subtract the intersection from the union.
+
+## Solution
+
+**Part a.** Let $M$ be the set of students taking Matematika and $IK$ the set taking Ilmu Komputer, with $|M| = 30$, $|IK| = 25$, $|M \cap IK| = 15$, and $|U| = 60$. By inclusion-exclusion,
+
+$$|M \cup IK| = |M| + |IK| - |M \cap IK| = 30 + 25 - 15 = \boxed{40}.$$
+
+**Part b.** The students taking neither course form the complement of $M \cup IK$:
+
+$$\left|\overline{M \cup IK}\right| = |U| - |M \cup IK| = 60 - 40 = \boxed{20}.$$
+
+**Part c.** The students taking exactly one course are those in the union but not in the intersection:
+
+$$|M \cup IK| - |M \cap IK| = 40 - 15 = \boxed{25}.$$
+
+The Venn diagram confirms this: $30 - 15 = 15$ students take only Matematika, $15$ take both, and $25 - 15 = 10$ take only Ilmu Komputer, so $15 + 10 = 25$ take exactly one.
+
+![Venn diagram for Tipe B with M only 15, both 15, and IK only 10](/diagrams/dm1-postclass-quiz-07-ab-q09-fig1.svg)
+
+## Rubric Notes
+
+Point weights printed in the source: 30 points, split across three sub-questions (a, b, c) with a maximum of 10 points each (shared by Tipe A and Tipe B).
+
+Official answers for Tipe B (verbatim from the solution PDF, math in KaTeX):
+- a. $30 + 25 - 15 = 40$, karena $|M \cup IK| = |M| + |IK| - |M \cap IK|$
+- b. $60 - 40 = 20$, karena $\left|\overline{M \cup IK}\right| = |\text{semesta}| - |M \cup IK|$
+- c. $40 - 15 = 25$, karena sama dengan $|M \cup IK| - |M \cap IK|$
+
+The official solution also prints the Venn diagram values 15, 15, 10 for Tipe B.
+
+Rubrik Penilaian A dan B, untuk setiap sub soal (verbatim):
+- jawaban angka benar dengan penjelasan (bisa berupa diagram venn): 10
+- jawaban angka benar tanpa penjelasan: 7
+- jawaban angka salah dengan penjelasan: 3
+- jawaban angka salah tanpa penjelasan: 1

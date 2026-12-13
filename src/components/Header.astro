@@ -1,0 +1,15 @@
+---
+import { ChartNoAxesColumn, FileCheck2, Keyboard, Shuffle } from '@lucide/astro';
+---
+
+<header class="site-head">
+  <div class="head-inner">
+    <a class="brand" href="/">Lemma</a>
+    <nav class="utilities" aria-label="Utilities">
+      <button type="button" data-action="random"><Shuffle class="icon" /><span>Random</span></button>
+      <button type="button" data-action="progress"><ChartNoAxesColumn class="icon" /><span>Progress</span></button>
+      <a href="/audit"><FileCheck2 class="icon" /><span>Audit</span></a>
+      <button type="button" data-action="shortcuts"><Keyboard class="icon" /><span>Shortcuts</span></button>
+    </nav>
+  </div>
+</header>

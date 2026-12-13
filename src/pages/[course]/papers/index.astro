@@ -1,0 +1,45 @@
+---
+import Base from '../../../layouts/Base.astro';
+import { COURSE_NAMES, displayTitle, getProblems, groupPapers, type Course } from '../../../lib/problems';
+
+export function getStaticPaths() {
+  return [{ params: { course: 'calc1' } }, { params: { course: 'dm1' } }];
+}
+
+const course = Astro.params.course as Course;
+const problems = await getProblems(course);
+const papers = groupPapers(problems);
+---
+
+<Base title={`${COURSE_NAMES[course]} - Papers`} {course}>
+  <p class="breadcrumb"><a href={`/${course}`}>Question browser</a></p>
+  <h1 class="page-title">Papers</h1>
+  <p class="page-sub">{papers.length} papers, {problems.length} questions.</p>
+
+  {papers.length === 0 && <p class="empty-state">No papers have been transcribed yet.</p>}
+
+  {papers.length > 0 && (
+    <table class="paper-table">
+      <thead>
+        <tr>
+          <th scope="col">Paper</th>
+          <th scope="col">Year</th>
+          <th scope="col">Term</th>
+          <th scope="col">Questions</th>
+        </tr>
+      </thead>
+      <tbody>
+        {papers.map((paper) => (
+          <tr>
+            <td class="paper-title"><a href={`/paper/${paper.slug}`}>{displayTitle(paper.title)}</a></td>
+            <td class="paper-meta">{paper.academicYear === 'Unknown' ? 'Year unknown' : paper.academicYear}</td>
+            <td class="paper-meta">{paper.term === 'Unknown' ? 'Unknown' : paper.term}</td>
+            <td class="paper-count">
+              {paper.problems.length} questions{paper.points !== null ? `, ${paper.points} points` : ''}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  )}
+</Base>

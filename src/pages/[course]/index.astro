@@ -1,0 +1,24 @@
+---
+import Base from '../../layouts/Base.astro';
+import QuestionBrowser from '../../components/QuestionBrowser.astro';
+import taxonomy from '../../../pipeline/taxonomy.json';
+import { COURSE_NAMES, getProblems, type Course } from '../../lib/problems';
+
+export function getStaticPaths() {
+  return [{ params: { course: 'calc1' } }, { params: { course: 'dm1' } }];
+}
+
+const course = Astro.params.course as Course;
+const problems = await getProblems(course);
+const topics = taxonomy.courses[course].topics.map((topic) => ({
+  slug: topic.slug,
+  title: topic.title,
+  order: topic.order,
+  count: problems.filter((problem) => problem.data.topics.includes(topic.slug)).length,
+}));
+---
+
+<Base title={`${COURSE_NAMES[course]} - Question browser`} {course} wide>
+  <h1 class="sr-only">{COURSE_NAMES[course]} question browser</h1>
+  <QuestionBrowser {course} {topics} total={problems.length} />
+</Base>
