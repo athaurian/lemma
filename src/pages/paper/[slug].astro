@@ -1,0 +1,41 @@
+---
+import Base from '../../layouts/Base.astro';
+import QuestionSummary from '../../components/QuestionSummary.astro';
+import { COURSE_NAMES, displayTitle, getProblems, groupPapers, type Paper } from '../../lib/problems';
+
+export async function getStaticPaths() {
+  const papers = groupPapers(await getProblems());
+  return papers.map((paper) => ({ params: { slug: paper.slug }, props: { paper } }));
+}
+
+interface Props {
+  paper: Paper;
+}
+const { paper } = Astro.props;
+const year = paper.academicYear === 'Unknown' ? 'Year unknown' : paper.academicYear;
+---
+
+<Base title={`${displayTitle(paper.title)} - Lemma`} course={paper.course}>
+  <p class="breadcrumb"><a href={`/${paper.course}`}>Question browser</a> / <a href={`/${paper.course}/papers`}>Papers</a></p>
+  <header class="paper-head">
+    <h1>{displayTitle(paper.title)}</h1>
+    <div class="paper-meta">
+      {COURSE_NAMES[paper.course]}, {year}{paper.term !== 'Unknown' ? `, ${paper.term}` : ''}
+      {paper.points !== null ? `, ${paper.points} points` : ''}, {paper.problems.length} questions
+    </div>
+  </header>
+
+  <table class="question-list">
+    <thead>
+      <tr>
+        <th scope="col">Question</th>
+        <th scope="col">Source</th>
+        <th scope="col">Date</th>
+        <th scope="col">Difficulty</th>
+      </tr>
+    </thead>
+    <tbody>
+      {paper.problems.map((problem) => <QuestionSummary {problem} />)}
+    </tbody>
+  </table>
+</Base>

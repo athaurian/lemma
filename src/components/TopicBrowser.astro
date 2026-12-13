@@ -1,0 +1,56 @@
+---
+import { BookOpen, GraduationCap } from '@lucide/astro';
+import { COURSE_NAMES, type Course } from '../lib/problems';
+
+export interface TopicCount {
+  slug: string;
+  title: string;
+  order: number;
+  count: number;
+}
+
+interface Props {
+  course: Course;
+  topics: TopicCount[];
+  total: number;
+}
+const { course, topics, total } = Astro.props;
+const courses: Course[] = ['calc1', 'dm1'];
+---
+
+<div class="topic-browser-body">
+  <nav class="course-switch" aria-label="Course">
+    {courses.map((item) => (
+      <a href={`/${item}`} class:list={['course-link', { active: item === course }]} aria-current={item === course ? 'page' : undefined}>
+        <GraduationCap class="icon" />
+        <span>{COURSE_NAMES[item]}</span>
+      </a>
+    ))}
+  </nav>
+
+  <section class="sidebar-section" aria-labelledby="topics-label">
+    <h2 class="sidebar-label" id="topics-label">Topics</h2>
+    <div class="topic-list" role="group" aria-labelledby="topics-label">
+      <button type="button" class="topic-option" data-topic="all" data-topic-title="All topics" aria-pressed="true">
+        <span>All topics</span>
+        <span class="topic-count">{total}</span>
+      </button>
+      {topics.map((topic) => (
+        <button type="button" class="topic-option" data-topic={topic.slug} data-topic-title={topic.title} aria-pressed="false">
+          <span>{topic.order}. {topic.title}</span>
+          <span class="topic-count">{topic.count}</span>
+        </button>
+      ))}
+    </div>
+  </section>
+
+  <section class="sidebar-section" aria-labelledby="display-label">
+    <h2 class="sidebar-label" id="display-label">Display</h2>
+    <label class="check-row"><input type="checkbox" data-browser-filter="dedupe" checked /> Hide duplicates</label>
+    <label class="check-row"><input type="checkbox" data-browser-filter="review" /> Only needs review</label>
+  </section>
+
+  <nav class="sidebar-links" aria-label="Archive">
+    <a href={`/${course}/papers`}><BookOpen class="icon" /><span>Paper index</span></a>
+  </nav>
+</div>

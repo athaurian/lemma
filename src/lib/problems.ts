@@ -1,0 +1,388 @@
+import { getCollection, type CollectionEntry } from 'astro:content';
+import { unified } from 'unified';
+import remarkParse from 'remark-parse';
+import remarkMath from 'remark-math';
+import remarkGfm from 'remark-gfm';
+import remarkRehype from 'remark-rehype';
+import rehypeKatex from 'rehype-katex';
+import rehypeStringify from 'rehype-stringify';
+import { normalizeDisplayMath } from './display-math';
+import { normalizeLetteredLists } from './lettered-lists';
+
+export type Problem = CollectionEntry<'problems'>;
+export type Course = 'calc1' | 'dm1';
+
+export const COURSE_NAMES: Record<Course, string> = {
+  calc1: 'Calculus 1',
+  dm1: 'Discrete Mathematics 1',
+};
+
+export const TYPE_ORDER = ['uts', 'uas', 'quiz', 'worksheet', 'other'] as const;
+
+export function difficultyLabel(d: number): string {
+  return d === 1 ? 'Routine' : d === 2 ? 'Standard' : 'Challenging';
+}
+
+export function assessmentLabel(t: string): string {
+  switch (t) {
+    case 'uts':
+      return 'Midterm';
+    case 'uas':
+      return 'Final';
+    case 'quiz':
+      return 'Quiz';
+    case 'worksheet':
+      return 'Worksheet';
+    default:
+      return 'Other';
+  }
+}
+
+export function typeLabel(t: string): string {
+  return assessmentLabel(t);
+}
+
+export function displayTitle(title: string): string {
+  return title.replace(/^UAS\s+/, 'Final exam, ').replace(/^UTS\s+/, 'Midterm exam, ');
+}
+
+export function verificationLabel(v: string): string {
+  switch (v) {
+    case 'rubric-verified':
+      return 'Rubric verified';
+    case 'computed-verified':
+      return 'Computed check';
+    default:
+      return 'Self-derived';
+  }
+}
+
+export function languageLabel(v: string): string {
+  return v === 'id' ? 'Indonesian' : v === 'en' ? 'English' : 'Mixed';
+}
+
+const problemCache = new Map<string, Problem[]>();
+
+export async function getProblems(course?: Course): Promise<Problem[]> {
+  const key = course ?? 'all';
+  const cached = problemCache.get(key);
+  if (cached) return cached;
+  const all = await getCollection('problems');
+  const filtered = course ? all.filter((p) => p.data.course === course) : all;
+  filtered.sort(
+    (a, b) =>
+      a.data.paper_slug.localeCompare(b.data.paper_slug) ||
+      a.data.question_number - b.data.question_number ||
+      a.data.id.localeCompare(b.data.id),
+  );
+  problemCache.set(key, filtered);
+  return filtered;
+}
+
+export interface Paper {
+  slug: string;
+  course: Course;
+  title: string;
+  academicYear: string;
+  term: string;
+  type: string;
+  problems: Problem[];
+  points: number | null;
+}
+
+export function groupPapers(problems: Problem[]): Paper[] {
+  const map = new Map<string, Paper>();
+  for (const p of problems) {
+    const d = p.data;
+    let paper = map.get(d.paper_slug);
+    if (!paper) {
+      paper = {
+        slug: d.paper_slug,
+        course: d.course as Course,
+        title: d.assessment_title,
+        academicYear: d.academic_year,
+        term: d.term,
+        type: d.assessment_type,
+        problems: [],
+        points: null,
+      };
+      map.set(d.paper_slug, paper);
+    }
+    paper.problems.push(p);
+    if (d.points !== null) paper.points = (paper.points ?? 0) + d.points;
+  }
+  const papers = [...map.values()];
+  for (const paper of papers) {
+    paper.problems.sort((a, b) => a.data.question_number - b.data.question_number || a.data.id.localeCompare(b.data.id));
+  }
+  return papers.sort(
+    (a, b) =>
+      b.academicYear.localeCompare(a.academicYear) ||
+      TYPE_ORDER.indexOf(a.type as (typeof TYPE_ORDER)[number]) - TYPE_ORDER.indexOf(b.type as (typeof TYPE_ORDER)[number]) ||
+      a.title.localeCompare(b.title),
+  );
+}
+
+export function groupByYearTerm(papers: Paper[]): Map<string, Paper[]> {
+  const groups = new Map<string, Paper[]>();
+  for (const paper of papers) {
+    const key = `${paper.academicYear}\u0000${paper.term}`;
+    const list = groups.get(key) ?? [];
+    list.push(paper);
+    groups.set(key, list);
+  }
+  return new Map(
+    [...groups.entries()].sort((a, b) => {
+      const ay = a[0]?.split('\u0000')[0] ?? '';
+      const by = b[0]?.split('\u0000')[0] ?? '';
+      if (ay === 'Unknown') return 1;
+      if (by === 'Unknown') return -1;
+      return by.localeCompare(ay);
+    }),
+  );
+}
+
+export interface Sections {
+  problem: string;
+  hint: string;
+  solution: string;
+  rubric: string;
+}
+
+export function splitSections(body: string): Sections {
+  const out: Sections = { problem: '', hint: '', solution: '', rubric: '' };
+  const re = /^##\s+(.+)$/gm;
+  const heads: { title: string; start: number; end: number }[] = [];
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(body)) !== null) heads.push({ title: (m[1] ?? '').trim(), start: m.index ?? 0, end: (m.index ?? 0) + m[0].length });
+  for (let i = 0; i < heads.length; i += 1) {
+    const head = heads[i];
+    if (!head) continue;
+    const next = heads[i + 1];
+    const content = body.slice(head.end, next ? next.start : body.length).trim();
+    const key = head.title.toLowerCase();
+    if (key === 'problem') out.problem = content;
+    else if (key === 'hint') out.hint = content;
+    else if (key === 'solution') out.solution = content;
+    else if (key === 'rubric notes') out.rubric = content;
+  }
+  return out;
+}
+
+interface HastElement {
+  type: 'element';
+  tagName: string;
+  children: HastNode[];
+}
+
+interface HastNode {
+  type: string;
+  tagName?: string;
+  children?: HastNode[];
+}
+
+interface HastRoot {
+  type: 'root';
+  children: HastNode[];
+}
+
+// When a problem statement starts with a single-item ordered list that repeats
+// the question number already shown in the heading ("1. ..."), unwrap the list
+// so its content renders without the marker.
+function unwrapLeadingQuestionNumber() {
+  return (tree: HastRoot) => {
+    const first = tree.children.find((child) => child.type === 'element');
+    if (!first || first.tagName !== 'ol' || !first.children) return;
+    const items = first.children.filter(
+      (child): child is HastElement => child.type === 'element' && child.tagName === 'li',
+    );
+    if (items.length !== 1) return;
+    const item = items[0];
+    if (!item) return;
+    const index = tree.children.indexOf(first);
+    tree.children.splice(index, 1, ...item.children);
+  };
+}
+
+function createProcessor(unwrapQuestionNumber = false) {
+  const pipeline = unified()
+    .use(remarkParse)
+    .use(remarkMath)
+    .use(remarkGfm)
+    .use(remarkRehype);
+  if (unwrapQuestionNumber) pipeline.use(unwrapLeadingQuestionNumber);
+  return pipeline
+    .use(rehypeKatex, { throwOnError: true, strict: 'error' } as const)
+    .use(rehypeStringify);
+}
+
+const processor = createProcessor();
+const statementProcessor = createProcessor(true);
+
+export async function renderMd(markdown: string, options: { unwrapQuestionNumber?: boolean } = {}): Promise<string> {
+  if (!markdown.trim()) return '';
+  const active = options.unwrapQuestionNumber ? statementProcessor : processor;
+  const rendered = await active.process(normalizeLetteredLists(normalizeDisplayMath(markdown)));
+  return String(rendered);
+}
+
+// Cached excerpts are verbatim PDF text, not authored Markdown. Escape the
+// characters Markdown and KaTeX would otherwise interpret.
+function escapeExcerpt(text: string): string {
+  return text.replace(/([\\`*_{}[\]()#+\-.!|>$~^])/g, '\\$1');
+}
+
+export interface CourseIndexEntry {
+  id: string;
+  label: string;
+  paper: string;
+  paperTitle: string;
+  year: string;
+  term: string;
+  type: string;
+  topics: string[];
+  difficulty: number;
+  verification: string;
+  duplicate: boolean;
+  hasIllegible: boolean;
+  questionNumber: number;
+}
+
+export function buildCourseIndex(problems: Problem[]): CourseIndexEntry[] {
+  return problems.map((p) => {
+    const d = p.data;
+    return {
+      id: d.id,
+      label: d.question_label,
+      paper: d.paper_slug,
+      paperTitle: displayTitle(d.assessment_title),
+      year: d.academic_year,
+      term: d.term,
+      type: d.assessment_type,
+      topics: d.topics,
+      difficulty: d.difficulty,
+      verification: d.verification,
+      duplicate: d.duplicate_of !== null,
+      hasIllegible: d.has_illegible,
+      questionNumber: d.question_number,
+    };
+  });
+}
+
+export interface ProblemChoice {
+  key: string;
+  html: string;
+  source: string;
+}
+
+export interface ProblemReference {
+  kind: string;
+  label: string | null;
+  id: string | null;
+  source: string | null;
+  page: number | null;
+  excerpt: string | null;
+  excerptHtml: string;
+}
+
+export interface ProblemPayload {
+  id: string;
+  course: Course;
+  label: string;
+  questionNumber: number;
+  paper: {
+    slug: string;
+    title: string;
+    year: string;
+    term: string;
+    type: string;
+    points: number | null;
+  };
+  language: string;
+  topics: string[];
+  difficulty: number;
+  difficultyLabel: string;
+  questionFormat: string;
+  choices: ProblemChoice[];
+  correctChoice: string | string[] | null;
+  verification: string;
+  verificationLabel: string;
+  verificationScript: string | null;
+  hasIllegible: boolean;
+  hasDiagram: boolean;
+  diagramFallback: boolean;
+  rubricTypoSuspected: boolean;
+  sourceFiles: string[];
+  rubricFiles: string[];
+  references: ProblemReference[];
+  alsoAppearedIn: string[];
+  duplicateOf: string | null;
+  auditNotes: string[];
+  statement: string;
+  statementSource: string;
+  hint: string;
+  solution: string;
+  rubric: string;
+}
+
+export async function problemPayload(problem: Problem): Promise<ProblemPayload> {
+  const d = problem.data;
+  const sections = splitSections(problem.body ?? '');
+  const [statement, hint, solution, rubric, choices, references] = await Promise.all([
+    renderMd(sections.problem, { unwrapQuestionNumber: true }),
+    renderMd(sections.hint),
+    renderMd(sections.solution),
+    renderMd(sections.rubric),
+    Promise.all(d.choices.map(async (choice) => ({ key: choice.key, html: await renderMd(choice.text), source: choice.text }))),
+    Promise.all(
+      d.references.map(async (reference) => ({
+        kind: reference.kind,
+        label: reference.label,
+        id: reference.id,
+        source: reference.source,
+        page: reference.page,
+        excerpt: reference.excerpt,
+        excerptHtml: reference.excerpt ? await renderMd(escapeExcerpt(reference.excerpt)) : '',
+      })),
+    ),
+  ]);
+  return {
+    id: d.id,
+    course: d.course as Course,
+    label: d.question_label,
+    questionNumber: d.question_number,
+    paper: {
+      slug: d.paper_slug,
+      title: displayTitle(d.assessment_title),
+      year: d.academic_year,
+      term: d.term,
+      type: d.assessment_type,
+      points: d.points,
+    },
+    language: d.language,
+    topics: d.topics,
+    difficulty: d.difficulty,
+    difficultyLabel: difficultyLabel(d.difficulty),
+    questionFormat: d.question_format,
+    choices,
+    correctChoice: d.correct_choice,
+    verification: d.verification,
+    verificationLabel: verificationLabel(d.verification),
+    verificationScript: d.verification_script,
+    hasIllegible: d.has_illegible,
+    hasDiagram: d.has_diagram,
+    diagramFallback: d.diagram_fallback,
+    rubricTypoSuspected: d.rubric_typo_suspected,
+    sourceFiles: d.source_files,
+    rubricFiles: d.rubric_files,
+    references,
+    alsoAppearedIn: d.also_appeared_in,
+    duplicateOf: d.duplicate_of,
+    auditNotes: d.audit_notes,
+    statement,
+    statementSource: sections.problem,
+    hint,
+    solution,
+    rubric,
+  };
+}

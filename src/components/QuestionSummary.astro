@@ -1,0 +1,17 @@
+---
+import { assessmentLabel, difficultyLabel, type Problem } from '../lib/problems';
+
+interface Props {
+  problem: Problem;
+}
+const { problem } = Astro.props;
+const d = problem.data;
+const year = d.academic_year === 'Unknown' ? 'Year unknown' : d.academic_year;
+---
+
+<tr class="question-summary">
+  <td class="summary-title"><a href={`/problem/${d.id}`}>Question {d.question_label}</a></td>
+  <td class="summary-meta">{assessmentLabel(d.assessment_type)}</td>
+  <td class="summary-meta">{year}</td>
+  <td class="summary-difficulty">{difficultyLabel(d.difficulty)}</td>
+</tr>

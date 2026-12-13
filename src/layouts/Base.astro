@@ -1,0 +1,92 @@
+---
+import 'katex/dist/katex.min.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import { Download, Trash2, Upload, X } from '@lucide/astro';
+import type { Course } from '../lib/problems';
+
+interface Props {
+  title: string;
+  course?: Course;
+  wide?: boolean;
+}
+const { title, course, wide = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script is:inline>
+      if (/Android|iPhone|iPad|iPod|Mobi|Windows Phone|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+        document.documentElement.dataset.mobileDevice = 'true';
+      }
+    </script>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="description" content="Past-paper archive browser for Calculus 1 and Discrete Mathematics 1, post-midterm material, with LaTeX-typeset problems and verified solutions." />
+    <title>{title}</title>
+  </head>
+  <body data-course={course ?? ''}>
+    <div class="desktop-only">
+      <div class="desktop-only-inner">
+        <a class="brand" href="/">Lemma</a>
+        <h1>Desktop screen required</h1>
+        <p>This past-paper archive is built for desktop screens and does not provide a mobile layout.</p>
+        <p>Open it on a desktop or laptop computer to continue.</p>
+      </div>
+    </div>
+    <Header />
+    <main class:list={['page', wide && 'wide']}>
+      <slot />
+    </main>
+
+    <div id="shortcut-overlay" class="overlay no-print" role="dialog" aria-modal="true" aria-label="Keyboard shortcuts">
+      <div class="overlay-inner">
+        <div class="overlay-head">
+          <h2>Keyboard shortcuts</h2>
+          <button type="button" class="icon-button" data-action="close-shortcuts" aria-label="Close keyboard shortcuts"><X class="icon" /></button>
+        </div>
+        <table class="shortcut-table">
+          <thead>
+            <tr><th scope="col">Key</th><th scope="col">Action</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><kbd>←</kbd> / <kbd>→</kbd></td><td>Previous / next question</td></tr>
+            <tr><td><kbd>j</kbd> / <kbd>k</kbd></td><td>Next / previous question</td></tr>
+            <tr><td><kbd>h</kbd></td><td>Toggle hint</td></tr>
+            <tr><td><kbd>s</kbd></td><td>Toggle solution</td></tr>
+            <tr><td><kbd>r</kbd></td><td>Toggle rubric notes</td></tr>
+            <tr><td><kbd>i</kbd></td><td>Toggle question information</td></tr>
+            <tr><td><kbd>d</kbd></td><td>Toggle solved</td></tr>
+            <tr><td><kbd>f</kbd></td><td>Toggle flagged</td></tr>
+            <tr><td><kbd>x</kbd></td><td>Random unsolved question</td></tr>
+            <tr><td><kbd>?</kbd></td><td>Toggle this reference</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="progress-overlay" class="overlay no-print" role="dialog" aria-modal="true" aria-label="Progress">
+      <div class="overlay-inner">
+        <div class="overlay-head">
+          <h2>Progress</h2>
+          <button type="button" class="icon-button" data-action="progress-close" aria-label="Close progress"><X class="icon" /></button>
+        </div>
+        <p class="overlay-note">Progress and display preferences are stored in this browser. Export them to back them up or move them to another browser.</p>
+        <textarea id="progress-area" class="progress-area" spellcheck="false"></textarea>
+        <div class="progress-actions">
+          <button type="button" data-action="progress-export"><Download class="icon" /><span>Export</span></button>
+          <button type="button" data-action="progress-import"><Upload class="icon" /><span>Import</span></button>
+          <button type="button" data-action="progress-clear"><Trash2 class="icon" /><span>Clear</span></button>
+        </div>
+      </div>
+    </div>
+
+    <div id="toast" class="toast no-print" role="status" aria-live="polite" hidden></div>
+
+    <script>
+      import '../scripts/app';
+    </script>
+  </body>
+</html>

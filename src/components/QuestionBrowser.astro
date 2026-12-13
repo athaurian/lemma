@@ -1,0 +1,75 @@
+---
+import { ChevronLeft, ChevronRight } from '@lucide/astro';
+import TopicBrowser from './TopicBrowser.astro';
+import { COURSE_NAMES, type Course } from '../lib/problems';
+
+interface TopicCount {
+  slug: string;
+  title: string;
+  order: number;
+  count: number;
+}
+
+interface Props {
+  course: Course;
+  topics: TopicCount[];
+  total: number;
+  initialId?: string;
+  initialTopic?: string;
+  urlMode?: 'query' | 'path';
+}
+const { course, topics, total, initialId, initialTopic, urlMode = 'query' } = Astro.props;
+---
+
+<div
+  class="browser"
+  id="question-browser"
+  data-course={course}
+  data-total={total}
+  data-initial-id={initialId}
+  data-initial-topic={initialTopic}
+  data-url-mode={urlMode}
+>
+  <aside class="topic-browser" id="topic-browser" aria-label="Topic browser">
+    <div class="topic-browser-head">
+      <span class="sidebar-title">{COURSE_NAMES[course]}</span>
+    </div>
+    <TopicBrowser {course} {topics} {total} />
+  </aside>
+
+  <section class="question-panel" aria-label="Question browser">
+    <div class="question-toolbar">
+      <p class="question-progress" id="question-progress" aria-live="polite">Loading questions...</p>
+
+      <div class="question-controls">
+        <button type="button" class="icon-button" data-action="prev" aria-label="Previous question" title="Previous question" disabled>
+          <ChevronLeft class="icon" />
+        </button>
+        <label class="jump-control">
+          <span class="sr-only">Jump to question</span>
+          <select id="jump-select" disabled>
+            <option>Loading...</option>
+          </select>
+        </label>
+        <button type="button" class="icon-button" data-action="next" aria-label="Next question" title="Next question" disabled>
+          <ChevronRight class="icon" />
+        </button>
+      </div>
+    </div>
+
+    <div id="question-stage" class="question-stage" aria-live="polite" aria-busy="true">
+      <div class="question-loading">
+        <span class="loading-mark" aria-hidden="true"></span>
+        <p>Loading question...</p>
+      </div>
+    </div>
+  </section>
+</div>
+
+<noscript>
+  <p class="notice">The question browser needs JavaScript. The paper and topic indexes remain available without it.</p>
+</noscript>
+
+<script>
+  import '../scripts/browser';
+</script>
