@@ -10,7 +10,7 @@
 // pre-v2 progress-only entry `math_archive_progress_v1` is migrated on first
 // load and left in place as a fallback.
 
-export type ProgressStatus = 'solved' | 'flagged';
+export type ProgressStatus = "solved" | "flagged";
 export type ProgressMap = Record<string, ProgressStatus>;
 
 export interface AppPreferences {
@@ -24,22 +24,22 @@ export interface AppState {
 }
 
 export type StateChange =
-  | { kind: 'progress'; id: string; status: ProgressStatus | null }
-  | { kind: 'preferences'; preferences: AppPreferences };
+  | { kind: "progress"; id: string; status: ProgressStatus | null }
+  | { kind: "preferences"; preferences: AppPreferences };
 
-const STATE_KEY = 'math_archive_state_v2';
-const LEGACY_PROGRESS_KEY = 'math_archive_progress_v1';
+const STATE_KEY = "math_archive_state_v2";
+const LEGACY_PROGRESS_KEY = "math_archive_progress_v1";
 const STATE_VERSION = 2;
-const STATE_EVENT = 'lemma:state';
+const STATE_EVENT = "lemma:state";
 
 export const DEFAULT_PREFERENCES: AppPreferences = { dedupe: true, reviewOnly: false };
 
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
+  return typeof value === "object" && value !== null && !Array.isArray(value);
 }
 
 function isStatus(value: unknown): value is ProgressStatus {
-  return value === 'solved' || value === 'flagged';
+  return value === "solved" || value === "flagged";
 }
 
 export function parseProgress(value: unknown): ProgressMap {
@@ -54,8 +54,9 @@ export function parseProgress(value: unknown): ProgressMap {
 export function parsePreferences(value: unknown): AppPreferences {
   const record = isRecord(value) ? value : {};
   return {
-    dedupe: typeof record.dedupe === 'boolean' ? record.dedupe : DEFAULT_PREFERENCES.dedupe,
-    reviewOnly: typeof record.reviewOnly === 'boolean' ? record.reviewOnly : DEFAULT_PREFERENCES.reviewOnly,
+    dedupe: typeof record.dedupe === "boolean" ? record.dedupe : DEFAULT_PREFERENCES.dedupe,
+    reviewOnly:
+      typeof record.reviewOnly === "boolean" ? record.reviewOnly : DEFAULT_PREFERENCES.reviewOnly,
   };
 }
 
@@ -86,14 +87,17 @@ function loadState(): AppState {
   }
   const legacy = readJson(LEGACY_PROGRESS_KEY);
   if (legacy !== undefined) {
-    const migrated: AppState = { progress: parseProgress(legacy), preferences: { ...DEFAULT_PREFERENCES } };
+    const migrated: AppState = {
+      progress: parseProgress(legacy),
+      preferences: { ...DEFAULT_PREFERENCES },
+    };
     writeJson(STATE_KEY, { version: STATE_VERSION, ...migrated });
     return migrated;
   }
   return { progress: {}, preferences: { ...DEFAULT_PREFERENCES } };
 }
 
-let state = loadState();
+const state = loadState();
 
 function storedState(): { version: number; progress: ProgressMap; preferences: AppPreferences } {
   return { version: STATE_VERSION, progress: state.progress, preferences: state.preferences };
@@ -124,7 +128,7 @@ export function setStatus(id: string, status: ProgressStatus | null): void {
   if (status === null) delete state.progress[id];
   else state.progress[id] = status;
   persist();
-  announce({ kind: 'progress', id, status });
+  announce({ kind: "progress", id, status });
 }
 
 export function toggleStatus(id: string, status: ProgressStatus): void {
@@ -134,13 +138,13 @@ export function toggleStatus(id: string, status: ProgressStatus): void {
 export function replaceProgress(next: ProgressMap): void {
   state.progress = { ...next };
   persist();
-  announce({ kind: 'progress', id: '', status: null });
+  announce({ kind: "progress", id: "", status: null });
 }
 
 export function setPreferences(patch: Partial<AppPreferences>): void {
   state.preferences = parsePreferences({ ...state.preferences, ...patch });
   persist();
-  announce({ kind: 'preferences', preferences: preferences() });
+  announce({ kind: "preferences", preferences: preferences() });
 }
 
 export function clearProgress(): void {
@@ -168,7 +172,7 @@ export interface ImportedState {
 
 export function parseImportedState(value: unknown): ImportedState | null {
   if (!isRecord(value)) return null;
-  if (typeof value.version === 'number' && value.version > STATE_VERSION) return null;
+  if (typeof value.version === "number" && value.version > STATE_VERSION) return null;
   if (isRecord(value.progress)) {
     return {
       progress: parseProgress(value.progress),
@@ -186,7 +190,7 @@ export function importState(value: unknown): boolean {
   state.progress = imported.progress;
   if (imported.preferences) state.preferences = imported.preferences;
   persist();
-  announce({ kind: 'progress', id: '', status: null });
-  if (imported.preferences) announce({ kind: 'preferences', preferences: preferences() });
+  announce({ kind: "progress", id: "", status: null });
+  if (imported.preferences) announce({ kind: "preferences", preferences: preferences() });
   return true;
 }

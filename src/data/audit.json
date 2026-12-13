@@ -164,9 +164,7 @@
     },
     {
       "id": "dm1-notes-mcs-mit-c0713-q10",
-      "markers": [
-        "[ILLEGIBLE: mcs_mit.pdf, page 718 - suit symbols of the example hand]"
-      ],
+      "markers": ["[ILLEGIBLE: mcs_mit.pdf, page 718 - suit symbols of the example hand]"],
       "note": null
     },
     {
@@ -3355,1311 +3353,839 @@
   "proposed_topics": [
     {
       "id": "calc1-notes-varberg-calculus-c0414-q05",
-      "topics": [
-        "differential-equations"
-      ]
+      "topics": ["differential-equations"]
     },
     {
       "id": "calc1-notes-varberg-calculus-c0414-q06",
-      "topics": [
-        "differential-equations"
-      ]
+      "topics": ["differential-equations"]
     },
     {
       "id": "calc1-notes-varberg-calculus-c0414-q07",
-      "topics": [
-        "differential-equations"
-      ]
+      "topics": ["differential-equations"]
     },
     {
       "id": "calc1-notes-varberg-calculus-c0414-q08",
-      "topics": [
-        "differential-equations"
-      ]
+      "topics": ["differential-equations"]
     },
     {
       "id": "calc1-notes-varberg-calculus-c0414-q09",
-      "topics": [
-        "differential-equations"
-      ]
+      "topics": ["differential-equations"]
     },
     {
       "id": "calc1-notes-varberg-calculus-c0414-q10",
-      "topics": [
-        "differential-equations"
-      ]
+      "topics": ["differential-equations"]
     },
     {
       "id": "calc1-notes-varberg-calculus-c0428-q04",
-      "topics": [
-        "differential-equations"
-      ]
+      "topics": ["differential-equations"]
     },
     {
       "id": "calc1-notes-varberg-calculus-c0428-q05",
-      "topics": [
-        "differential-equations"
-      ]
+      "topics": ["differential-equations"]
     },
     {
       "id": "calc1-notes-varberg-calculus-c0428-q06",
-      "topics": [
-        "differential-equations"
-      ]
+      "topics": ["differential-equations"]
     },
     {
       "id": "calc1-notes-varberg-calculus-c0428-q07",
-      "topics": [
-        "differential-equations"
-      ]
+      "topics": ["differential-equations"]
     },
     {
       "id": "calc1-notes-varberg-calculus-c0428-q08",
-      "topics": [
-        "differential-equations"
-      ]
+      "topics": ["differential-equations"]
     },
     {
       "id": "calc1-notes-varberg-calculus-c0428-q09",
-      "topics": [
-        "differential-equations",
-        "exponential-growth-and-decay"
-      ]
+      "topics": ["differential-equations", "exponential-growth-and-decay"]
     },
     {
       "id": "calc1-notes-varberg-calculus-c0428-q10",
-      "topics": [
-        "euler-method",
-        "differential-equations"
-      ]
+      "topics": ["euler-method", "differential-equations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q100",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q101",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q102",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q103",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q104",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q105",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q106",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q107",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q108",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q109",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q110",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q111",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q112",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q113",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q114",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q115",
-      "topics": [
-        "boolean-matrices"
-      ]
+      "topics": ["boolean-matrices"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q116",
-      "topics": [
-        "boolean-matrices"
-      ]
+      "topics": ["boolean-matrices"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q117",
-      "topics": [
-        "boolean-matrices"
-      ]
+      "topics": ["boolean-matrices"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q118",
-      "topics": [
-        "boolean-matrices"
-      ]
+      "topics": ["boolean-matrices"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q119",
-      "topics": [
-        "boolean-matrices"
-      ]
+      "topics": ["boolean-matrices"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q120",
-      "topics": [
-        "boolean-matrices"
-      ]
+      "topics": ["boolean-matrices"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q121",
-      "topics": [
-        "boolean-matrices"
-      ]
+      "topics": ["boolean-matrices"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q122",
-      "topics": [
-        "boolean-matrices"
-      ]
+      "topics": ["boolean-matrices"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q123",
-      "topics": [
-        "boolean-matrices"
-      ]
+      "topics": ["boolean-matrices"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q124",
-      "topics": [
-        "boolean-matrices"
-      ]
+      "topics": ["boolean-matrices"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q90",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q91",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q92",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q93",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q94",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q95",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q96",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q97",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q98",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0194-q99",
-      "topics": [
-        "matrices",
-        "matrix-arithmetic"
-      ]
+      "topics": ["matrices", "matrix-arithmetic"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q079",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q080",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q081",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q082",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q083",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q084",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q085",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q086",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q087",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q088",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q089",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q090",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q091",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q092",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q093",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q094",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q095",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q096",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q097",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q098",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q099",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q100",
-      "topics": [
-        "pigeonhole-principle",
-        "barisan-dan-deret"
-      ]
+      "topics": ["pigeonhole-principle", "barisan-dan-deret"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q101",
-      "topics": [
-        "pigeonhole-principle",
-        "barisan-dan-deret"
-      ]
+      "topics": ["pigeonhole-principle", "barisan-dan-deret"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q102",
-      "topics": [
-        "pigeonhole-principle",
-        "barisan-dan-deret"
-      ]
+      "topics": ["pigeonhole-principle", "barisan-dan-deret"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q103",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q104",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q105",
-      "topics": [
-        "pigeonhole-principle",
-        "barisan-dan-deret"
-      ]
+      "topics": ["pigeonhole-principle", "barisan-dan-deret"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q106",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q107",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q108",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q109",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q110",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q111",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q112",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q113",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q114",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q115",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q116",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q117",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q118",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q119",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q120",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q121",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q122",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q123",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q124",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q125",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q126",
-      "topics": [
-        "pigeonhole-principle"
-      ]
+      "topics": ["pigeonhole-principle"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q127",
-      "topics": [
-        "pigeonhole-principle",
-        "barisan-dan-deret"
-      ]
+      "topics": ["pigeonhole-principle", "barisan-dan-deret"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q176",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q177",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q178",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q179",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q180",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q181",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q182",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q183",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q184",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q185",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q186",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q187",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q188",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q189",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q190",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q191",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q192",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q193",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q194",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q195",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q196",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q197",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q198",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q199",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q200",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q201",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q202",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q203",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q204",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q205",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q206",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q207",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q208",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q209",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q210",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q211",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q212",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q213",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q214",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q215",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q216",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q217",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0428-q218",
-      "topics": [
-        "binomial-coefficients"
-      ]
+      "topics": ["binomial-coefficients"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q01",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q02",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q03",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q04",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q05",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q06",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q07",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q08",
-      "topics": [
-        "equivalence-relations",
-        "cardinality"
-      ]
+      "topics": ["equivalence-relations", "cardinality"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q09",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q10",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q11",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q12",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q13",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q14",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q15",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q16",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q17",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q18",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q19",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q20",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q21",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q22",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q23",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q24",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q25",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q26",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q27",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q28",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q29",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q30",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q31",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q32",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q33",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q34",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q35",
-      "topics": [
-        "equivalence-relations",
-        "congruence"
-      ]
+      "topics": ["equivalence-relations", "congruence"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q36",
-      "topics": [
-        "equivalence-relations",
-        "congruence"
-      ]
+      "topics": ["equivalence-relations", "congruence"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q37",
-      "topics": [
-        "equivalence-relations",
-        "congruence"
-      ]
+      "topics": ["equivalence-relations", "congruence"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q38",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q39",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q40",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q41",
-      "topics": [
-        "partitions"
-      ]
+      "topics": ["partitions"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q42",
-      "topics": [
-        "partitions"
-      ]
+      "topics": ["partitions"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q43",
-      "topics": [
-        "partitions"
-      ]
+      "topics": ["partitions"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q44",
-      "topics": [
-        "partitions"
-      ]
+      "topics": ["partitions"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q45",
-      "topics": [
-        "partitions"
-      ]
+      "topics": ["partitions"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q46",
-      "topics": [
-        "partitions"
-      ]
+      "topics": ["partitions"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q47",
-      "topics": [
-        "partitions",
-        "equivalence-relations"
-      ]
+      "topics": ["partitions", "equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q48",
-      "topics": [
-        "partitions",
-        "equivalence-relations"
-      ]
+      "topics": ["partitions", "equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q49",
-      "topics": [
-        "partitions",
-        "congruence"
-      ]
+      "topics": ["partitions", "congruence"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q50",
-      "topics": [
-        "partitions"
-      ]
+      "topics": ["partitions"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q51",
-      "topics": [
-        "partitions"
-      ]
+      "topics": ["partitions"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q52",
-      "topics": [
-        "partitions",
-        "equivalence-relations"
-      ]
+      "topics": ["partitions", "equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q53",
-      "topics": [
-        "partitions",
-        "equivalence-relations"
-      ]
+      "topics": ["partitions", "equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q54",
-      "topics": [
-        "partitions",
-        "equivalence-relations"
-      ]
+      "topics": ["partitions", "equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q55",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q56",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q57",
-      "topics": [
-        "equivalence-relations"
-      ]
+      "topics": ["equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q58",
-      "topics": [
-        "equivalence-relations",
-        "group-actions"
-      ]
+      "topics": ["equivalence-relations", "group-actions"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q59",
-      "topics": [
-        "equivalence-relations",
-        "group-actions"
-      ]
+      "topics": ["equivalence-relations", "group-actions"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q60",
-      "topics": [
-        "equivalence-relations",
-        "asymptotic-notation"
-      ]
+      "topics": ["equivalence-relations", "asymptotic-notation"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q61",
-      "topics": [
-        "equivalence-relations",
-        "bell-numbers"
-      ]
+      "topics": ["equivalence-relations", "bell-numbers"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q62",
-      "topics": [
-        "equivalence-relations",
-        "bell-numbers"
-      ]
+      "topics": ["equivalence-relations", "bell-numbers"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q63",
-      "topics": [
-        "equivalence-relations",
-        "closures"
-      ]
+      "topics": ["equivalence-relations", "closures"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q64",
-      "topics": [
-        "equivalence-relations",
-        "closures"
-      ]
+      "topics": ["equivalence-relations", "closures"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q65",
-      "topics": [
-        "equivalence-relations",
-        "partitions"
-      ]
+      "topics": ["equivalence-relations", "partitions"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q66",
-      "topics": [
-        "equivalence-relations",
-        "partitions"
-      ]
+      "topics": ["equivalence-relations", "partitions"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q67",
-      "topics": [
-        "equivalence-relations",
-        "algorithms"
-      ]
+      "topics": ["equivalence-relations", "algorithms"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q68",
-      "topics": [
-        "bell-numbers",
-        "equivalence-relations"
-      ]
+      "topics": ["bell-numbers", "equivalence-relations"]
     },
     {
       "id": "dm1-notes-rosen-discrete-math-8e-c0661-q69",
-      "topics": [
-        "bell-numbers",
-        "equivalence-relations"
-      ]
+      "topics": ["bell-numbers", "equivalence-relations"]
     }
   ],
   "ignored_files": [
