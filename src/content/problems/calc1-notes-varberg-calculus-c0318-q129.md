@@ -24,10 +24,10 @@ also_appeared_in:
 - calc1-notes-varberg-calculus-c0318-q130
 duplicate_of: calc1-notes-varberg-calculus-c0318-q130
 has_diagram: true
-diagram_fallback: true
+diagram_fallback: false
 has_illegible: false
 audit_notes:
-- Figure reproduced as a monochrome raster crop; the labels 2 and 0.4 are read as base area and height.
+- Figure re-extracted as a monochrome SVG from the vector source, region [228.75, 533.5, 332.25, 583] pt on PDF page 327. The labels 2 and 0.4 are read as base area and height.
 ---
 
 ## Problem
@@ -36,7 +36,7 @@ For each of the following figures, the volume of the solid is equal to the base 
 
 7. Base area $2$, height $0.4$.
 
-![Figure for Review & Preview problem 7](/diagrams/calc1-notes-varberg-calculus-c0318-q129-fig1-fallback.png)
+![Figure for Review & Preview problem 7: solid with base area 2 and height 0.4](/diagrams/calc1-notes-varberg-calculus-c0318-q129-fig1.svg)
 
 ## Hint
 

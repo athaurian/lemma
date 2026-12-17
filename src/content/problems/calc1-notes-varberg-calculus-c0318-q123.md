@@ -23,10 +23,10 @@ rubric_files: []
 also_appeared_in: []
 duplicate_of: null
 has_diagram: true
-diagram_fallback: true
+diagram_fallback: false
 has_illegible: false
 audit_notes:
-  - "Figure reproduced as a monochrome raster crop of the source figure."
+  - "Figure re-extracted as a monochrome SVG from the vector source, region [228.75, 117.5, 350.75, 253.5] pt on PDF page 327."
 ---
 
 ## Problem
@@ -35,7 +35,7 @@ In Problems 1-6, find the length of the solid green line.
 
 The figure graphs $y=x^2$ and marks the vertical segment at $x=1$ from the $x$-axis up to the curve.
 
-![Figure for Review & Preview problem 1](/diagrams/calc1-notes-varberg-calculus-c0318-q123-fig1-fallback.png)
+![Figure for Review & Preview problem 1: graphs of y = x and y = x^2 with a marked vertical segment at x = 1](/diagrams/calc1-notes-varberg-calculus-c0318-q123-fig1.svg)
 
 ## Hint
 

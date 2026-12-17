@@ -17,7 +17,7 @@ verification: self-derived
 source_files:
 - Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 276 / book p. 271)
 audit_notes:
-- The source figure is a vector drawing and is not reproduced. The function printed in the figure is y = x + 1.
+- The source figure is reproduced as a vector SVG extracted from the source page (region [204.5,573,304.2,642.2] pt).
 duplicate_of: calc1-notes-varberg-calculus-c0268-q47
 also_appeared_in:
 - calc1-notes-varberg-calculus-c0268-q47
@@ -31,6 +31,8 @@ Find the area of the indicated inscribed or circumscribed polygon.
 
 The figure shows the graph of $y = x+1$ with a shaded polygon.
 
+![Graph of y = x + 1 with a shaded polygon under the line](/diagrams/calc1-notes-varberg-calculus-c0268-q46-fig1.svg)
+
 ## Hint
 
 Sum the rectangle areas over the subintervals shown, using the endpoint heights determined by whether the polygon is inscribed or circumscribed.
@@ -39,4 +41,4 @@ Sum the rectangle areas over the subintervals shown, using the endpoint heights 
 
 For $f(x) = x+1$ on a partition of $[0,2]$ into subintervals of width $\Delta x$, the inscribed polygon has area $\sum f(x_{i-1})\Delta x$ and the circumscribed polygon has area $\sum f(x_i)\Delta x$. Since $f$ is linear, the inscribed and circumscribed sums are exactly the trapezoidal area minus or plus $\frac12\Delta x$ for each subinterval.
 
-The number of subintervals is fixed by the figure, which is not reproduced here, so the final numerical value cannot be stated without it.
+The number of subintervals is fixed by the figure, which is reproduced above, so the final numerical value can be determined from it.

@@ -23,10 +23,10 @@ rubric_files: []
 also_appeared_in: []
 duplicate_of: null
 has_diagram: true
-diagram_fallback: true
+diagram_fallback: false
 has_illegible: false
 audit_notes:
-  - "Figure reproduced as a monochrome raster crop of the source figure."
+  - "Figure re-extracted as a monochrome SVG from the vector source, region [414.75, 252.5, 538.25, 380] pt on PDF page 327."
 ---
 
 ## Problem
@@ -35,7 +35,7 @@ In Problems 1-6, find the length of the solid green line.
 
 The figure graphs $y=x^3$ and $y=4x$ for $0\le y\le 8$ and marks a horizontal segment from the $y$-axis to the curve.
 
-![Figure for Review & Preview problem 4](/diagrams/calc1-notes-varberg-calculus-c0318-q126-fig1-fallback.png)
+![Figure for Review & Preview problem 4: graphs of y = 4x and y = x^3 with a marked horizontal segment](/diagrams/calc1-notes-varberg-calculus-c0318-q126-fig1.svg)
 
 ## Hint
 
