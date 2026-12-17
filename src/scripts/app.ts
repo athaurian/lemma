@@ -196,3 +196,22 @@ document.addEventListener(
   },
   { passive: true },
 );
+
+// The filter column scrolls on its own. Size it to the space between its top
+// and the sticky footer so its scroll boundary is always visible.
+function fitSidebar(): void {
+  const sidebar = document.querySelector<HTMLElement>(".topic-browser");
+  const footer = document.querySelector<HTMLElement>(".site-foot");
+  if (!sidebar || !footer) return;
+  const grid = sidebar.closest<HTMLElement>(".browser") ?? sidebar;
+  const top = grid.getBoundingClientRect().top + window.scrollY;
+  // End flush with the footer's top border, which serves as the separator.
+  const available = Math.round(window.innerHeight - top - footer.offsetHeight);
+  sidebar.style.maxHeight = `${Math.max(200, available)}px`;
+}
+
+if (document.querySelector(".topic-browser")) {
+  fitSidebar();
+  window.addEventListener("resize", fitSidebar);
+  void document.fonts.ready.then(fitSidebar);
+}
