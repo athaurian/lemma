@@ -19,7 +19,7 @@ source_files:
 rubric_files:
 - Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 809, answers to odd-numbered problems)
 audit_notes:
-- The source figure is a vector drawing and is not reproduced. The function and interval printed in the figure are y = x^2 + 1 on [0, 2].
+- The source figure is reproduced as a vector SVG extracted from the source page (region [82.8,469,182.7,538.2] pt).
 duplicate_of: calc1-notes-varberg-calculus-c0268-q45
 also_appeared_in:
 - calc1-notes-varberg-calculus-c0268-q45
@@ -30,6 +30,8 @@ also_appeared_in:
 Find the area of the indicated inscribed or circumscribed polygon.
 
 The figure shows the graph of $y = x^2+1$ over $[0,2]$, divided into four subintervals, with a polygon shaded under the curve.
+
+![Graph of the function with a shaded polygon under it](/diagrams/calc1-notes-varberg-calculus-c0268-q43-fig1.svg)
 
 ## Hint
 

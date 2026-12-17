@@ -29,10 +29,10 @@ references:
 also_appeared_in: []
 duplicate_of: null
 has_diagram: true
-diagram_fallback: true
+diagram_fallback: false
 has_illegible: true
 audit_notes:
-  - "Figure 3 is a vector drawing with no usable text layer. The embedded diagram is a thresholded raster crop of the source page."
+  - "Figure 3 re-extracted as a monochrome SVG from the vector source, region [36, 107, 190, 226] pt on PDF page 435."
   - "The figure labels A(x,0), B(0,y), D(1,0), C, E, F and t are confirmed from span positions, and E lies on the unit circle centered at O, but the construction that defines x and y could not be verified. The solution stays open."
 ---
 
@@ -44,7 +44,7 @@ In Figure 3, $CD = DE = DF = t$. Find each limit.
 
 (b) $\displaystyle\lim_{t\to 0^+} x$
 
-![Figure 3: axes with A(x,0) on the x-axis, B(0,y) on the y-axis, D(1,0), points C, E, F with CD = DE = DF = t, and an angle t](/diagrams/calc1-notes-varberg-calculus-c0431-q028-fig1-fallback.png)
+![Figure 3: axes with A(x,0) on the x-axis, B(0,y) on the y-axis, D(1,0), points C, E, F with CD = DE = DF = t, and an angle t](/diagrams/calc1-notes-varberg-calculus-c0431-q028-fig1.svg)
 
 ## Hint
 

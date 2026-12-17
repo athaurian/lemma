@@ -19,7 +19,7 @@ source_files:
 rubric_files:
   - "Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 809, answers to odd-numbered problems)"
 audit_notes:
-  - "The source figure is a vector drawing and is not reproduced. The step heights were reconstructed from the official answer."
+  - "The source figure is reproduced as a vector SVG extracted from the source page (region [84.5,442,183.7,506.5] pt)."
 ---
 
 ## Problem
@@ -27,6 +27,8 @@ audit_notes:
 Find a formula for and graph the accumulation function $A(x)$ that is equal to the indicated area.
 
 The figure shows the area under a step function from $0$ to $x$ shaded, labeled $A(x)$, with $x$ between $0$ and $5$.
+
+![Graph of the area under the step function from 0 to x, labeled A(x)](/diagrams/calc1-notes-varberg-calculus-c0268-q112-fig1.svg)
 
 ## Hint
 

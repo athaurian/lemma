@@ -19,7 +19,7 @@ source_files:
 rubric_files:
   - "Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 809, answers to odd-numbered problems)"
 audit_notes:
-  - "The source figure is a vector drawing and is not reproduced."
+  - "The source figure is reproduced as a vector SVG extracted from the source page (region [83,230.5,186.2,315.5] pt)."
 ---
 
 ## Problem
@@ -27,6 +27,8 @@ audit_notes:
 Find a formula for and graph the accumulation function $A(x)$ that is equal to the indicated area.
 
 The figure shows the area under a line from $x = 1$ to $x$ shaded, labeled $A(x)$, with $x \ge 1$.
+
+![Graph of the area under the line from 1 to x, labeled A(x)](/diagrams/calc1-notes-varberg-calculus-c0268-q108-fig1.svg)
 
 ## Hint
 

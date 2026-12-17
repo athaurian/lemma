@@ -23,9 +23,10 @@ rubric_files: []
 also_appeared_in: []
 duplicate_of: null
 has_diagram: true
-diagram_fallback: true
+diagram_fallback: false
 has_illegible: false
-audit_notes: []
+audit_notes:
+  - "Figure re-extracted as a monochrome SVG from the vector source, region [414.75, 596.5, 523.75, 686.5] pt on PDF page 327."
 ---
 
 ## Problem
@@ -34,7 +35,7 @@ For each of the following figures, the volume of the solid is equal to the base 
 
 10. Dimensions $5$, $0.5$, and $6$.
 
-![Figure for Review & Preview problem 10](/diagrams/calc1-notes-varberg-calculus-c0318-q132-fig1-fallback.png)
+![Figure for Review & Preview problem 10: box with dimensions 5, 0.5 and 6](/diagrams/calc1-notes-varberg-calculus-c0318-q132-fig1.svg)
 
 ## Hint
 

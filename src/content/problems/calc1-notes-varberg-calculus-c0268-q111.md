@@ -17,7 +17,7 @@ verification: self-derived
 source_files:
 - Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 294 / book p. 289)
 audit_notes:
-- The source figure is a vector drawing and is not reproduced.
+- The source figure is reproduced as a vector SVG extracted from the source page (region [203.5,328.5,305.7,424] pt).
 duplicate_of: calc1-notes-varberg-calculus-c0268-q106
 also_appeared_in:
 - calc1-notes-varberg-calculus-c0268-q106
@@ -32,6 +32,8 @@ Find a formula for and graph the accumulation function $A(x)$ that is equal to t
 
 The figure shows the area under a curve from $0$ to $x$ shaded, labeled $A(x)$.
 
+![Graph of the area under the curve from 0 to x, labeled A(x)](/diagrams/calc1-notes-varberg-calculus-c0268-q111-fig1.svg)
+
 ## Hint
 
 The accumulation function satisfies $A'(x) = f(x)$ and $A(0) = 0$, where $f$ is the height of the curve in the figure.
@@ -44,4 +46,4 @@ $$A(x) = \int_0^x f(t)\,dt,$$
 
 so $A'(x) = f(x)$ and $A(0) = 0$. Integrating the height read from the figure gives the formula, and the graph is the accumulation curve starting at the origin with slope $f(x)$.
 
-The figure is not reproduced here, so the explicit formula cannot be stated without it.
+The figure is reproduced above, so the explicit formula can be determined from it.

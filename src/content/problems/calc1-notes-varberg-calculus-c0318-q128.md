@@ -24,10 +24,10 @@ also_appeared_in:
 - calc1-notes-varberg-calculus-c0318-q127
 duplicate_of: null
 has_diagram: true
-diagram_fallback: true
+diagram_fallback: false
 has_illegible: false
 audit_notes:
-- Figure reproduced as a monochrome raster crop of the source figure.
+- Figure re-extracted as a monochrome SVG from the vector source, region [414.75, 387.5, 539.75, 503.5] pt on PDF page 327.
 ---
 
 ## Problem
@@ -36,7 +36,7 @@ In Problems 1-6, find the length of the solid green line.
 
 The figure graphs $y=x^2$ and marks the chord from $(x,x^2)$ to $(x+h,(x+h)^2)$.
 
-![Figure for Review & Preview problem 6](/diagrams/calc1-notes-varberg-calculus-c0318-q128-fig1-fallback.png)
+![Figure for Review & Preview problem 6: graph of y = x^2 with the chord from (x, x^2) to (x+h, (x+h)^2)](/diagrams/calc1-notes-varberg-calculus-c0318-q128-fig1.svg)
 
 ## Hint
 
