@@ -198,20 +198,37 @@ document.addEventListener(
 );
 
 // The filter column scrolls on its own. Size it to the space between its top
-// and the sticky footer so its scroll boundary is always visible.
+// and the sticky footer, and fade its last rows while more content is below.
+const sidebar = document.querySelector<HTMLElement>(".topic-browser");
+
 function fitSidebar(): void {
-  const sidebar = document.querySelector<HTMLElement>(".topic-browser");
+  if (!sidebar) return;
   const footer = document.querySelector<HTMLElement>(".site-foot");
-  if (!sidebar || !footer) return;
+  if (!footer) return;
   const grid = sidebar.closest<HTMLElement>(".browser") ?? sidebar;
   const top = grid.getBoundingClientRect().top + window.scrollY;
   // End flush with the footer's top border, which serves as the separator.
   const available = Math.round(window.innerHeight - top - footer.offsetHeight);
   sidebar.style.maxHeight = `${Math.max(200, available)}px`;
+  updateSidebarFade();
 }
 
-if (document.querySelector(".topic-browser")) {
+function updateSidebarFade(): void {
+  if (!sidebar) return;
+  const overflows = sidebar.scrollHeight > sidebar.clientHeight + 1;
+  const atEnd = sidebar.scrollTop + sidebar.clientHeight >= sidebar.scrollHeight - 1;
+  sidebar.classList.toggle("has-overflow", overflows);
+  sidebar.classList.toggle("is-at-end", atEnd);
+}
+
+if (sidebar) {
   fitSidebar();
   window.addEventListener("resize", fitSidebar);
+  sidebar.addEventListener("scroll", updateSidebarFade, { passive: true });
+  // Filtering changes the content height without a scroll event.
+  const body = sidebar.querySelector<HTMLElement>(".topic-browser-body");
+  if (body && "ResizeObserver" in window) {
+    new ResizeObserver(updateSidebarFade).observe(body);
+  }
   void document.fonts.ready.then(fitSidebar);
 }
