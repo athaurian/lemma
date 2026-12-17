@@ -159,7 +159,7 @@ const renderedPitfalls = await Promise.all(entry.pitfalls.map((pitfall) => rende
         <ul>
           {finalPapers.map((paper) => (
             <li>
-              <a href={`${base}/paper/${paper.slug}`}>{paper.label}</a> ({paper.count} tagged question{paper.count === 1 ? '' : 's'})
+              <a href={`${base}/${course}/papers/${paper.slug}`}>{paper.label}</a> ({paper.count} tagged question{paper.count === 1 ? '' : 's'})
             </li>
           ))}
         </ul>

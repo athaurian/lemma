@@ -9,10 +9,9 @@
 // `solved` or `flagged`), `preferences` (`dedupe`, `types`, `status`, and
 // `verification`), and `roadmap` (roadmap item id to ticked). Preference and
 // roadmap fields are additive within version 2, so older exports without them
-// import cleanly and leave stored ticks unchanged. Older exports may carry
-// the legacy boolean `reviewOnly` preference instead of `verification`. The
-// pre-v2 progress-only entry `math_archive_progress_v1` is migrated on first
-// load and left in place as a fallback.
+// import cleanly and leave stored ticks unchanged. The pre-v2 progress-only
+// entry `math_archive_progress_v1` is migrated on first load and left in place
+// so saved study marks are never discarded.
 
 export type ProgressStatus = "solved" | "flagged";
 export type ProgressMap = Record<string, ProgressStatus>;
@@ -92,12 +91,9 @@ export function parsePreferences(value: unknown): AppPreferences {
   const status = STATUS_FILTERS.includes(record.status as StatusFilter)
     ? (record.status as StatusFilter)
     : DEFAULT_PREFERENCES.status;
-  // Legacy exports store verification as the boolean `reviewOnly` flag.
   const verification = VERIFICATION_FILTERS.includes(record.verification as VerificationFilter)
     ? (record.verification as VerificationFilter)
-    : record.reviewOnly === true
-      ? "review"
-      : DEFAULT_PREFERENCES.verification;
+    : DEFAULT_PREFERENCES.verification;
   return {
     dedupe: typeof record.dedupe === "boolean" ? record.dedupe : DEFAULT_PREFERENCES.dedupe,
     types,
