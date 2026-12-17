@@ -15,27 +15,26 @@ topics:
   - "indefinite-integrals"
 difficulty: 2
 question_format: "open"
-verification: "self-derived"
+verification: "computed-verified"
+verification_script: "pipeline/verify/calc1-worksheet-11-q01.py"
 source_files:
   - "calc_01/worksheets/worksheet_11_reg.pdf (p. 1)"
 rubric_files: []
 has_diagram: false
-has_illegible: true
 audit_notes:
-  - "The rational function is an embedded equation image (205x94 px) on page 1 with no text layer. This session cannot read image content, so the integrand could not be determined."
-  - "Difficulty 2 is a placeholder: the actual difficulty cannot be assessed without the function."
+  - "Recovered on 2026-12-15 from a render crop of page 1. The integrand is an embedded equation image with no text layer. Hosted math-OCR returned the same integrand."
 ---
 
 ## Problem
 
 1. Tentukan hasil dari integral tak tentu untuk fungsi rasional berikut ini menggunakan teknik dekomposisi pecahan parsial.
 
-[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 1 - the rational function is an embedded equation image with no text layer]
+$\int \frac{x^4 + 1}{x^3 + 9x}\,dx$
 
 ## Hint
 
-No hint is possible. The rational function is an embedded equation image without a text layer, and this session cannot read image content.
+Divide first because the numerator degree exceeds the denominator degree. Then split the proper remainder by partial fractions.
 
 ## Solution
 
-The integrand is unreadable in this session because it is a raster equation image with no text layer. Guessing a rational function would invent the problem, so no solution is attempted. Re-extract page 1 with a vision-capable reader to recover the integrand.
+Polynomial division gives $\frac{x^4 + 1}{x^3 + 9x} = x + \frac{-9x^2 + 1}{x^3 + 9x}$. Write the remainder term as $\frac{-9x^2 + 1}{x(x^2 + 9)} = \frac{A}{x} + \frac{Bx + C}{x^2 + 9}$. Clearing denominators gives $-9x^2 + 1 = A(x^2 + 9) + (Bx + C)x$. Matching coefficients gives $A = \frac{1}{9}$, $B = -\frac{82}{9}$, and $C = 0$. Integrate term by term to get $\boxed{\frac{x^2}{2} + \frac{1}{9}\ln|x| - \frac{41}{9}\ln(x^2 + 9) + C}$.

@@ -22,9 +22,8 @@ source_files:
 - /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 382)
 rubric_files: []
 has_diagram: false
-has_illegible: true
 audit_notes:
-- The source text layer omits part of this problem; the missing part is marked ILLEGIBLE.
+- Recovered on 2026-12-15 from a render of PDF p. 382. Problem 14 prints no limits. The 3/4 superscript in the span dump belongs to problem 16.
 duplicate_of: calc1-notes-varberg-calculus-c0399-q221
 also_appeared_in:
 - calc1-notes-varberg-calculus-c0399-q221
@@ -294,7 +293,7 @@ also_appeared_in:
 
 ## Problem
 
-$\int_{3/4} \frac{2x\,dx}{\sqrt{1-x^4}}$
+$\int \frac{2x\,dx}{\sqrt{1-x^4}}$
 
 ## Hint
 
@@ -302,4 +301,4 @@ Substitute $u = x^2$.
 
 ## Solution
 
-Let $u = x^2$, so $du = 2x\,dx$. Then $\int \frac{2x\,dx}{\sqrt{1-x^4}} = \int\frac{du}{\sqrt{1-u^2}} = \arcsin u + C = \boxed{\arcsin(x^2) + C}$. [ILLEGIBLE: Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf, page 382 - the printed upper limit is missing from the text layer]
+Let $u = x^2$, so $du = 2x\,dx$. Then $\int \frac{2x\,dx}{\sqrt{1-x^4}} = \int\frac{du}{\sqrt{1-u^2}} = \arcsin u + C = \boxed{\arcsin(x^2) + C}$.

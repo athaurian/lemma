@@ -1,0 +1,22 @@
+# Architecture record
+
+Internal engineering record for the Lemma math archive. Product requirements and pipeline design live here. User-facing documentation stays in the repository README and `pipeline/SCHEMA.md`.
+
+## Index
+
+| Document | Status | Purpose |
+| --- | --- | --- |
+| `specs/requirements.md` | active | Product and content requirements for the archive |
+| `decisions/` | empty | ADRs, none yet |
+| `references/` | active | External material and evaluation notes, indexed by `references/README.md` |
+| `history/` | empty | Superseded documents, none yet |
+
+## Reading order
+
+1. This file.
+2. `specs/requirements.md`.
+3. `pipeline/SCHEMA.md` for the extraction pipeline.
+
+## Last review
+
+2026-12-15, pdf-tools assessment added to `references/` after the repair pilot.
