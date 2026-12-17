@@ -1170,6 +1170,14 @@ hr {
 .topic-index .topic-main {
   flex: 1;
 }
+.topic-index .topic-kind {
+  margin-left: 0.6rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
 .topic-index .topic-count {
   color: var(--muted);
   font-size: 0.85rem;

@@ -24,18 +24,20 @@ const topics = taxonomy.courses[course].topics.map((topic) => ({
 <Base title={`${COURSE_NAMES[course]} - Topics`} {course}>
   <p class="breadcrumb"><a href={`${base}/${course}`}>Question browser</a></p>
   <h1 class="page-title">Topics</h1>
-  <p class="page-sub">Browse the archive by BRP unit. Post-midterm topics open their study roadmap. The question count opens the same topic in the question browser.</p>
+  <p class="page-sub">Browse the archive by BRP unit. Links marked Roadmap open the study page for a post-midterm topic. Links marked Questions, and the question counts on post-midterm topics, open the topic in the question browser.</p>
 
   <ol class="topic-index">
     {topics.map((topic) => (
       <li>
         {topic.hasRoadmap ? (
-          <a class="topic-main" href={`${base}/${course}/roadmap/${topic.slug}`}>
+          <a class="topic-main" href={`${base}/${course}/roadmap/${topic.slug}`} aria-label={`${topic.title} roadmap`}>
             <span>{topic.order}. {topic.title}</span>
+            <span class="topic-kind">Roadmap</span>
           </a>
         ) : (
-          <a class="topic-main" href={`${base}/${course}?topic=${topic.slug}`}>
+          <a class="topic-main" href={`${base}/${course}?topic=${topic.slug}`} aria-label={`${topic.title} questions`}>
             <span>{topic.order}. {topic.title}</span>
+            <span class="topic-kind">Questions</span>
           </a>
         )}
         {topic.hasRoadmap ? (
