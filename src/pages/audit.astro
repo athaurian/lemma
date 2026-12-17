@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import auditJson from '../data/audit.json';
 import { courseOfId } from '../lib/course';
+import { smartQuotes } from '../lib/typographic-quotes';
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 interface AuditProblem {
@@ -83,11 +84,11 @@ function problemList(items: AuditProblem[]) {
                 {item.markers?.length ? (
                   <ul class="audit-markers">
                     {item.markers.map((marker) => (
-                      <li>{marker}</li>
+                      <li>{smartQuotes(marker)}</li>
                     ))}
                   </ul>
                 ) : (
-                  (item.note ?? '')
+                  smartQuotes(item.note ?? '')
                 )}
               </td>
             </tr>
@@ -105,7 +106,7 @@ function problemList(items: AuditProblem[]) {
         <thead><tr><th>Problem</th><th>Note</th></tr></thead>
         <tbody>
           {audit.rubric_typo.map((item) => (
-            <tr><td><a href={`${base}/${courseOfId(item.id)}/questions/${item.id}`}>{item.id}</a></td><td>{item.note ?? ''}</td></tr>
+            <tr><td><a href={`${base}/${courseOfId(item.id)}/questions/${item.id}`}>{item.id}</a></td><td>{smartQuotes(item.note ?? '')}</td></tr>
           ))}
         </tbody>
       </table>
@@ -135,7 +136,7 @@ function problemList(items: AuditProblem[]) {
         <thead><tr><th>Problem</th><th>Note</th></tr></thead>
         <tbody>
           {audit.diagram_fallback.map((item) => (
-            <tr><td><a href={`${base}/${courseOfId(item.id)}/questions/${item.id}`}>{item.id}</a></td><td>{item.note ?? ''}</td></tr>
+            <tr><td><a href={`${base}/${courseOfId(item.id)}/questions/${item.id}`}>{item.id}</a></td><td>{smartQuotes(item.note ?? '')}</td></tr>
           ))}
         </tbody>
       </table>

@@ -8,6 +8,7 @@ import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { normalizeDisplayMath } from "./display-math";
 import { normalizeLetteredLists } from "./lettered-lists";
+import { normalizeQuotes, smartQuotes } from "./typographic-quotes";
 
 // No @types/node in this project. Only the build-time base override is read.
 declare const process: { env: Record<string, string | undefined> };
@@ -398,7 +399,9 @@ export async function renderMd(
     : options.prefixes
       ? solutionProcessor
       : processor;
-  const rendered = await active.process(normalizeLetteredLists(normalizeDisplayMath(markdown)));
+  const rendered = await active.process(
+    normalizeLetteredLists(normalizeDisplayMath(normalizeQuotes(markdown))),
+  );
   return String(rendered);
 }
 
@@ -569,7 +572,7 @@ export async function problemPayload(problem: Problem): Promise<ProblemPayload> 
     references,
     alsoAppearedIn: d.also_appeared_in,
     duplicateOf: d.duplicate_of,
-    auditNotes: d.audit_notes,
+    auditNotes: d.audit_notes.map((note) => smartQuotes(note)),
     statement,
     statementSource: sections.problem,
     hint,
