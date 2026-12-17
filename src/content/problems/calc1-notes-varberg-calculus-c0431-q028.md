@@ -29,10 +29,11 @@ references:
 also_appeared_in: []
 duplicate_of: null
 has_diagram: true
-diagram_fallback: false
+diagram_fallback: true
 has_illegible: true
 audit_notes:
-  - "References Figure 3, which could not be inspected in the text-only extraction."
+  - "Figure 3 is a vector drawing with no usable text layer. The embedded diagram is a thresholded raster crop of the source page."
+  - "The figure labels A(x,0), B(0,y), D(1,0), C, E, F and t are confirmed from span positions, and E lies on the unit circle centered at O, but the construction that defines x and y could not be verified. The solution stays open."
 ---
 
 ## Problem
@@ -43,12 +44,14 @@ In Figure 3, $CD = DE = DF = t$. Find each limit.
 
 (b) $\displaystyle\lim_{t\to 0^+} x$
 
+![Figure 3: axes with A(x,0) on the x-axis, B(0,y) on the y-axis, D(1,0), points C, E, F with CD = DE = DF = t, and an angle t](/diagrams/calc1-notes-varberg-calculus-c0431-q028-fig1-fallback.png)
+
 ## Hint
 
 Use the similar triangles in the figure to express $x$ and $y$ in terms of $t$, then let $t\to 0^+$.
 
 ## Solution
 
-[ILLEGIBLE: Calculus Early Transcendentals, PDF p. 435 - Figure 3 could not be inspected in this text-only extraction, so the relations between x, y and t are unknown.]
+[ILLEGIBLE: Calculus Early Transcendentals, PDF p. 435 - the relations between x, y, and t in Figure 3 could not be determined from the text-only extraction]
 
-The figure has points $A(x,0)$, $B(0,y)$ and $D(1,0)$ with $CD=DE=DF=t$. The limits ask for the behaviour of the coordinates $x$ and $y$ as $t\to 0^+$, i.e. as the construction collapses toward the point $D(1,0)$.
+The figure has points $A(x,0)$, $B(0,y)$ and $D(1,0)$ with $CD=DE=DF=t$. The limits ask for the behaviour of the coordinates $x$ and $y$ as $t\to 0^+$, that is, as the construction collapses toward the point $D(1,0)$.

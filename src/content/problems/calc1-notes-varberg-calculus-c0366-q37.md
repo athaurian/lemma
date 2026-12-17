@@ -29,27 +29,35 @@ references:
     label: Figure 23
     source: /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf
     page: 363
-has_diagram: false
-has_illegible: true
+has_diagram: true
+diagram_fallback: false
+has_illegible: false
 audit_notes:
-  - "The book says 'Problem 34' but the lamina of Figure 22 is Problem 36; the hole position cannot be read reliably."
+  - "The back-of-book answer, 7.00 cm above and 0.669 cm right of the hole center, differs in the vertical coordinate from the strip estimate of 8.9 cm above. The cause is unresolved."
+  - "The book cites Problem 34, which in this edition is not the lamina. The lamina is Problem 36."
+
 ---
 
 ## Problem
 
 A hole with radius 2.5 centimeters is drilled in the lamina described in Problem 34. The location of the hole is shown in Figure 23. Find the centroid of the resulting lamina.
 
-[ILLEGIBLE: Varberg Calculus, page 363 - Figure 23 - the center of the 2.5 cm hole cannot be located reliably from the text layer.]
+![Figure 23: lamina from Figure 22 with a 2.5 cm radius hole centered 4 cm from the left edge and 10 cm above the bottom edge](/diagrams/calc1-notes-varberg-calculus-c0366-q37-fig1.svg)
+
+The hole has radius 2.5 cm, and its center is 4 cm from the straight left edge and 10 cm above the bottom edge.
 
 ## Hint
 
-Subtract the hole's moments from the lamina's: treat the hole as a disk of negative mass.
+Subtract the hole's moments from the lamina's by treating the hole as a disk of negative mass.
 
 ## Solution
 
-If the lamina of Problem 36 has area $A$ and centroid $(\bar{x},\bar{y})$, and the circular hole of radius $2.5$ has area $\pi(2.5)^2$ and center $(h,k)$, then the new centroid is
-$$
-\bar{x}' = \frac{A\bar{x} - \pi(2.5)^2 h}{A - \pi(2.5)^2}, \qquad
-\bar{y}' = \frac{A\bar{y} - \pi(2.5)^2 k}{A - \pi(2.5)^2}.
-$$
-The hole's center $(h,k)$ is not legible in the extraction, so the final coordinates are not given.
+From Figure 22 the lamina has area $A = 355$ cm$^2$ and centroid $(\bar x, \bar y) = \left(\frac{7805}{1704}, \frac{2615}{142}\right) \approx (4.580, 18.415)$ cm from the lower left corner, computed strip by strip in Problem 36.
+
+The hole is a disk of radius $2.5$ cm, so its area is $A_h = \pi(2.5)^2 = \frac{25\pi}{4} \approx 19.635$ cm$^2$ and its center is at $(4, 10)$ cm from the lower left corner. Treat the hole as a disk of negative mass. The remaining lamina has area
+$$A' = A - A_h = 355 - \frac{25\pi}{4} \approx 335.37 \text{ cm}^2,$$
+and centroid
+$$\bar x' = \frac{A\bar x - A_h \cdot 4}{A'} = \frac{5(1561 - 24\pi)}{6(284 - 5\pi)} \approx 4.61 \text{ cm}, \qquad \bar y' = \frac{A\bar y - A_h \cdot 10}{A'} = \frac{10(523 - 5\pi)}{284 - 5\pi} \approx 18.91 \text{ cm}.$$
+The centroid is about $\boxed{(4.6,\ 18.9)}$ cm from the lower left corner, which is 0.61 cm to the right of the hole center and 8.9 cm above it.
+
+As a cross-check, the answer printed at the back of the book is 7.00 cm above the center of the hole and 0.669 cm to the right of it. The horizontal value agrees with the strip estimate, while the vertical value is about 1.9 cm lower than the estimate above.

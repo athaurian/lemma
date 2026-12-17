@@ -20,9 +20,7 @@ source_files:
   - "md_01/refs/mcs_mit.pdf (PDF pp. 724-725 / book pp. 716-717)"
 rubric_files: []
 has_diagram: false
-has_illegible: true
-audit_notes:
-  - "Suit symbols printed with the cards could not be recovered from the text layer and are marked ILLEGIBLE."
+has_illegible: false
 references:
   - kind: section
     label: Section 15.8.6
@@ -36,17 +34,17 @@ Problem 15.49.
 
 Section 15.8.6 explained why it is not possible to perform a four-card variant of the hidden-card magic trick with one card hidden. But the Magician and her Assistant are determined to find a way to make a trick like this work. They decide to change the rules slightly: instead of the Assistant lining up the three unhidden cards for the Magician to see, he will line up all four cards with one card face down and the other three visible. We'll call this the face-down four-card trick.
 
-For example, suppose the audience members had selected the cards 9, 10, A, 5 [ILLEGIBLE: mcs_mit.pdf, page 724 - suit symbols of the selected cards]. Then the Assistant could choose to arrange the 4 cards in any order so long as one is face down and the others are visible. Two possibilities are:
+For example, suppose the audience members had selected the cards $9\heartsuit$, $10\diamondsuit$, $A\clubsuit$, $5\clubsuit$. Then the Assistant could choose to arrange the 4 cards in any order so long as one is face down and the others are visible. Two possibilities are:
 
-$$A\;?\;10\;5 \qquad ?\;5\;9\;10$$
+$$A\clubsuit\,?\,10\diamondsuit\,5\clubsuit$$
 
-[ILLEGIBLE: mcs_mit.pdf, page 724 - suit symbols in the two displayed lineups]
+$$?\,5\clubsuit\,9\heartsuit\,10\diamondsuit$$
 
 (a) Explain how to model this face-down four-card trick as a matching problem, and show that there must be a bipartite matching which theoretically will allow the Magician and Assistant to perform the trick.
 
 (b) There is actually a simple way to perform the face-down four-card trick.$^{10}$
 
-Case 1. there are two cards with the same suit: Say there are two [ILLEGIBLE: mcs_mit.pdf, page 724 - suit symbol] cards. The Assistant proceeds as in the original card trick: he puts one of the [ILLEGIBLE: mcs_mit.pdf, page 724 - suit symbol] cards face up as the first card. He will place the second [ILLEGIBLE: mcs_mit.pdf, page 724 - suit symbol] card face down. He then uses a permutation of the face down card and the remaining two face up cards to code the offset of the face down card from the first card.
+Case 1. there are two cards with the same suit: Say there are two $\spadesuit$ cards. The Assistant proceeds as in the original card trick: he puts one of the $\spadesuit$ cards face up as the first card. He will place the second $\spadesuit$ card face down. He then uses a permutation of the face down card and the remaining two face up cards to code the offset of the face down card from the first card.
 
 Case 2. all four cards have different suits: Assign numbers 0, 1, 2, 3 to the four suits in some agreed upon way. The Assistant computes $s$ the sum modulo 4 of the ranks of the four cards, and chooses the card with suit $s$ to be placed face down as the first card. He then uses a permutation of the remaining three face-up cards to code the rank of the face down card.
 

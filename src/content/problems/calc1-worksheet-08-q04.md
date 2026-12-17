@@ -15,55 +15,113 @@ topics:
   - "integration-techniques"
 difficulty: 2
 question_format: "open"
-verification: "self-derived"
+verification: "computed-verified"
+verification_script: "pipeline/verify/calc1-worksheet-08-q04.py"
 source_files:
   - "calc_01/worksheets/worksheet_08.pdf (p. 2)"
   - "calc_01/worksheets/worksheet_08.pdf (p. 3)"
   - "calc_01/worksheets/worksheet_08.pdf (p. 4)"
 rubric_files: []
 has_diagram: false
-has_illegible: true
+has_illegible: false
 audit_notes:
-  - "Parts a to n exist only as embedded equation images (6 images on page 2, 5 on page 3, 3 on page 4) with no text layer. This session cannot read image content, so the integrands could not be determined."
-  - "Difficulty 2 is a placeholder: the actual difficulty cannot be assessed without the statements."
+  - "Parts a to n exist only as embedded equation images (6 images on page 2, 5 on page 3, 3 on page 4) with no text layer. Each integral was transcribed from a 300 dpi render and cross-checked with hosted math-OCR (pdf_ocr_region formula mode) at the same bbox, since the raster glyphs are below direct reading resolution. The two independent readings agree on every part."
 ---
 
 ## Problem
 
 4. Tentukan hasil dari setiap integral tak tentu berikut menggunakan metode yang sudah Anda pelajari.
 
-a. [ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 2 - embedded equation image, no text layer]
+a. $\int (3t^2 + 2\csc^2 t)\,dt$
 
-b. [ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 2 - embedded equation image, no text layer]
+b. $\int \dfrac{y^3 - 9y^2 + 20y}{y - 4}\,dy$
 
-c. [ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 2 - embedded equation image, no text layer]
+c. $\int \dfrac{6}{\sqrt{4 - 4x^2}}\,dx$
 
-d. [ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 2 - embedded equation image, no text layer]
+d. $\int -(\cos x)^2 \sin x\,dx$
 
-e. [ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 2 - embedded equation image, no text layer]
+e. $\int \tan x\,dx$
 
-f. [ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 2 - embedded equation image, no text layer]
+f. $\int \cot x\,dx$
 
-g. [ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 3 - embedded equation image, no text layer]
+g. $\int \dfrac{e^x}{e^{2x} + 1}\,dx$
 
-h. [ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 3 - embedded equation image, no text layer]
+h. $\int \cos^2 x\,dx$
 
-i. [ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 3 - embedded equation image, no text layer]
+i. $\int x\,4^{x^2+1}\,dx$
 
-j. [ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 3 - embedded equation image, no text layer]
+j. $\int \dfrac{dx}{(3 - 5x)^4}$
 
-k. [ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 3 - embedded equation image, no text layer]
+k. $\int \dfrac{\cot(\ln x)}{x}\,dx$
 
-l. [ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 4 - embedded equation image, no text layer]
+l. $\int \dfrac{dx}{9x^2 + 18x + 10}$
 
-m. [ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 4 - embedded equation image, no text layer]
+m. $\int x\sqrt{x + 13}\,dx$
 
-n. [ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 4 - embedded equation image, no text layer]
+n. $\int \dfrac{x^2 + 3x}{\sqrt{x + 4}}\,dx$
 
 ## Hint
 
-No hint is possible. Each part is an embedded equation image without a text layer, and this session cannot read image content.
+Match each integral to a technique you have already learned, then check each answer by differentiating it. Most parts reduce to a standard form after one rewrite or one substitution, and the quadratic denominators become a single square.
 
 ## Solution
 
-Every part of this problem is unreadable in this session, because the integrands are raster equation images with no text layer. Guessing an integrand would invent the problem, so no solution is attempted. Re-extract pages 2 to 4 with OCR or a vision-capable reader to recover parts a to n.
+**a.** The integrand is a sum of standard forms, since $\csc^2 t$ is the derivative of $-\cot t$:
+
+$$\int (3t^2 + 2\csc^2 t)\,dt = t^3 - 2\cot t + C.$$
+
+**b.** Factor the numerator: $y^3 - 9y^2 + 20y = y(y^2 - 9y + 20) = y(y - 4)(y - 5)$. Dividing by $y - 4$ leaves $y(y - 5) = y^2 - 5y$.
+
+$$\int \frac{y^3 - 9y^2 + 20y}{y - 4}\,dy = \int (y^2 - 5y)\,dy = \frac{y^3}{3} - \frac{5y^2}{2} + C.$$
+
+**c.** Write $4 - 4x^2 = 4(1 - x^2)$, which makes the integrand $\frac{6}{2\sqrt{1 - x^2}} = \frac{3}{\sqrt{1 - x^2}}$:
+
+$$\int \frac{6}{\sqrt{4 - 4x^2}}\,dx = 3\arcsin x + C.$$
+
+**d.** Substitute $u = \cos x$ with $du = -\sin x\,dx$:
+
+$$\int -(\cos x)^2 \sin x\,dx = \int u^2\,du = \frac{u^3}{3} + C = \frac{\cos^3 x}{3} + C.$$
+
+**e.** Rewrite $\tan x = \frac{\sin x}{\cos x}$ and substitute $u = \cos x$, $du = -\sin x\,dx$:
+
+$$\int \tan x\,dx = -\ln|\cos x| + C = \ln|\sec x| + C.$$
+
+**f.** Rewrite $\cot x = \frac{\cos x}{\sin x}$ and substitute $u = \sin x$, $du = \cos x\,dx$:
+
+$$\int \cot x\,dx = \ln|\sin x| + C.$$
+
+**g.** Substitute $u = e^x$, $du = e^x\,dx$, with $e^{2x} = u^2$:
+
+$$\int \frac{e^x}{e^{2x} + 1}\,dx = \int \frac{du}{u^2 + 1} = \arctan u + C = \arctan\left(e^x\right) + C.$$
+
+**h.** Use $\cos^2 x = \frac{1 + \cos 2x}{2}$:
+
+$$\int \cos^2 x\,dx = \int \frac{1 + \cos 2x}{2}\,dx = \frac{x}{2} + \frac{\sin 2x}{4} + C.$$
+
+**i.** Substitute $u = x^2 + 1$, $du = 2x\,dx$:
+
+$$\int x\,4^{x^2+1}\,dx = \frac{1}{2}\int 4^u\,du = \frac{4^u}{2\ln 4} + C = \frac{4^{x^2+1}}{2\ln 4} + C.$$
+
+**j.** Substitute $u = 3 - 5x$, $du = -5\,dx$:
+
+$$\int \frac{dx}{(3 - 5x)^4} = -\frac{1}{5}\int u^{-4}\,du = -\frac{1}{5}\cdot\frac{u^{-3}}{-3} + C = \frac{1}{15(3 - 5x)^3} + C.$$
+
+**k.** Substitute $u = \ln x$, $du = \frac{dx}{x}$:
+
+$$\int \frac{\cot(\ln x)}{x}\,dx = \int \cot u\,du = \ln|\sin u| + C = \ln|\sin(\ln x)| + C.$$
+
+**l.** Complete the square: $9x^2 + 18x + 10 = (3x + 3)^2 + 1$. With $u = 3x + 3$, $du = 3\,dx$:
+
+$$\int \frac{dx}{9x^2 + 18x + 10} = \frac{1}{3}\int \frac{du}{u^2 + 1} = \frac{1}{3}\arctan(3x + 3) + C.$$
+
+**m.** Substitute $u = x + 13$, giving $x = u - 13$ and $dx = du$:
+
+$$\int x\sqrt{x + 13}\,dx = \int (u - 13)u^{1/2}\,du = \int \left(u^{3/2} - 13u^{1/2}\right)du = \frac{2}{5}u^{5/2} - \frac{26}{3}u^{3/2} + C,$$
+
+that is, $\frac{2}{5}(x + 13)^{5/2} - \frac{26}{3}(x + 13)^{3/2} + C$.
+
+**n.** Substitute $u = x + 4$, so $x = u - 4$, $x^2 + 3x = u^2 - 5u + 4$, and $dx = du$:
+
+$$\int \frac{x^2 + 3x}{\sqrt{x + 4}}\,dx = \int \left(u^{3/2} - 5u^{1/2} + 4u^{-1/2}\right)du = \frac{2}{5}u^{5/2} - \frac{10}{3}u^{3/2} + 8u^{1/2} + C,$$
+
+that is, $\frac{2}{5}(x + 4)^{5/2} - \frac{10}{3}(x + 4)^{3/2} + 8\sqrt{x + 4} + C$.

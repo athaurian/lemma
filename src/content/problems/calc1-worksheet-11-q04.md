@@ -14,33 +14,51 @@ topics:
   - "definite-integrals"
 difficulty: 2
 question_format: "open"
-verification: "self-derived"
+verification: "computed-verified"
+verification_script: "pipeline/verify/calc1-worksheet-11-q04.py"
 source_files:
   - "calc_01/worksheets/worksheet_11_reg.pdf (p. 5)"
 rubric_files: []
 has_diagram: false
-has_illegible: true
+has_illegible: false
 audit_notes:
-  - "The three given integral values and parts a to d are embedded equation images (7 images on page 5) with no text layer. This session cannot read image content, so the values and integrands could not be determined."
-  - "Difficulty 2 is a placeholder: the actual difficulty cannot be assessed without the statements."
+  - "Recovered on 2026-12-17 from 300 dpi render crops of the embedded equation images on page 5. The three given values and parts a to d were checked against their pixel masks, and hosted math-OCR agreed with the final reading."
 ---
 
 ## Problem
 
-4. Diketahui [ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 5 - given value 1], [ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 5 - given value 2], dan [ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 5 - given value 3]. Tentukan hasil dari integral-integral berikut.
+4. Diketahui $\int_0^3 f(x)\,dx = 2$, $\int_3^6 f(x)\,dx = -5$, dan $\int_3^6 g(x)\,dx = 1$. Tentukan hasil dari integral-integral berikut.
 
-a. [ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 5 - embedded equation image, no text layer]
+a. $\int_0^3 5f(x)\,dx$
 
-b. [ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 5 - embedded equation image, no text layer]
+b. $\int_3^6 (-3g(x))\,dx$
 
-c. [ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 5 - embedded equation image, no text layer]
+c. $\int_3^6 (3f(x) - g(x))\,dx$
 
-d. [ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 5 - embedded equation image, no text layer]
+d. $\int_6^3 (f(x) + 2g(x))\,dx$
 
 ## Hint
 
-No hint is possible. The given values and the requested integrals are embedded equation images without a text layer, and this session cannot read image content.
+Linearity of the definite integral lets you pull constants out and split sums: $\int (\alpha f + \beta g) = \alpha\int f + \beta\int g$. Reversing the limits flips the sign: $\int_b^a = -\int_a^b$.
 
 ## Solution
 
-Every part of this problem is unreadable in this session, because the given values and the integrands are raster equation images with no text layer. Guessing them would invent the problem, so no solution is attempted. Re-extract page 5 with a vision-capable reader to recover the givens and parts a to d.
+The given values are
+
+$$\int_0^3 f(x)\,dx = 2, \qquad \int_3^6 f(x)\,dx = -5, \qquad \int_3^6 g(x)\,dx = 1.$$
+
+**a.** Linearity of the definite integral extracts the constant factor:
+
+$$\int_0^3 5f(x)\,dx = 5\int_0^3 f(x)\,dx = 5\cdot 2 = \boxed{10}.$$
+
+**b.** Here the limits match the given interval of $g$:
+
+$$\int_3^6 (-3g(x))\,dx = -3\int_3^6 g(x)\,dx = -3\cdot 1 = \boxed{-3}.$$
+
+**c.** Split the integral over the sum and pull out the coefficients:
+
+$$\int_3^6 (3f(x) - g(x))\,dx = 3\int_3^6 f(x)\,dx - \int_3^6 g(x)\,dx = 3(-5) - 1 = \boxed{-16}.$$
+
+**d.** The limits are reversed, so swap them and change the sign, then split:
+
+$$\int_6^3 (f(x) + 2g(x))\,dx = -\int_3^6 (f(x) + 2g(x))\,dx = -\left(\int_3^6 f(x)\,dx + 2\int_3^6 g(x)\,dx\right) = -(-5 + 2\cdot 1) = \boxed{3}.$$

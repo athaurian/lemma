@@ -21,9 +21,7 @@ source_files:
   - "md_01/refs/mcs_mit.pdf (PDF pp. 718-719 / book pp. 710-711)"
 rubric_files: []
 has_diagram: false
-has_illegible: true
-audit_notes:
-  - "The suit symbols of the example hand on page 718 could not be recovered from the text layer, so they are marked ILLEGIBLE."
+has_illegible: false
 ---
 
 ## Problem
@@ -32,7 +30,7 @@ Problem 15.34.
 
 Indicate how many 5-card hands there are of each of the following kinds.
 
-(a) A Sequence is a hand consisting of five consecutive cards of any suit, such as $5\,6\,7\,8\,9$ [ILLEGIBLE: mcs_mit.pdf, page 718 - suit symbols of the example hand]:
+(a) A Sequence is a hand consisting of five consecutive cards of any suit, such as $5\heartsuit\,6\heartsuit\,7\spadesuit\,8\spadesuit\,9\clubsuit$:
 
 Note that an ace may either be high (as in 10-J-Q-K-A), or low (as in A-2-3-4-5), but can't go "around the corner" (that is, Q-K-A-2-3 is not a sequence).
 
