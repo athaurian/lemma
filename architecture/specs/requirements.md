@@ -75,7 +75,7 @@ The site should look and feel like a freshly typeset LaTeX article printed on cr
      - Problem count and total points (if available)
      - Personal solved count (such as `4 / 6 solved`)
 
-   - Clicking an assessment opens the full reconstructed paper in exact original `question_number` order (such as `/paper/calc1-2024-1-uts`), with an optional top toggle to collapse/expand all solutions for review.
+   - Clicking an assessment opens the full reconstructed paper in exact original `question_number` order (such as `/{course}/papers/calc1-2024-1-uts`), with an optional top toggle to collapse/expand all solutions for review.
 
 3. **By Topic -> Difficulty View:**
 
@@ -105,9 +105,9 @@ The site should look and feel like a freshly typeset LaTeX article printed on cr
 
    - Checklist ticks persist in `math_archive_state_v2` under the `roadmap` field and travel with the Progress export and import. Legacy progress-only imports leave stored ticks unchanged.
 
-5. **Single-Problem Permalink (`/problem/<id>`):**
+5. **Single-Problem Permalink (`/{course}/questions/<id>`):**
 
-   - Clean permalink for every individual problem (used by `Random Unsolved`, `/audit` links, and cross-problem `references`).
+   - Clean permalink for every individual problem (used by `Random Unsolved`, `/audit` links, and cross-problem `references`). The earlier `/problem/<id>` URL remains as a static redirect stub with a canonical link, and the current-question query parameter is `question` (`q` is still read).
 
 ### 4.3 Interactive Features (Zero-Bloat Client JS)
 
@@ -167,7 +167,7 @@ Keep client JavaScript minimal and dependency-free (vanilla TypeScript modules o
 
      - Pipeline stats (total source files, parsed units, total problems, breakdown by verification tier).
 
-     - **Needs Manual Check** sections with direct `/problem/<id>` links:
+     - **Needs Manual Check** sections with direct `/{course}/questions/<id>` links:
 
        1. `[ILLEGIBLE]` problems (with exact file + page references).
 
