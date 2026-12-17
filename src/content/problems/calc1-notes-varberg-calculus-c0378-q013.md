@@ -22,9 +22,8 @@ source_files:
 - /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 382)
 rubric_files: []
 has_diagram: false
-has_illegible: true
 audit_notes:
-- The source text layer omits part of this problem; the missing part is marked ILLEGIBLE.
+- Recovered on 2026-12-15 from a render of PDF p. 382. Problem 13 prints no limits. The pi/4 superscript in the span dump belongs to problem 15.
 duplicate_of: calc1-notes-varberg-calculus-c0399-q221
 also_appeared_in:
 - calc1-notes-varberg-calculus-c0399-q221
@@ -294,7 +293,7 @@ also_appeared_in:
 
 ## Problem
 
-$\int_{\pi/4} \frac{\sin\sqrt{t}}{\sqrt{t}}\,dt$
+$\int \frac{\sin\sqrt{t}}{\sqrt{t}}\,dt$
 
 ## Hint
 
@@ -302,4 +301,4 @@ Substitute $u = \sqrt{t}$.
 
 ## Solution
 
-Let $u = \sqrt{t}$, so $du = \frac{dt}{2\sqrt{t}}$. Then $\int \frac{\sin\sqrt{t}}{\sqrt{t}}\,dt = 2\int\sin u\,du = \boxed{-2\cos\sqrt{t} + C}$. [ILLEGIBLE: Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf, page 382 - the printed upper limit is missing from the text layer]
+Let $u = \sqrt{t}$, so $du = \frac{dt}{2\sqrt{t}}$. Then $\int \frac{\sin\sqrt{t}}{\sqrt{t}}\,dt = 2\int\sin u\,du = \boxed{-2\cos\sqrt{t} + C}$.

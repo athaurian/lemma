@@ -22,9 +22,8 @@ source_files:
 - /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 382)
 rubric_files: []
 has_diagram: false
-has_illegible: true
 audit_notes:
-- The source text layer omits part of this problem; the missing part is marked ILLEGIBLE.
+- Recovered on 2026-12-15 from a render of PDF p. 382. Problem 16 prints the limits 0 and 3/4. The earlier transcription dropped the 3/4 superscript into problem 14.
 duplicate_of: calc1-notes-varberg-calculus-c0399-q221
 also_appeared_in:
 - calc1-notes-varberg-calculus-c0399-q221
@@ -294,7 +293,7 @@ also_appeared_in:
 
 ## Problem
 
-$\int_0 \frac{\sin\sqrt{1-x}}{\sqrt{1-x}}\,dx$
+$\int_0^{3/4} \frac{\sin\sqrt{1-x}}{\sqrt{1-x}}\,dx$
 
 ## Hint
 
@@ -302,4 +301,4 @@ Substitute $u = \sqrt{1-x}$.
 
 ## Solution
 
-Let $u = \sqrt{1-x}$, so $du = -\frac{dx}{2\sqrt{1-x}}$. Then $\int\frac{\sin\sqrt{1-x}}{\sqrt{1-x}}\,dx = -2\int\sin u\,du = \boxed{2\cos\sqrt{1-x} + C}$. [ILLEGIBLE: Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf, page 382 - the printed upper limit is missing from the text layer]
+Let $u = \sqrt{1-x}$, so $du = -\frac{dx}{2\sqrt{1-x}}$. Then $\int\frac{\sin\sqrt{1-x}}{\sqrt{1-x}}\,dx = -2\int\sin u\,du = 2\cos\sqrt{1-x} + C$. Evaluate at the limits to get $2\cos\sqrt{1-\frac{3}{4}} - 2\cos\sqrt{1-0} = 2\cos\frac{1}{2} - 2\cos 1 = \boxed{2\cos\frac{1}{2} - 2\cos 1}$.
