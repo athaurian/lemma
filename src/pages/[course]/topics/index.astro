@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import roadmapData from '../../../data/roadmap.json';
 import taxonomy from '../../../../pipeline/taxonomy.json';
 import { COURSE_NAMES, getProblems, type Course } from '../../../lib/problems';
 
@@ -9,10 +10,12 @@ export function getStaticPaths() {
 
 const course = Astro.params.course as Course;
 const problems = await getProblems(course);
+const roadmapSlugs = new Set(Object.keys((roadmapData as Record<string, Record<string, unknown>>)[course] ?? {}));
 const topics = taxonomy.courses[course].topics.map((topic) => ({
   slug: topic.slug,
   title: topic.title,
   order: topic.order,
+  hasRoadmap: roadmapSlugs.has(topic.slug),
   count: problems.filter((problem) => problem.data.topics.includes(topic.slug)).length,
 }));
 ---
@@ -20,15 +23,25 @@ const topics = taxonomy.courses[course].topics.map((topic) => ({
 <Base title={`${COURSE_NAMES[course]} - Topics`} {course}>
   <p class="breadcrumb"><a href={`/${course}`}>Question browser</a></p>
   <h1 class="page-title">Topics</h1>
-  <p class="page-sub">Browse the archive by BRP unit. Each topic opens in the question browser.</p>
+  <p class="page-sub">Browse the archive by BRP unit. Post-midterm topics open their study roadmap. The question count opens the same topic in the question browser.</p>
 
   <ol class="topic-index">
     {topics.map((topic) => (
       <li>
-        <a href={`/${course}?topic=${topic.slug}`}>
-          <span>{topic.order}. {topic.title}</span>
+        {topic.hasRoadmap ? (
+          <a class="topic-main" href={`/${course}/roadmap/${topic.slug}`}>
+            <span>{topic.order}. {topic.title}</span>
+          </a>
+        ) : (
+          <a class="topic-main" href={`/${course}?topic=${topic.slug}`}>
+            <span>{topic.order}. {topic.title}</span>
+          </a>
+        )}
+        {topic.hasRoadmap ? (
+          <a class="topic-count" href={`/${course}?topic=${topic.slug}`}>{topic.count} questions</a>
+        ) : (
           <span class="topic-count">{topic.count} questions</span>
-        </a>
+        )}
       </li>
     ))}
   </ol>

@@ -47,13 +47,17 @@ Pipeline dependencies (Python 3, TeX, Poppler, and OCR tools) are only required 
 | ----------------------- | ------------------------------------------------------------------------------- |
 | `src/content/problems/` | Tracked Markdown problem entries                                                |
 | `src/content.config.ts` | Astro content collection and Zod schema                                         |
-| `src/pages/`            | By Paper and By Topic views, paper pages, problem permalinks, `/audit`          |
+| `src/pages/`            | By Paper and By Topic views, paper pages, problem permalinks, topic roadmaps, `/audit` |
 | `src/components/`       | Header, problem card, filter bar                                                |
 | `src/scripts/app.ts`    | Progress tracking, filters, keyboard shortcuts, print modes                     |
 | `src/styles/global.css` | Black-and-white design system and print stylesheet                              |
 | `public/fonts/`         | Locally bundled Latin Modern WOFF2 fonts *(untracked)*                          |
 | `public/diagrams/`      | Rendered TikZ SVGs and monochrome fallback crops *(untracked)*                  |
 | `pipeline/`             | Extraction pipeline, scope/schema docs, and taxonomy *(working data untracked)* |
+
+## Topic roadmaps
+
+Each post-midterm topic has a study roadmap at `/<course>/roadmap/<topic>`. A roadmap states the syllabus outcome, the prerequisite topics, the textbook sections in scope, and an ordered checklist of techniques to master before the final exam. Coverage counts, the difficulty split, and final exam appearances are computed from the archive at build time. Checklist ticks persist in the browser like problem progress and are included in the Progress export.
 
 ## Updating the archive
 
@@ -63,9 +67,9 @@ For pipeline setup, execution steps, schema contracts, and validation commands, 
 
 ## Export and import progress
 
-Progress marks and display preferences are stored in the browser under `math_archive_state_v2`. The older progress-only entry `math_archive_progress_v1` is migrated on first load. Open `Progress` in the header to see the JSON, then:
+Progress marks, display preferences, and roadmap checklist ticks are stored in the browser under `math_archive_state_v2`. The older progress-only entry `math_archive_progress_v1` is migrated on first load. Open `Progress` in the header to see the JSON, then:
 
-- **Export JSON** downloads a `math_archive_state.json` backup containing progress and preferences.
+- **Export JSON** downloads a `math_archive_state.json` backup containing progress, preferences, and roadmap ticks.
 - **Import JSON** pastes a backup back into the text area and applies it. Legacy progress-only backups are accepted and do not modify the current preferences.
 
 ## Verification badges and `/audit`

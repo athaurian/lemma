@@ -6,9 +6,12 @@
 // failing the app.
 //
 // The `math_archive_state_v2` entry stores `version`, `progress` (problem id to
-// `solved` or `flagged`) and `preferences` (`dedupe` and `reviewOnly`). The
-// pre-v2 progress-only entry `math_archive_progress_v1` is migrated on first
-// load and left in place as a fallback.
+// `solved` or `flagged`), `preferences` (`dedupe` and `reviewOnly`), and
+// `roadmap` (roadmap item id to ticked). The roadmap field is additive within
+// version 2, so older exports without it import cleanly and leave stored
+// ticks unchanged. The pre-v2 progress-only entry
+// `math_archive_progress_v1` is migrated on first load and left in place as a
+// fallback.
 
 export type ProgressStatus = "solved" | "flagged";
 export type ProgressMap = Record<string, ProgressStatus>;
@@ -18,14 +21,18 @@ export interface AppPreferences {
   reviewOnly: boolean;
 }
 
+export type RoadmapMap = Record<string, boolean>;
+
 export interface AppState {
   progress: ProgressMap;
   preferences: AppPreferences;
+  roadmap: RoadmapMap;
 }
 
 export type StateChange =
   | { kind: "progress"; id: string; status: ProgressStatus | null }
-  | { kind: "preferences"; preferences: AppPreferences };
+  | { kind: "preferences"; preferences: AppPreferences }
+  | { kind: "roadmap"; id: string; ticked: boolean };
 
 const STATE_KEY = "math_archive_state_v2";
 const LEGACY_PROGRESS_KEY = "math_archive_progress_v1";
@@ -49,6 +56,15 @@ export function parseProgress(value: unknown): ProgressMap {
     if (id && isStatus(status)) progress[id] = status;
   }
   return progress;
+}
+
+export function parseRoadmap(value: unknown): RoadmapMap {
+  if (!isRecord(value)) return {};
+  const roadmap: RoadmapMap = {};
+  for (const [id, ticked] of Object.entries(value)) {
+    if (id && ticked === true) roadmap[id] = true;
+  }
+  return roadmap;
 }
 
 export function parsePreferences(value: unknown): AppPreferences {
@@ -83,6 +99,7 @@ function loadState(): AppState {
     return {
       progress: parseProgress(stored.progress),
       preferences: parsePreferences(stored.preferences),
+      roadmap: parseRoadmap(stored.roadmap),
     };
   }
   const legacy = readJson(LEGACY_PROGRESS_KEY);
@@ -90,17 +107,28 @@ function loadState(): AppState {
     const migrated: AppState = {
       progress: parseProgress(legacy),
       preferences: { ...DEFAULT_PREFERENCES },
+      roadmap: {},
     };
     writeJson(STATE_KEY, { version: STATE_VERSION, ...migrated });
     return migrated;
   }
-  return { progress: {}, preferences: { ...DEFAULT_PREFERENCES } };
+  return { progress: {}, preferences: { ...DEFAULT_PREFERENCES }, roadmap: {} };
 }
 
 const state = loadState();
 
-function storedState(): { version: number; progress: ProgressMap; preferences: AppPreferences } {
-  return { version: STATE_VERSION, progress: state.progress, preferences: state.preferences };
+function storedState(): {
+  version: number;
+  progress: ProgressMap;
+  preferences: AppPreferences;
+  roadmap: RoadmapMap;
+} {
+  return {
+    version: STATE_VERSION,
+    progress: state.progress,
+    preferences: state.preferences,
+    roadmap: state.roadmap,
+  };
 }
 
 function persist(): void {
@@ -151,6 +179,18 @@ export function clearProgress(): void {
   replaceProgress({});
 }
 
+export function isTicked(id: string): boolean {
+  return state.roadmap[id] === true;
+}
+
+export function setTick(id: string, ticked: boolean): void {
+  if (!id) return;
+  if (ticked) state.roadmap[id] = true;
+  else delete state.roadmap[id];
+  persist();
+  announce({ kind: "roadmap", id, ticked });
+}
+
 export function onStateChange(handler: (change: StateChange) => void): () => void {
   const listener = (event: Event) => {
     handler((event as CustomEvent<StateChange>).detail);
@@ -168,20 +208,30 @@ export function serializeState(): string {
 export interface ImportedState {
   progress: ProgressMap;
   preferences: AppPreferences | undefined;
+  roadmap: RoadmapMap | undefined;
 }
 
 export function parseImportedState(value: unknown): ImportedState | null {
   if (!isRecord(value)) return null;
-  if (typeof value.version === "number" && value.version > STATE_VERSION) return null;
+  // A present version must be numeric and no newer than this build understands.
+  // An absent version stays accepted for hand-written and legacy backups.
+  if ("version" in value && (typeof value.version !== "number" || value.version > STATE_VERSION)) {
+    return null;
+  }
   if (isRecord(value.progress)) {
+    // A present roadmap record replaces stored ticks after sanitizing, even
+    // when every value was corrupt and the result is empty. An absent or
+    // non-record roadmap leaves stored ticks unchanged, matching how legacy
+    // progress-only backups treat preferences.
     return {
       progress: parseProgress(value.progress),
       preferences: isRecord(value.preferences) ? parsePreferences(value.preferences) : undefined,
+      roadmap: isRecord(value.roadmap) ? parseRoadmap(value.roadmap) : undefined,
     };
   }
   const progress = parseProgress(value);
   if (!Object.keys(progress).length && Object.keys(value).length) return null;
-  return { progress, preferences: undefined };
+  return { progress, preferences: undefined, roadmap: undefined };
 }
 
 export function importState(value: unknown): boolean {
@@ -189,8 +239,10 @@ export function importState(value: unknown): boolean {
   if (!imported) return false;
   state.progress = imported.progress;
   if (imported.preferences) state.preferences = imported.preferences;
+  if (imported.roadmap) state.roadmap = imported.roadmap;
   persist();
   announce({ kind: "progress", id: "", status: null });
   if (imported.preferences) announce({ kind: "preferences", preferences: preferences() });
+  if (imported.roadmap) announce({ kind: "roadmap", id: "", ticked: false });
   return true;
 }
