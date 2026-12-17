@@ -12,8 +12,7 @@ const papers = groupPapers(problems);
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
-<Base title={`${COURSE_NAMES[course]} - Papers`} {course}>
-  <p class="breadcrumb"><a href={`${base}/${course}`}>Question browser</a></p>
+<Base title={`${COURSE_NAMES[course]} - Papers`} {course} view="papers">
   <h1 class="page-title">Papers</h1>
   <p class="page-sub">{papers.length} papers, {problems.length} questions.</p>
 

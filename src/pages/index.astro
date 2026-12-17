@@ -21,9 +21,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
         <h2>{COURSE_NAMES[course]}</h2>
         <p class="course-count">{counts.get(course) ?? 0} questions</p>
         <div class="course-actions">
-          <a class="primary-link" href={`${base}/${course}`}><span>Open question browser</span><ArrowRight class="icon" /></a>
+          <a class="primary-link" href={`${base}/${course}`}><span>Questions</span><ArrowRight class="icon" /></a>
           <a href={`${base}/${course}/papers`}><BookOpen class="icon" /><span>Papers</span></a>
-          <a href={`${base}/${course}/topics`}><Route class="icon" /><span>Topics and roadmaps</span></a>
+          <a href={`${base}/${course}/topics`}><Route class="icon" /><span>Topics</span></a>
         </div>
       </section>
     ))}

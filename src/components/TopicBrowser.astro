@@ -1,57 +1,81 @@
 ---
-import { BookOpen, GraduationCap } from '@lucide/astro';
-import { COURSE_NAMES, type Course } from '../lib/problems';
+import { X } from '@lucide/astro';
 
 export interface TopicCount {
   slug: string;
   title: string;
   order: number;
   count: number;
+  hasRoadmap: boolean;
 }
 
 interface Props {
-  course: Course;
   topics: TopicCount[];
   total: number;
 }
-const { course, topics, total } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const courses: Course[] = ['calc1', 'dm1'];
+const { topics, total } = Astro.props;
 ---
 
 <div class="topic-browser-body">
-  <nav class="course-switch" aria-label="Course">
-    {courses.map((item) => (
-      <a href={`${base}/${item}`} class:list={['course-link', { active: item === course }]} aria-current={item === course ? 'page' : undefined}>
-        <GraduationCap class="icon" />
-        <span>{COURSE_NAMES[item]}</span>
-      </a>
-    ))}
-  </nav>
+  <section class="sidebar-section">
+    <div class="search-control">
+      <label class="sr-only" for="browser-search">Search questions</label>
+      <input id="browser-search" type="search" placeholder="Search questions" autocomplete="off" spellcheck="false" />
+      <button type="button" class="icon-button search-clear" id="browser-search-clear" aria-label="Clear search" hidden>
+        <X class="icon" />
+      </button>
+    </div>
+    <p class="sidebar-hint">Matches statement text, paper titles, and question labels. Press <kbd>/</kbd> to focus.</p>
+  </section>
 
   <section class="sidebar-section" aria-labelledby="topics-label">
-    <h2 class="sidebar-label" id="topics-label">Topics</h2>
+    <h2 class="sidebar-label" id="topics-label">Filter by topic</h2>
     <div class="topic-list" role="group" aria-labelledby="topics-label">
-      <button type="button" class="topic-option" data-topic="all" data-topic-title="All topics" aria-pressed="true">
+      <button type="button" class="topic-option" data-topic="all" data-topic-title="All topics" data-roadmap="false" aria-pressed="true">
         <span>All topics</span>
         <span class="topic-count">{total}</span>
       </button>
       {topics.map((topic) => (
-        <button type="button" class="topic-option" data-topic={topic.slug} data-topic-title={topic.title} aria-pressed="false">
+        <button type="button" class="topic-option" data-topic={topic.slug} data-topic-title={topic.title} data-roadmap={String(topic.hasRoadmap)} aria-pressed="false">
           <span>{topic.order}. {topic.title}</span>
           <span class="topic-count">{topic.count}</span>
         </button>
       ))}
     </div>
+    <a class="sidebar-roadmap-link" id="topic-roadmap-link" hidden>Study roadmap for this topic</a>
   </section>
 
-  <section class="sidebar-section" aria-labelledby="display-label">
-    <h2 class="sidebar-label" id="display-label">Display</h2>
+  <section class="sidebar-section" aria-labelledby="filters-label">
+    <h2 class="sidebar-label" id="filters-label">Filters</h2>
+
+    <fieldset class="filter-group">
+      <legend>Type</legend>
+      <label class="check-row"><input type="checkbox" data-browser-filter-type="exam" /> Exam</label>
+      <label class="check-row"><input type="checkbox" data-browser-filter-type="quiz" /> Quiz</label>
+      <label class="check-row"><input type="checkbox" data-browser-filter-type="worksheet" /> Worksheet</label>
+      <label class="check-row"><input type="checkbox" data-browser-filter-type="other" /> Other</label>
+    </fieldset>
+
+    <fieldset class="filter-group">
+      <legend>Status</legend>
+      <label class="check-row"><input type="radio" name="browser-status-filter" value="all" checked /> All</label>
+      <label class="check-row"><input type="radio" name="browser-status-filter" value="unseen" /> Unseen</label>
+      <label class="check-row"><input type="radio" name="browser-status-filter" value="solved" /> Solved</label>
+      <label class="check-row"><input type="radio" name="browser-status-filter" value="flagged" /> Flagged</label>
+    </fieldset>
+
+    <fieldset class="filter-group">
+      <legend>Verification</legend>
+      <label class="check-row"><input type="radio" name="browser-verification-filter" value="all" checked /> All</label>
+      <label class="check-row"><input type="radio" name="browser-verification-filter" value="verified" /> Verified only</label>
+      <label class="check-row"><input type="radio" name="browser-verification-filter" value="review" /> Needs review only</label>
+    </fieldset>
+
     <label class="check-row"><input type="checkbox" data-browser-filter="dedupe" checked /> Hide duplicates</label>
-    <label class="check-row"><input type="checkbox" data-browser-filter="review" /> Only needs review</label>
-  </section>
 
-  <nav class="sidebar-links" aria-label="Archive">
-    <a href={`${base}/${course}/papers`}><BookOpen class="icon" /><span>Paper index</span></a>
-  </nav>
+    <p class="filter-match" id="filter-match" hidden>
+      <span id="filter-match-count"></span>
+      <button type="button" class="filter-clear-btn" id="filter-clear-all">Clear all filters</button>
+    </p>
+  </section>
 </div>

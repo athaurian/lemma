@@ -6,19 +6,25 @@
 // failing the app.
 //
 // The `math_archive_state_v2` entry stores `version`, `progress` (problem id to
-// `solved` or `flagged`), `preferences` (`dedupe` and `reviewOnly`), and
-// `roadmap` (roadmap item id to ticked). The roadmap field is additive within
-// version 2, so older exports without it import cleanly and leave stored
-// ticks unchanged. The pre-v2 progress-only entry
-// `math_archive_progress_v1` is migrated on first load and left in place as a
-// fallback.
+// `solved` or `flagged`), `preferences` (`dedupe`, `types`, `status`, and
+// `verification`), and `roadmap` (roadmap item id to ticked). Preference and
+// roadmap fields are additive within version 2, so older exports without them
+// import cleanly and leave stored ticks unchanged. Older exports may carry
+// the legacy boolean `reviewOnly` preference instead of `verification`. The
+// pre-v2 progress-only entry `math_archive_progress_v1` is migrated on first
+// load and left in place as a fallback.
 
 export type ProgressStatus = "solved" | "flagged";
 export type ProgressMap = Record<string, ProgressStatus>;
 
+export type StatusFilter = "all" | "unseen" | "solved" | "flagged";
+export type VerificationFilter = "all" | "verified" | "review";
+
 export interface AppPreferences {
   dedupe: boolean;
-  reviewOnly: boolean;
+  types: string[];
+  status: StatusFilter;
+  verification: VerificationFilter;
 }
 
 export type RoadmapMap = Record<string, boolean>;
@@ -39,7 +45,16 @@ const LEGACY_PROGRESS_KEY = "math_archive_progress_v1";
 const STATE_VERSION = 2;
 const STATE_EVENT = "lemma:state";
 
-export const DEFAULT_PREFERENCES: AppPreferences = { dedupe: true, reviewOnly: false };
+export const DEFAULT_PREFERENCES: AppPreferences = {
+  dedupe: true,
+  types: [],
+  status: "all",
+  verification: "all",
+};
+
+const TYPE_FILTERS = ["exam", "quiz", "worksheet", "other"];
+const STATUS_FILTERS: StatusFilter[] = ["all", "unseen", "solved", "flagged"];
+const VERIFICATION_FILTERS: VerificationFilter[] = ["all", "verified", "review"];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -69,10 +84,25 @@ export function parseRoadmap(value: unknown): RoadmapMap {
 
 export function parsePreferences(value: unknown): AppPreferences {
   const record = isRecord(value) ? value : {};
+  const types = Array.isArray(record.types)
+    ? record.types.filter(
+        (item): item is string => typeof item === "string" && TYPE_FILTERS.includes(item),
+      )
+    : [];
+  const status = STATUS_FILTERS.includes(record.status as StatusFilter)
+    ? (record.status as StatusFilter)
+    : DEFAULT_PREFERENCES.status;
+  // Legacy exports store verification as the boolean `reviewOnly` flag.
+  const verification = VERIFICATION_FILTERS.includes(record.verification as VerificationFilter)
+    ? (record.verification as VerificationFilter)
+    : record.reviewOnly === true
+      ? "review"
+      : DEFAULT_PREFERENCES.verification;
   return {
     dedupe: typeof record.dedupe === "boolean" ? record.dedupe : DEFAULT_PREFERENCES.dedupe,
-    reviewOnly:
-      typeof record.reviewOnly === "boolean" ? record.reviewOnly : DEFAULT_PREFERENCES.reviewOnly,
+    types,
+    status,
+    verification,
   };
 }
 
