@@ -4,7 +4,6 @@ import { onStateChange, preferences, setPreferences, statusOf, toggleStatus } fr
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
-
 interface BrowserState {
   all: CourseIndexEntry[];
   filtered: CourseIndexEntry[];
@@ -190,7 +189,20 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
   }
 
   function loadingHtml(): string {
-    return `<div class="question-loading">${icon("loader-circle", "icon spin")}<p>Loading question...</p></div>`;
+    return `<p class="sr-only">Loading question...</p>
+      <div class="question-skeleton" aria-hidden="true">
+        <div class="sk sk-title"></div>
+        <div class="sk sk-line sk-w90"></div>
+        <div class="sk sk-line sk-w75"></div>
+        <div class="sk sk-line sk-w60"></div>
+        <div class="sk-row">
+          <span class="sk sk-btn"></span>
+          <span class="sk sk-btn"></span>
+          <span class="sk sk-btn"></span>
+        </div>
+        <div class="sk sk-line sk-w85"></div>
+        <div class="sk sk-line sk-w50"></div>
+      </div>`;
   }
 
   async function loadQuestion(id: string): Promise<void> {
