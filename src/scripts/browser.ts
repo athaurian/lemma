@@ -1,5 +1,6 @@
 import { courseOfId } from "../lib/course";
-import type { Course, CourseIndexEntry, ProblemPayload } from "../lib/problems";
+import { fetchJson, prefetchJson, whenIdle } from "../lib/prefetch";
+import type { Course, CourseIndexEntry, ProblemSummaryPayload } from "../lib/problems";
 import { icon } from "./icons";
 import {
   onStateChange,
@@ -24,7 +25,7 @@ interface BrowserState {
   status: StatusFilter;
   verification: VerificationFilter;
   topicTitles: Map<string, string>;
-  cache: Map<string, ProblemPayload>;
+  current?: ProblemSummaryPayload;
 }
 
 const TYPE_EXPANSION: Record<string, string[]> = {
@@ -100,7 +101,6 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     topicTitles: new Map(
       topicButtons.map((button) => [button.dataset.topic ?? "", button.dataset.topicTitle ?? ""]),
     ),
-    cache: new Map(),
   };
 
   let loadToken = 0;
@@ -138,6 +138,8 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
   }
 
   function updateUrl(): void {
+    // A prerendered page must not write history. The activation handler resyncs.
+    if ((document as Document & { prerendering?: boolean }).prerendering) return;
     const url = new URL(window.location.href);
     if (state.topic !== "all") url.searchParams.set("topic", state.topic);
     else url.searchParams.delete("topic");
@@ -161,6 +163,9 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     }
     window.history.replaceState(null, "", url);
   }
+
+  // A prerendered page skips history writes while hidden. Resync once activated.
+  document.addEventListener("prerenderingchange", () => updateUrl());
 
   function updateControls(): void {
     const index = state.filtered.findIndex((entry) => entry.id === state.currentId);
@@ -287,6 +292,15 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     if (next) selectQuestion(next.id);
   }
 
+  // Warm the payloads the prev and next controls would load next.
+  function prefetchNeighbors(): void {
+    const index = state.filtered.findIndex((entry) => entry.id === state.currentId);
+    if (index < 0) return;
+    for (const neighbor of [state.filtered[index - 1], state.filtered[index + 1]]) {
+      if (neighbor) prefetchJson(`${BASE}/data/problems/${neighbor.id}.json`);
+    }
+  }
+
   function loadingHtml(): string {
     return `<p class="sr-only">Loading question...</p>
       <div class="question-skeleton" aria-hidden="true">
@@ -357,20 +371,16 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     stage.setAttribute("aria-busy", "true");
     stage.innerHTML = loadingHtml();
     try {
-      let detail = state.cache.get(id);
-      if (!detail) {
-        const response = await fetch(`${BASE}/data/problems/${id}.json`);
-        if (!response.ok) throw new Error(`Question request failed with ${response.status}`);
-        detail = (await response.json()) as ProblemPayload;
-        state.cache.set(id, detail);
-      }
+      const detail = await fetchJson<ProblemSummaryPayload>(`${BASE}/data/problems/${id}.json`);
       if (token !== loadToken) return;
+      state.current = detail;
       stage.innerHTML = questionHtml(detail);
       highlightMatches();
       stage.setAttribute("aria-busy", "false");
       syncStatusButtons();
       const title = q<HTMLElement>(".question-title", stage);
       title?.focus({ preventScroll: true });
+      whenIdle(prefetchNeighbors);
     } catch {
       if (token !== loadToken) return;
       stage.innerHTML = `<div class="empty-state">${icon("circle-alert")}<p>This question could not be loaded.</p><button type="button" data-action="retry">Try again</button></div>`;
@@ -378,7 +388,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     }
   }
 
-  function infoRows(detail: ProblemPayload): string {
+  function infoRows(detail: ProblemSummaryPayload): string {
     const rows: [string, string][] = [
       ["Year", escapeHtml(yearLabel(detail.paper.year, detail.paper.term))],
       ["Assessment", escapeHtml(assessmentLabel(detail.paper.type))],
@@ -399,7 +409,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
       .join("");
   }
 
-  function infoPanel(detail: ProblemPayload): string {
+  function infoPanel(detail: ProblemSummaryPayload): string {
     const topics = detail.topics
       .map(
         (slug) =>
@@ -469,7 +479,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     </div>`;
   }
 
-  function choicesHtml(detail: ProblemPayload): string {
+  function choicesHtml(detail: ProblemSummaryPayload): string {
     if (!detail.choices.length) return "";
     return `<ol class="choices" data-correct="${escapeAttr(JSON.stringify(detail.correctChoice))}">
       ${detail.choices
@@ -488,7 +498,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     return `${fence}markdown\n${source}\n${fence}`;
   }
 
-  function studyPrompt(detail: ProblemPayload): string {
+  function studyPrompt(detail: ProblemSummaryPayload): string {
     const topics = detail.topics.map((slug) => state.topicTitles.get(slug) ?? slug);
     const courseName = detail.course === "calc1" ? "Calculus 1" : "Discrete Mathematics 1";
     const language = languageLabel(detail.language).toLowerCase();
@@ -571,7 +581,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
   let copyReset: number | undefined;
 
   async function copyPrompt(button: HTMLButtonElement): Promise<void> {
-    const detail = state.cache.get(state.currentId);
+    const detail = state.current;
     if (!detail) return;
     if (!(await writeClipboard(studyPrompt(detail)))) return;
     const svg = button.querySelector("svg");
@@ -587,7 +597,10 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     }, 2000);
   }
 
-  function referenceLabel(reference: ProblemPayload["references"][number], index: number): string {
+  function referenceLabel(
+    reference: ProblemSummaryPayload["references"][number],
+    index: number,
+  ): string {
     if (reference.label) return reference.label;
     if (reference.id) {
       const entry = state.all.find((item) => item.id === reference.id);
@@ -601,7 +614,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     return kind.charAt(0).toUpperCase() + kind.slice(1);
   }
 
-  function referencesHtml(detail: ProblemPayload): string {
+  function referencesHtml(detail: ProblemSummaryPayload): string {
     if (!detail.references.length) return "";
     const items = detail.references
       .map(
@@ -624,7 +637,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
   async function toggleReference(button: HTMLButtonElement): Promise<void> {
     const index = Number(button.dataset.ref);
     const panel = q<HTMLElement>(`#reference-panel-${index}`, stage);
-    const detail = state.cache.get(state.currentId);
+    const detail = state.current;
     const reference = detail?.references[index];
     if (!panel || !reference) return;
     const expanded = button.getAttribute("aria-expanded") === "true";
@@ -637,13 +650,9 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
       parts.push(`<div class="reference-excerpt">${reference.excerptHtml}</div>`);
     if (reference.id) {
       try {
-        let target = state.cache.get(reference.id);
-        if (!target) {
-          const response = await fetch(`${BASE}/data/problems/${reference.id}.json`);
-          if (!response.ok) throw new Error(`Reference request failed with ${response.status}`);
-          target = (await response.json()) as ProblemPayload;
-          state.cache.set(reference.id, target);
-        }
+        const target = await fetchJson<ProblemSummaryPayload>(
+          `${BASE}/data/problems/${reference.id}.json`,
+        );
         parts.push(`<div class="reference-target">
           <p class="reference-target-meta">${escapeHtml(target.paper.title)}, Question ${escapeHtml(target.label)}</p>
           <div class="reference-statement">${target.statement}</div>
@@ -664,7 +673,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     panel.dataset.loaded = "true";
   }
 
-  function questionHtml(detail: ProblemPayload): string {
+  function questionHtml(detail: ProblemSummaryPayload): string {
     const hasRubric = detail.rubric.trim().length > 0;
     const attention =
       detail.hasIllegible || detail.rubricTypoSuspected || detail.verification === "self-derived";
@@ -698,7 +707,10 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
         ${urlMode === "query" ? `<a class="action-link" href="${BASE}/${course}/questions/${escapeAttr(detail.id)}">${icon("link-2")}<span>Permalink</span></a>` : ""}
       </div>
       ${foldHtml("hint", "Hint", detail.hint)}
-      ${foldHtml("solution", "Solution", detail.solution)}
+      <div class="fold" data-fold-name="solution" hidden>
+        <div class="fold-label">Solution</div>
+        <div class="fold-body"></div>
+      </div>
       ${foldHtml("rubric", "Rubric notes", detail.rubric)}
     </article>`;
   }
@@ -728,6 +740,28 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     fold.hidden = !fold.hidden;
     const button = q<HTMLButtonElement>(`[data-action="fold"][data-fold="${name}"]`, stage);
     button?.setAttribute("aria-expanded", String(!fold.hidden));
+    if (name === "solution" && !fold.hidden) void loadSolution();
+  }
+
+  // The solution ships separately. Fetch it on the first unfold and let the
+  // shared cache serve later opens.
+  async function loadSolution(): Promise<void> {
+    const fold = q<HTMLElement>('.fold[data-fold-name="solution"]', stage);
+    if (!fold || fold.dataset.loaded) return;
+    fold.dataset.loaded = "loading";
+    const body = q<HTMLElement>(".fold-body", fold);
+    if (body)
+      body.innerHTML = `<p class="reference-note">${icon("loader-circle", "icon spin")}Loading solution...</p>`;
+    try {
+      const { solution } = await fetchJson<{ id: string; solution: string }>(
+        `${BASE}/data/problems/solution/${state.currentId}.json`,
+      );
+      if (body) body.innerHTML = solution;
+      fold.dataset.loaded = "done";
+    } catch {
+      if (body) body.innerHTML = `<p class="reference-note">The solution could not be loaded.</p>`;
+      delete fold.dataset.loaded;
+    }
   }
 
   function toggleInfo(): void {
@@ -984,9 +1018,9 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
   async function boot(): Promise<void> {
     bind();
     try {
-      const response = await fetch(`${BASE}/data/courses/${course}.json`);
-      if (!response.ok) throw new Error(`Index request failed with ${response.status}`);
-      const data = (await response.json()) as { problems: CourseIndexEntry[] };
+      const data = await fetchJson<{ problems: CourseIndexEntry[] }>(
+        `${BASE}/data/courses/${course}.json`,
+      );
       state.all = data.problems;
       for (const entry of state.all) {
         searchHaystacks.set(

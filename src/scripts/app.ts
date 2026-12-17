@@ -1,3 +1,4 @@
+import { fetchJson, prefetchJson } from "../lib/prefetch";
 import { clearProgress, importState, serializeState, statusOf } from "./state";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
@@ -6,8 +7,6 @@ interface RandomEntry {
   id: string;
   duplicate: boolean;
 }
-
-const randomCache = new Map<string, RandomEntry[]>();
 
 function q<T extends Element>(selector: string, root: ParentNode = document): T | null {
   return root.querySelector(selector) as T | null;
@@ -52,18 +51,15 @@ async function randomUnsolved(): Promise<void> {
     toast("Open a course to use random.");
     return;
   }
-  let entries = randomCache.get(course);
-  if (!entries) {
-    try {
-      const response = await fetch(`${BASE}/data/courses/${course}.json`);
-      if (!response.ok) throw new Error(`Index request failed with ${response.status}`);
-      const data = (await response.json()) as { problems: RandomEntry[] };
-      entries = data.problems;
-      randomCache.set(course, entries);
-    } catch {
-      toast("The question index could not be loaded.");
-      return;
-    }
+  let entries: RandomEntry[];
+  try {
+    const data = await fetchJson<{ problems: RandomEntry[] }>(
+      `${BASE}/data/courses/${course}.json`,
+    );
+    entries = data.problems;
+  } catch {
+    toast("The question index could not be loaded.");
+    return;
   }
   const candidates = entries.filter((entry) => !entry.duplicate && statusOf(entry.id) !== "solved");
   if (!candidates.length) {
@@ -161,3 +157,42 @@ function initKeyboard(): void {
 
 initGlobalActions();
 initKeyboard();
+
+// Speculation Rules handle document prefetch where supported (Base.astro emits
+// the rules). Elsewhere, warm the HTTP cache for links the pointer or focus
+// reaches, one hint per URL, capped so a long list cannot flood the network.
+const speculationSupported = HTMLScriptElement.supports?.("speculationrules") ?? false;
+if (!speculationSupported) {
+  const warmed = new Set<string>();
+  const warm = (event: Event): void => {
+    const link = (event.target as Element | null)?.closest?.("a[href]") as HTMLAnchorElement | null;
+    if (!link || link.hasAttribute("download") || link.target === "_blank") return;
+    const url = new URL(link.href, window.location.href);
+    if (url.origin !== window.location.origin) return;
+    if (/\/(data|_astro)\//.test(url.pathname) || url.pathname.endsWith(".pdf")) return;
+    const key = `${url.origin}${url.pathname}${url.search}`;
+    if (warmed.has(key) || warmed.size >= 24) return;
+    warmed.add(key);
+    const hint = document.createElement("link");
+    hint.rel = "prefetch";
+    hint.as = "document";
+    hint.href = key;
+    document.head.append(hint);
+  };
+  document.addEventListener("pointerover", warm, { passive: true });
+  document.addEventListener("focusin", warm, { passive: true });
+}
+
+// A hovered summary row on a paper page warms the payload its question page
+// will fetch on boot.
+document.addEventListener(
+  "pointerover",
+  (event) => {
+    const row = (event.target as Element | null)?.closest?.(
+      ".question-summary",
+    ) as HTMLElement | null;
+    const id = row?.dataset.id;
+    if (id) prefetchJson(`${BASE}/data/problems/${id}.json`);
+  },
+  { passive: true },
+);

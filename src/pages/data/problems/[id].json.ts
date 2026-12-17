@@ -8,8 +8,8 @@ export async function getStaticPaths() {
 
 export const GET: APIRoute = async ({ props }) => {
   const problem = (props as { problem: Problem }).problem;
-  const payload = await problemPayload(problem);
-  return new Response(JSON.stringify(payload), {
+  const { solution: _solution, ...summary } = await problemPayload(problem);
+  return new Response(JSON.stringify(summary), {
     headers: { "Content-Type": "application/json" },
   });
 };

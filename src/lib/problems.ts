@@ -408,20 +408,17 @@ function escapeExcerpt(text: string): string {
   return text.replace(/([\\`*_{}[\]()#+\-.!|>$~^])/g, "\\$1");
 }
 
+// Only the fields the browser scripts read. The full problem payload carries
+// the rest, so the index stays small.
 export interface CourseIndexEntry {
   id: string;
   label: string;
-  paper: string;
   paperTitle: string;
-  year: string;
-  term: string;
   type: string;
   topics: string[];
-  difficulty: number;
   verification: string;
   duplicate: boolean;
   hasIllegible: boolean;
-  questionNumber: number;
   text: string;
 }
 
@@ -431,17 +428,12 @@ export function buildCourseIndex(problems: Problem[]): CourseIndexEntry[] {
     return {
       id: d.id,
       label: d.question_label,
-      paper: d.paper_slug,
       paperTitle: displayTitle(d.assessment_title),
-      year: d.academic_year,
-      term: d.term,
       type: d.assessment_type,
       topics: d.topics,
-      difficulty: d.difficulty,
       verification: d.verification,
       duplicate: d.duplicate_of !== null,
       hasIllegible: d.has_illegible,
-      questionNumber: d.question_number,
       // Statement source, whitespace collapsed, searched with the metadata fields.
       text: splitSections(p.body ?? "")
         .problem.replace(/\s+/g, " ")
@@ -504,6 +496,18 @@ export interface ProblemPayload {
   hint: string;
   solution: string;
   rubric: string;
+}
+
+// The solution is the bulk of a payload and the UI folds it by default, so it
+// ships as its own file fetched on first unfold.
+export type ProblemSummaryPayload = Omit<ProblemPayload, "solution">;
+
+export async function solutionPayload(problem: Problem): Promise<{ id: string; solution: string }> {
+  const sections = splitSections(problem.body ?? "");
+  return {
+    id: problem.data.id,
+    solution: await renderMd(sections.solution, { prefixes: true }),
+  };
 }
 
 export async function problemPayload(problem: Problem): Promise<ProblemPayload> {
