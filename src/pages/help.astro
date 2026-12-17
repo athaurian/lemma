@@ -1,0 +1,71 @@
+---
+import Base from '../layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<Base title="Lemma - Help">
+  <header class="home-head">
+    <h1 class="page-title">Help</h1>
+    <p class="page-sub">How to read the archive and what its labels mean.</p>
+  </header>
+
+  <section class="audit-section">
+    <h2>Verification</h2>
+    <p>Every problem carries one verification tier, shown by the shield badge in its information panel.</p>
+    <dl class="help-list">
+      <dt>computed-verified</dt>
+      <dd>A verification script checks the final answer with symbolic assertions.</dd>
+      <dt>rubric-verified</dt>
+      <dd>An official answer key or rubric exists, and the solution follows it, keeping the grading points.</dd>
+      <dt>self-derived</dt>
+      <dd>No key exists. The solution is a complete derivation written for the archive.</dd>
+    </dl>
+    <p>The "Needs review only" filter keeps problems that are self-derived or carry an illegible marker.</p>
+  </section>
+
+  <section class="audit-section">
+    <h2>Illegible markers</h2>
+    <p>A <code>[ILLEGIBLE: ...]</code> marker means the source print or scan could not be read with confidence. The marker names the source file and page, and the archive never guesses a missing symbol. A problem can keep a marker even when its figure is embedded, if the labels are below the resolution of the original raster.</p>
+  </section>
+
+  <section class="audit-section">
+    <h2>Duplicates</h2>
+    <p>A problem that appears in more than one paper points at its first occurrence with "Duplicate of ...". The "Hide duplicates" toggle removes the later copies from lists, and turning it off shows every occurrence.</p>
+  </section>
+
+  <section class="audit-section">
+    <h2>Progress</h2>
+    <p>Solved and flagged marks, filter preferences, and roadmap ticks are stored in this browser only, under one saved state. Nothing is sent anywhere. Use Export in the Progress panel to back them up or move them to another browser, and Import to restore them.</p>
+  </section>
+
+  <section class="audit-section">
+    <h2>Keyboard</h2>
+    <p>Press <kbd>?</kbd> for the full shortcut list. <kbd>/</kbd> focuses search, and the arrow keys or <kbd>j</kbd> and <kbd>k</kbd> move between questions.</p>
+  </section>
+
+  <section class="audit-section">
+    <h2>Desktop only</h2>
+    <p>The layout targets wide screens and does not provide a mobile view.</p>
+  </section>
+
+  <section class="audit-section">
+    <h2>Reporting a problem</h2>
+    <p>Open an issue at <a href="https://github.com/athaurian/lemma/issues">github.com/athaurian/lemma/issues</a> with the question id, for example <code>calc1-uas-2023-q01</code>, and what looks wrong.</p>
+  </section>
+</Base>
+
+<style>
+  .help-list {
+    margin: var(--space-3) 0;
+  }
+  .help-list dt {
+    margin-top: var(--space-2);
+    font-weight: 700;
+  }
+  .help-list dd {
+    max-width: 72ch;
+    margin: var(--space-1) 0 0;
+    padding-left: var(--space-4);
+  }
+</style>

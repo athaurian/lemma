@@ -107,7 +107,7 @@ The site should look and feel like a freshly typeset LaTeX article printed on cr
 
 5. **Single-Problem Permalink (`/{course}/questions/<id>`):**
 
-   - Clean permalink for every individual problem (used by `Random Unsolved`, `/audit` links, and cross-problem `references`). The earlier `/problem/<id>` URL remains as a static redirect stub with a canonical link, and the current-question query parameter is `question` (`q` is still read).
+   - Clean permalink for every individual problem (used by `Random Unsolved`, `/audit` links, and cross-problem `references`). The earlier `/problem/<id>` URL remains as a static redirect stub with a canonical link, and the current-question query parameter is `question`.
 
 ### 4.3 Interactive Features (Zero-Bloat Client JS)
 
@@ -180,3 +180,7 @@ Keep client JavaScript minimal and dependency-free (vanilla TypeScript modules o
        5. `proposed_topics` outside the initial syllabus
 
        6. Ignored or failed files from `manifest.json`.
+
+7. **`/help` Page:**
+
+   - Short static reference page for readers, linked from the footer. It explains the archive's labels and markers, where progress is stored, and where to report a problem.

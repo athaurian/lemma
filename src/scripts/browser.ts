@@ -391,7 +391,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
   function infoRows(detail: ProblemSummaryPayload): string {
     const rows: [string, string][] = [
       ["Year", escapeHtml(yearLabel(detail.paper.year, detail.paper.term))],
-      ["Assessment", escapeHtml(assessmentLabel(detail.paper.type))],
+      ["Assessment Type", escapeHtml(assessmentLabel(detail.paper.type))],
       ["Points", detail.paper.points === null ? "Not listed" : escapeHtml(detail.paper.points)],
       ["Difficulty", escapeHtml(detail.difficultyLabel)],
       ["Format", escapeHtml(detail.questionFormat)],
