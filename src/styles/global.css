@@ -39,7 +39,7 @@
   --ink: #000000;
   --muted: #333333;
   --hair: #c9c9c9;
-  --measure: 68ch;
+  --measure: 102ch;
   --sidebar: 18rem;
   --serif: "Latin Modern Roman", "Computer Modern Serif", Georgia, serif;
   --mono: "Latin Modern Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -250,7 +250,8 @@ hr {
   /* Grows for the sticky footer. Auto margins stop a flex item from stretching. */
   flex: 1 0 auto;
   width: 100%;
-  margin: 0 auto var(--space-9);
+  /* A small gap above the sticky footer, whose border is the separator. */
+  margin: 0 auto var(--space-4);
   padding: var(--space-6) var(--space-5) 0;
 }
 
@@ -384,6 +385,17 @@ hr {
   overscroll-behavior: contain;
   border-right: 1px solid var(--hair);
   padding-right: var(--space-5);
+}
+
+/* Fades the last rows of the filter column while more content is below. */
+.topic-browser.has-overflow {
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
+}
+
+.topic-browser.has-overflow.is-at-end {
+  -webkit-mask-image: none;
+  mask-image: none;
 }
 
 .course-switch {
@@ -622,7 +634,7 @@ hr {
 
 .question-stage {
   min-height: 20rem;
-  padding: var(--space-6) 0 var(--space-9);
+  padding: var(--space-6) 0 0;
 }
 
 .question-context {
@@ -643,7 +655,8 @@ hr {
 
 /* ---------- one question ---------- */
 .question {
-  max-width: 72ch;
+  /* Left-anchored in the panel, so a wider article extends to the right. */
+  max-width: 108ch;
 }
 
 .question-head {
@@ -1266,9 +1279,11 @@ hr {
   vertical-align: baseline;
 }
 
-/* The last row has nothing below it to separate from. */
+/* Open-ended row lists end without a bottom rule. Boxed grids, such as the
+   audit and statement tables, keep their outline. */
 .question-list tr:last-child td,
-.paper-table tr:last-child td {
+.paper-table tr:last-child td,
+.topic-index li:last-child {
   border-bottom: 0;
 }
 
@@ -1716,7 +1731,8 @@ hr {
 /* ---------- desktop-only fallback ---------- */
 .desktop-only {
   display: none;
-  min-height: 100vh;
+  /* Fills the viewport above the footer, so only the warning and footer show. */
+  flex: 1;
   place-items: center;
   padding: var(--space-6);
 }
@@ -1754,6 +1770,7 @@ hr {
   }
 
   .site-head,
+  .course-views,
   main.page {
     display: none;
   }
@@ -1765,6 +1782,7 @@ html[data-mobile-device="true"] .desktop-only {
 }
 
 html[data-mobile-device="true"] .site-head,
+html[data-mobile-device="true"] .course-views,
 html[data-mobile-device="true"] main.page {
   display: none;
 }
