@@ -83,6 +83,8 @@ The site should look and feel like a freshly typeset LaTeX article printed on cr
 
    - Compact, single-row filter bar (pure text/hairline controls, no bulky forms):
 
+     - **Search** input. Matching is case-insensitive, and every word must appear in the question text or metadata. The search text syncs to the `search` URL parameter and is not persisted.
+
      - **Topic** selector (All or specific syllabus topic).
 
      - **Difficulty** toggles (`1 Routine` | `2 Standard` | `3 Challenging`).
@@ -91,7 +93,7 @@ The site should look and feel like a freshly typeset LaTeX article printed on cr
 
      - **Status** filter (`All` | `Unseen` | `Solved` | `Flagged`).
 
-     - **Verification** filter (`All` | `Verified Only` | `Unverified Only`).
+     - **Verification** filter (`All` | `Verified only` | `Needs review only`, where needs review means an illegible statement or a self-derived solution).
 
      - **Deduplicate** checkbox (checked by default in Topic view: collapses `duplicate_of != null` entries while showing a subtle _"Also in 2022 Quiz 3"_ note on the canonical problem).
 
