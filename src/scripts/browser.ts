@@ -2,6 +2,8 @@ import type { Course, CourseIndexEntry, ProblemPayload } from "../lib/problems";
 import { icon } from "./icons";
 import { onStateChange, preferences, setPreferences, statusOf, toggleStatus } from "./state";
 
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 
 interface BrowserState {
   all: CourseIndexEntry[];
@@ -99,7 +101,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     else url.searchParams.delete("review");
     if (state.currentId) {
       if (urlMode === "path") {
-        url.pathname = `/problem/${state.currentId}`;
+        url.pathname = `${BASE}/problem/${state.currentId}`;
         url.searchParams.delete("q");
       } else {
         url.searchParams.set("q", state.currentId);
@@ -198,7 +200,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     try {
       let detail = state.cache.get(id);
       if (!detail) {
-        const response = await fetch(`/data/problems/${id}.json`);
+        const response = await fetch(`${BASE}/data/problems/${id}.json`);
         if (!response.ok) throw new Error(`Question request failed with ${response.status}`);
         detail = (await response.json()) as ProblemPayload;
         state.cache.set(id, detail);
@@ -220,7 +222,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     const rows: [string, string][] = [
       [
         "Paper",
-        `<a href="/paper/${escapeAttr(detail.paper.slug)}">${escapeHtml(detail.paper.title)}</a>`,
+        `<a href="${BASE}/paper/${escapeAttr(detail.paper.slug)}">${escapeHtml(detail.paper.title)}</a>`,
       ],
       ["Year", escapeHtml(yearLabel(detail.paper.year, detail.paper.term))],
       ["Assessment", escapeHtml(assessmentLabel(detail.paper.type))],
@@ -261,7 +263,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     }
     if (detail.duplicateOf) {
       notices.push(
-        `<p>Duplicate of <a href="/problem/${escapeAttr(detail.duplicateOf)}">${escapeHtml(detail.duplicateOf)}</a>.</p>`,
+        `<p>Duplicate of <a href="${BASE}/problem/${escapeAttr(detail.duplicateOf)}">${escapeHtml(detail.duplicateOf)}</a>.</p>`,
       );
     }
     if (detail.hasDiagram) {
@@ -286,13 +288,13 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
             const label = escapeHtml(
               reference.label ?? reference.id ?? reference.source ?? "Reference",
             );
-            return `<li>${reference.id ? `<a href="/problem/${escapeAttr(reference.id)}">${label}</a>` : label}</li>`;
+            return `<li>${reference.id ? `<a href="${BASE}/problem/${escapeAttr(reference.id)}">${label}</a>` : label}</li>`;
           })
           .join("")}</ul>`
       : "";
     const alsoList = detail.alsoAppearedIn.length
       ? `<p>Also appeared in ${detail.alsoAppearedIn
-          .map((id) => `<a href="/problem/${escapeAttr(id)}">${escapeHtml(id)}</a>`)
+          .map((id) => `<a href="${BASE}/problem/${escapeAttr(id)}">${escapeHtml(id)}</a>`)
           .join(", ")}.</p>`
       : "";
     const verificationScript = detail.verificationScript
@@ -488,7 +490,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
       try {
         let target = state.cache.get(reference.id);
         if (!target) {
-          const response = await fetch(`/data/problems/${reference.id}.json`);
+          const response = await fetch(`${BASE}/data/problems/${reference.id}.json`);
           if (!response.ok) throw new Error(`Reference request failed with ${response.status}`);
           target = (await response.json()) as ProblemPayload;
           state.cache.set(reference.id, target);
@@ -496,7 +498,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
         parts.push(`<div class="reference-target">
           <p class="reference-target-meta">${escapeHtml(target.paper.title)}, Question ${escapeHtml(target.label)}</p>
           <div class="reference-statement">${target.statement}</div>
-          <a class="reference-open" href="/problem/${escapeAttr(reference.id)}">Open full question</a>
+          <a class="reference-open" href="${BASE}/problem/${escapeAttr(reference.id)}">Open full question</a>
         </div>`);
       } catch {
         parts.push(`<p class="reference-note">This referenced question could not be loaded.</p>`);
@@ -533,7 +535,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
         <button type="button" data-action="copy-prompt">${icon("copy")}<span>Copy prompt to study further</span></button>
         <button type="button" data-action="solved" aria-pressed="false">${icon("circle-check")}<span data-status-label>Mark solved</span></button>
         <button type="button" data-action="flagged" aria-pressed="false">${icon("flag")}<span data-status-label>Flag</span></button>
-        <a class="action-link" href="/problem/${escapeAttr(detail.id)}">${icon("link-2")}<span>Permalink</span></a>
+        <a class="action-link" href="${BASE}/problem/${escapeAttr(detail.id)}">${icon("link-2")}<span>Permalink</span></a>
       </div>
       ${foldHtml("hint", "Hint", detail.hint)}
       ${foldHtml("solution", "Solution", detail.solution)}
@@ -758,7 +760,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
   async function boot(): Promise<void> {
     bind();
     try {
-      const response = await fetch(`/data/courses/${course}.json`);
+      const response = await fetch(`${BASE}/data/courses/${course}.json`);
       if (!response.ok) throw new Error(`Index request failed with ${response.status}`);
       const data = (await response.json()) as { problems: CourseIndexEntry[] };
       state.all = data.problems;

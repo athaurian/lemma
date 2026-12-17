@@ -5,8 +5,17 @@ dist/
 
 # Local snapshots and pipeline working data
 archive/
-pipeline/
-public/
+pipeline/*
+!pipeline/taxonomy.json
+!pipeline/lib/
+!pipeline/lib/problem_schema.mjs
+!pipeline/scripts/
+pipeline/scripts/*
+!pipeline/scripts/verify_dist.mjs
+public/*
+!public/diagrams/
+!public/diagrams/**
+!public/favicon.svg
 
 # Misc
 *.log

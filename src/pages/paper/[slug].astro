@@ -12,11 +12,12 @@ interface Props {
   paper: Paper;
 }
 const { paper } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const year = paper.academicYear === 'Unknown' ? 'Year unknown' : paper.academicYear;
 ---
 
 <Base title={`${displayTitle(paper.title)} - Lemma`} course={paper.course}>
-  <p class="breadcrumb"><a href={`/${paper.course}`}>Question browser</a> / <a href={`/${paper.course}/papers`}>Papers</a></p>
+  <p class="breadcrumb"><a href={`${base}/${paper.course}`}>Question browser</a> / <a href={`${base}/${paper.course}/papers`}>Papers</a></p>
   <header class="paper-head">
     <h1>{displayTitle(paper.title)}</h1>
     <div class="paper-meta">

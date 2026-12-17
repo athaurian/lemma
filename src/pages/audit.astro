@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import auditJson from '../data/audit.json';
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
 interface AuditProblem {
   id: string;
@@ -76,7 +77,7 @@ function problemList(items: AuditProblem[]) {
         <tbody>
           {audit.illegible.map((item) => (
             <tr>
-              <td><a href={`/problem/${item.id}`}>{item.id}</a></td>
+              <td><a href={`${base}/problem/${item.id}`}>{item.id}</a></td>
               <td>
                 {item.markers?.length ? (
                   <ul class="audit-markers">
@@ -103,7 +104,7 @@ function problemList(items: AuditProblem[]) {
         <thead><tr><th>Problem</th><th>Note</th></tr></thead>
         <tbody>
           {audit.rubric_typo.map((item) => (
-            <tr><td><a href={`/problem/${item.id}`}>{item.id}</a></td><td>{item.note ?? ''}</td></tr>
+            <tr><td><a href={`${base}/problem/${item.id}`}>{item.id}</a></td><td>{item.note ?? ''}</td></tr>
           ))}
         </tbody>
       </table>
@@ -118,7 +119,7 @@ function problemList(items: AuditProblem[]) {
         <thead><tr><th>Problem</th></tr></thead>
         <tbody>
           {audit.self_derived.map((item) => (
-            <tr><td><a href={`/problem/${item.id}`}>{item.id}</a></td></tr>
+            <tr><td><a href={`${base}/problem/${item.id}`}>{item.id}</a></td></tr>
           ))}
         </tbody>
       </table>
@@ -133,7 +134,7 @@ function problemList(items: AuditProblem[]) {
         <thead><tr><th>Problem</th><th>Note</th></tr></thead>
         <tbody>
           {audit.diagram_fallback.map((item) => (
-            <tr><td><a href={`/problem/${item.id}`}>{item.id}</a></td><td>{item.note ?? ''}</td></tr>
+            <tr><td><a href={`${base}/problem/${item.id}`}>{item.id}</a></td><td>{item.note ?? ''}</td></tr>
           ))}
         </tbody>
       </table>
@@ -148,7 +149,7 @@ function problemList(items: AuditProblem[]) {
         <thead><tr><th>Problem</th><th>Proposed</th></tr></thead>
         <tbody>
           {audit.proposed_topics.map((item) => (
-            <tr><td><a href={`/problem/${item.id}`}>{item.id}</a></td><td>{item.topics.join(', ')}</td></tr>
+            <tr><td><a href={`${base}/problem/${item.id}`}>{item.id}</a></td><td>{item.topics.join(', ')}</td></tr>
           ))}
         </tbody>
       </table>
@@ -163,7 +164,7 @@ function problemList(items: AuditProblem[]) {
         <thead><tr><th>Problem</th><th>Duplicate of</th></tr></thead>
         <tbody>
           {audit.duplicates.map((item) => (
-            <tr><td><a href={`/problem/${item.id}`}>{item.id}</a></td><td><a href={`/problem/${item.duplicate_of}`}>{item.duplicate_of}</a></td></tr>
+            <tr><td><a href={`${base}/problem/${item.id}`}>{item.id}</a></td><td><a href={`${base}/problem/${item.duplicate_of}`}>{item.duplicate_of}</a></td></tr>
           ))}
         </tbody>
       </table>

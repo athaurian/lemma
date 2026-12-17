@@ -9,10 +9,11 @@ export function getStaticPaths() {
 const course = Astro.params.course as Course;
 const problems = await getProblems(course);
 const papers = groupPapers(problems);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <Base title={`${COURSE_NAMES[course]} - Papers`} {course}>
-  <p class="breadcrumb"><a href={`/${course}`}>Question browser</a></p>
+  <p class="breadcrumb"><a href={`${base}/${course}`}>Question browser</a></p>
   <h1 class="page-title">Papers</h1>
   <p class="page-sub">{papers.length} papers, {problems.length} questions.</p>
 
@@ -31,7 +32,7 @@ const papers = groupPapers(problems);
       <tbody>
         {papers.map((paper) => (
           <tr>
-            <td class="paper-title"><a href={`/paper/${paper.slug}`}>{displayTitle(paper.title)}</a></td>
+            <td class="paper-title"><a href={`${base}/paper/${paper.slug}`}>{displayTitle(paper.title)}</a></td>
             <td class="paper-meta">{paper.academicYear === 'Unknown' ? 'Year unknown' : paper.academicYear}</td>
             <td class="paper-meta">{paper.term === 'Unknown' ? 'Unknown' : paper.term}</td>
             <td class="paper-count">
