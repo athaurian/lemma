@@ -10,7 +10,7 @@ Internal engineering record for the Lemma math archive. Product requirements and
 | `decisions/` | empty | ADRs, none yet |
 | `references/` | active | External material and evaluation notes, indexed by `references/README.md` |
 | `history/` | empty | Superseded documents, none yet |
-| `handoffs/` | active | Session continuity ledgers, `handoffs/2026-12-17-navigation-consolidation.md` is the current one |
+| `handoffs/` | active | Session continuity ledgers, `handoffs/2026-12-17-navigation-consolidation.md` and `handoffs/2026-12-17-ui-polish.md` |
 
 ## Reading order
 
