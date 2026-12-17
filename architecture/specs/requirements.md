@@ -14,7 +14,7 @@ Lemma is a static, offline-capable, strictly black-and-white, LaTeX-typeset arch
 2. **Verbatim Source Fidelity:** Original problem statements, sub-part labels, point weights, and official rubric wording stay verbatim in their original language (Indonesian or English) without translation.
 3. **Explicit Verification Tiers:** Every problem must be classified as `rubric-verified` (official key transcribed), `computed-verified` (computable answer without a rubric, independently verified programmatically), or `self-derived` (proof or conceptual answer without a rubric, displayed with an `[Unverified]` tag). Official rubrics with suspected errors must be preserved verbatim alongside a correction note.
 4. **Build-Time Correctness:** Every problem entry must pass Astro Content Collection validation (`src/content.config.ts`) and strict compile-time KaTeX rendering with zero errors.
-5. **Strict LaTeX Monochrome Aesthetic:** Pure `#FFFFFF` background on pure `#000000` foreground with hairline `1px` rules. Typography is locally bundled Latin Modern serif at a `68ch` reading measure, with zero external CDN runtime dependencies.
+5. **Strict LaTeX Monochrome Aesthetic:** Pure `#FFFFFF` background on pure `#000000` foreground with hairline `1px` rules. Typography is locally bundled Latin Modern serif at a `68ch` reading measure, with zero external CDN runtime dependencies. Quotation marks and apostrophes render directionally, while straight marks stay for measurements and math primes.
 6. **Read-Only Source Archives:** Source archives are never modified, renamed, or deleted in place.
 
 ## 3. Content Policy & Calibration

@@ -7,10 +7,10 @@ Internal engineering record for the Lemma math archive. Product requirements and
 | Document | Status | Purpose |
 | --- | --- | --- |
 | `specs/requirements.md` | active | Product and content requirements for the archive |
-| `decisions/` | active | ADRs, `decisions/0001-latency-hiding-strategy.md` |
+| `decisions/` | active | ADRs, `decisions/0001-latency-hiding-strategy.md` and `decisions/0002-display-time-typographic-quotes.md` |
 | `references/` | active | External material and evaluation notes, indexed by `references/README.md` |
 | `history/` | empty | Superseded documents, none yet |
-| `handoffs/` | active | Session continuity ledgers, `handoffs/2026-12-17-navigation-consolidation.md`, `handoffs/2026-12-17-ui-polish.md`, `handoffs/2026-12-17-url-normalization.md`, `handoffs/2026-12-17-illegible-repair-pass.md`, and `handoffs/2026-12-17-performance-pass.md` |
+| `handoffs/` | active | Session continuity ledgers, `handoffs/2026-12-17-navigation-consolidation.md`, `handoffs/2026-12-17-ui-polish.md`, `handoffs/2026-12-17-url-normalization.md`, `handoffs/2026-12-17-illegible-repair-pass.md`, `handoffs/2026-12-17-performance-pass.md`, and `handoffs/2026-12-17-quote-normalization.md` |
 
 ## Reading order
 
