@@ -24,6 +24,11 @@ jobs:
         uses: oven-sh/setup-bun@v2
       - name: Install dependencies
         run: bun install --frozen-lockfile
+      - name: Font subsetting tooling
+        run: |
+          python3 -m venv "$RUNNER_TEMP/fontenv"
+          "$RUNNER_TEMP/fontenv/bin/pip" install fonttools brotli
+          echo "$RUNNER_TEMP/fontenv/bin" >> "$GITHUB_PATH"
       - name: Build with the project-page base path
         run: bun run build
         env:

@@ -33,6 +33,25 @@ const corpusCount = (await getCollection('problems')).length.toLocaleString('en-
     </script>
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     {canonical && <link rel="canonical" href={canonical} />}
+    <script
+      type="speculationrules"
+      is:inline
+      set:html={JSON.stringify({
+        prerender: [
+          {
+            source: "document",
+            where: {
+              and: [
+                { href_matches: `${base}/*` },
+                { not: { href_matches: `${base}/data/*` } },
+                { not: { selector_matches: "a[download], a[target=_blank]" } },
+              ],
+            },
+            eagerness: "moderate",
+          },
+        ],
+      })}
+    />
     <meta name="description" content="Past-paper archive browser for Calculus 1 and Discrete Mathematics 1, post-midterm material, with LaTeX-typeset problems and verified solutions." />
     <title>{title}</title>
   </head>

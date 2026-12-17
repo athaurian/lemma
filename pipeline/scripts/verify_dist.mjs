@@ -20,6 +20,7 @@ const ROOT = process.cwd();
 const DIST = join(ROOT, "dist");
 const CONTENT = join(ROOT, "src", "content", "problems");
 const BASE = (process.env.ASTRO_BASE ?? "").replace(/\/$/, "");
+const KB = 1024;
 
 const errors = [];
 
@@ -68,6 +69,40 @@ for (const md of problemFiles) {
   checkStub(join(DIST, "problem", id, "index.html"), `problem ${id}`);
   const payload = join(DIST, "data", "problems", `${id}.json`);
   if (!existsSync(payload)) errors.push(`problem payload not built: ${id}`);
+  const solution = join(DIST, "data", "problems", "solution", `${id}.json`);
+  if (!existsSync(solution)) errors.push(`solution payload not built: ${id}`);
+  if (existsSync(payload) && statSync(payload).size > 260 * KB)
+    errors.push(`problem payload over budget: ${id} ${statSync(payload).size}`);
+  if (existsSync(solution) && statSync(solution).size > 320 * KB)
+    errors.push(`solution payload over budget: ${id} ${statSync(solution).size}`);
+}
+
+// 3. size budgets keep payload and asset growth visible
+const coursesDir = join(DIST, "data", "courses");
+if (existsSync(coursesDir)) {
+  for (const name of readdirSync(coursesDir).filter((n) => n.endsWith(".json"))) {
+    const size = statSync(join(coursesDir, name)).size;
+    if (size > 1000 * KB) errors.push(`course index over budget: ${name} ${size}`);
+  }
+}
+
+const assetsDir = join(DIST, "_astro");
+let assetSummary = "";
+if (existsSync(assetsDir)) {
+  const assets = readdirSync(assetsDir);
+  const total = (suffix) =>
+    assets
+      .filter((name) => name.endsWith(suffix))
+      .reduce((sum, name) => sum + statSync(join(assetsDir, name)).size, 0);
+  const budgets = [
+    ["js", total(".js"), 60 * KB],
+    ["css", total(".css"), 70 * KB],
+    ["fonts", total(".woff2"), 400 * KB],
+  ];
+  for (const [label, size, limit] of budgets) {
+    if (size > limit) errors.push(`asset budget exceeded: ${label} ${size} > ${limit}`);
+  }
+  assetSummary = budgets.map(([label, size]) => `${label} ${Math.round(size / KB)} KB`).join(", ");
 }
 
 const paperStubs = join(DIST, "paper");
@@ -137,5 +172,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `dist OK: ${htmlFiles.length} pages, ${problemFiles.length} problems, ${diagramRefs} diagram references, 0 external assets`,
+  `dist OK: ${htmlFiles.length} pages, ${problemFiles.length} problems, ${diagramRefs} diagram references, 0 external assets${assetSummary ? `, ${assetSummary}` : ""}`,
 );
