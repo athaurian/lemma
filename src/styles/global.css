@@ -942,16 +942,19 @@ hr {
   line-height: 1.45;
 }
 
-.problem-statement table {
+/* Markdown tables render in statements and in folded notes alike. */
+:is(.problem-statement, .fold-body, .choice-text) table {
   display: block;
+  /* Shrink to the table's own width so auto margins center it, and scroll
+     horizontally only when the content is wider than the column. */
+  width: fit-content;
   max-width: 100%;
   overflow-x: auto;
   border-collapse: collapse;
-  margin: var(--space-3) 0;
+  margin: var(--space-3) auto;
 }
 
-.problem-statement th,
-.problem-statement td {
+:is(.problem-statement, .fold-body, .choice-text) :is(th, td) {
   border: 1px solid var(--ink);
   padding: var(--space-1) var(--space-2);
 }
