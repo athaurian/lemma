@@ -1266,6 +1266,12 @@ hr {
   vertical-align: baseline;
 }
 
+/* The last row has nothing below it to separate from. */
+.question-list tr:last-child td,
+.paper-table tr:last-child td {
+  border-bottom: 0;
+}
+
 .question-summary td + td,
 .paper-table td + td {
   padding-left: var(--space-3);
