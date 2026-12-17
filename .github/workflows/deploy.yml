@@ -24,6 +24,13 @@ jobs:
         uses: oven-sh/setup-bun@v2
       - name: Install dependencies
         run: bun install --frozen-lockfile
+      - name: Payload cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/payloads
+          key: payloads-v1-${{ github.sha }}
+          restore-keys: |
+            payloads-v1-
       - name: Font subsetting tooling
         run: |
           python3 -m venv "$RUNNER_TEMP/fontenv"
