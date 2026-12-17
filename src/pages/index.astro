@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { ArrowRight, BookOpen } from '@lucide/astro';
+import { ArrowRight, BookOpen, Route } from '@lucide/astro';
 import { COURSE_NAMES, getProblems, type Course } from '../lib/problems';
 
 const courses: Course[] = ['calc1', 'dm1'];
@@ -22,6 +22,7 @@ for (const course of courses) counts.set(course, (await getProblems(course)).len
         <div class="course-actions">
           <a class="primary-link" href={`/${course}`}><span>Open question browser</span><ArrowRight class="icon" /></a>
           <a href={`/${course}/papers`}><BookOpen class="icon" /><span>Papers</span></a>
+          <a href={`/${course}/topics`}><Route class="icon" /><span>Topic roadmaps</span></a>
         </div>
       </section>
     ))}

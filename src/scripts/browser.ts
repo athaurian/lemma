@@ -2,6 +2,7 @@ import type { Course, CourseIndexEntry, ProblemPayload } from "../lib/problems";
 import { icon } from "./icons";
 import { onStateChange, preferences, setPreferences, statusOf, toggleStatus } from "./state";
 
+
 interface BrowserState {
   all: CourseIndexEntry[];
   filtered: CourseIndexEntry[];
@@ -746,6 +747,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
         if (change.id === state.currentId || change.id === "") syncStatusButtons();
         return;
       }
+      if (change.kind === "roadmap") return;
       state.dedupe = change.preferences.dedupe;
       state.reviewOnly = change.preferences.reviewOnly;
       syncControls();

@@ -1,0 +1,764 @@
+{
+  "calc1": {
+    "indefinite-integrals": {
+      "week": "Week 9",
+      "outcome": "Jika diberikan suatu fungsi, Mahasiswa dapat menentukan antiturunannya.",
+      "outcomeEn": "Given a function, determine its antiderivative.",
+      "prerequisites": ["Derivatives and transcendental functions (pre-midterm material, referenced as background)"],
+      "textbooks": [
+        {
+          "title": "Varberg, Purcell, and Rigdon, Calculus Early Transcendentals",
+          "detail": "Section 7.1 Basic Integration Rules, PDF pages 378-382 in the Pearson edition held in the library archive"
+        },
+        {
+          "title": "Course slides and notes",
+          "detail": "Slides 05 Integral Tak Tentu and the AF lecture notes on indefinite integrals and integration techniques"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Antiderivative basics",
+          "items": [
+            {
+              "id": "definition",
+              "label": "State the definition of an antiderivative",
+              "detail": "A function $F$ is an antiderivative of $f$ when $F'(x) = f(x)$ on the interval. Two antiderivatives on an interval differ by a constant, which is why $+C$ appears."
+            },
+            {
+              "id": "linearity",
+              "label": "Use linearity to split sums and constant multiples",
+              "detail": "Split $\\int (f + g)\\,dx$ and $\\int c\\cdot f\\,dx$ into separate integrals before applying any formula."
+            }
+          ]
+        },
+        {
+          "heading": "Core formulas",
+          "items": [
+            {
+              "id": "power-rule",
+              "label": "Apply the power rule and handle the $n = -1$ case separately",
+              "detail": "Rewrite roots and negative powers first. The case $n = -1$ gives $\\ln|x|$, not a power."
+            },
+            {
+              "id": "basic-forms",
+              "label": "Recall the standard forms for exponential, logarithmic, and trigonometric functions",
+              "detail": "Cover $e^x$, $a^x$, $\\frac{1}{x}$, $\\sin x$, $\\cos x$, $\\sec^2 x$, and $\\csc^2 x$ together with their constant multiple variants."
+            },
+            {
+              "id": "inverse-forms",
+              "label": "Recognize antiderivatives that read as derivatives in reverse",
+              "detail": "The forms $\\frac{1}{1+x^2}$ and $\\frac{1}{\\sqrt{1-x^2}}$ integrate to $\\arctan x$ and $\\arcsin x$. Derivatives such as $\\frac{1}{x\\sqrt{x^2-1}}$ also belong on this recognition list."
+            }
+          ]
+        },
+        {
+          "heading": "Transcendental functions",
+          "items": [
+            {
+              "id": "transcendental",
+              "label": "Integrate expressions built from $\\ln$, $e^x$, and inverse trigonometric functions",
+              "detail": "Simplify the integrand into a listed form first. An argument such as $\\sqrt{t}$ or $2x$ usually signals that a substitution from the next topic will be needed."
+            },
+            {
+              "id": "check",
+              "label": "Verify every antiderivative by differentiation",
+              "detail": "Differentiate the result and compare it with the integrand. Check the domain conditions on $\\ln|x|$ and on square roots at the same time."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Dropping the constant $C$ on indefinite integrals.",
+        "Writing $\\ln x$ where the domain needs $\\ln|x|$.",
+        "Applying the power rule at $n = -1$ instead of switching to the logarithm form."
+      ]
+    },
+    "integration-techniques": {
+      "week": "Weeks 10-11",
+      "outcome": "Jika diberikan suatu fungsi, Mahasiswa dapat memilih metode yang tepat untuk menentukan integralnya.",
+      "outcomeEn": "Given a function, choose the appropriate method for determining its integral.",
+      "prerequisites": ["indefinite-integrals"],
+      "textbooks": [
+        {
+          "title": "Varberg, Purcell, and Rigdon, Calculus Early Transcendentals",
+          "detail": "Sections 7.2-7.6 on integration by parts, trigonometric integrals, rationalizing substitutions, partial fractions, and strategies, PDF pages 383-414"
+        },
+        {
+          "title": "Course slides and notes",
+          "detail": "Slides 06 Teknik Pengintegralan and the AF lecture notes on indefinite integrals and integration techniques"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Substitution",
+          "items": [
+            {
+              "id": "u-sub",
+              "label": "Spot an inner function together with its derivative",
+              "detail": "Set $u$ to the inner expression and rewrite every remaining factor through $du$. A missing constant factor can be supplied by splitting a constant out of the integral."
+            },
+            {
+              "id": "sub-checks",
+              "label": "Keep track of limits and back substitution",
+              "detail": "For a definite integral, either change the limits to the $u$ range or return to the original variable before evaluating. Mixing the two gives wrong limit values."
+            }
+          ]
+        },
+        {
+          "heading": "Integration by parts",
+          "items": [
+            {
+              "id": "parts",
+              "label": "Choose $u$ and $dv$ with the LIATE order and apply the formula",
+              "detail": "Logarithmic, inverse trigonometric, algebraic, trigonometric, exponential is the usual priority order. Unpack $\\int u\\,dv = uv - \\int v\\,du$ until the remaining integral is more elementary than the start."
+            },
+            {
+              "id": "parts-repeated",
+              "label": "Handle repeated parts and cycling cases",
+              "detail": "Apply parts twice for polynomial times exponential products. For $e^x \\sin x$ type products, the second application returns the original integral, so solve for it algebraically."
+            }
+          ]
+        },
+        {
+          "heading": "Trigonometric integrals and substitutions",
+          "items": [
+            {
+              "id": "trig-integrals",
+              "label": "Reduce powers of sine and cosine with the correct identity",
+              "detail": "Odd powers of cosine pair with $u = \\sin x$, and odd powers of sine pair with $u = \\cos x$. Even powers use half angle identities. Mixed tangent and secant powers use $u = \\tan x$ or $u = \\sec x$."
+            },
+            {
+              "id": "trig-sub",
+              "label": "Match the radical form to a trigonometric substitution",
+              "detail": "Use $x = a\\sin\\theta$ for $\\sqrt{a^2-x^2}$, $x = a\\tan\\theta$ for $\\sqrt{a^2+x^2}$, and $x = a\\sec\\theta$ for $\\sqrt{x^2-a^2}$. Draw the reference triangle to return to $x$."
+            }
+          ]
+        },
+        {
+          "heading": "Partial fractions and rationalizing substitutions",
+          "items": [
+            {
+              "id": "partial-fractions",
+              "label": "Decompose a rational function over factored denominators",
+              "detail": "Divide first when the numerator degree is not smaller. Repeated linear factors need one term per power. Irreducible quadratic factors need a linear numerator $Bx + C$."
+            },
+            {
+              "id": "rationalizing",
+              "label": "Rationalize roots of linear expressions",
+              "detail": "For integrands built from $\\sqrt{ax+b}$ and polynomials in that root, substitute $u = \\sqrt{ax+b}$ and rewrite $x$ in terms of $u$."
+            },
+            {
+              "id": "strategy",
+              "label": "Run the strategy order before committing to a method",
+              "detail": "Simplify first. Then try substitution, parts, trigonometric forms, partial fractions, and rationalizing substitutions. If one route stalls, restart with the next route instead of pushing through heavier algebra."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Choosing $u$ for parts in an order that makes the remaining integral harder.",
+        "Forgetting the derivative factor or the constant factor after a substitution.",
+        "Omitting a repeated factor term in partial fractions.",
+        "Ignoring domain restrictions after a trigonometric substitution."
+      ]
+    },
+    "definite-integrals": {
+      "week": "Weeks 12-13",
+      "outcome": "Mahasiswa memahami masalah luas dan penyelesaiannya dalam bentuk integral tertentu. Mahasiswa memahami kaitan integral tertentu dan antiturunan.",
+      "outcomeEn": "Understand area problems through definite integrals and the connection between definite integrals and antiderivatives.",
+      "prerequisites": ["indefinite-integrals", "integration-techniques"],
+      "textbooks": [
+        {
+          "title": "Varberg, Purcell, and Rigdon, Calculus Early Transcendentals",
+          "detail": "Chapter 5 on the definite integral, PDF pages 268-322, and Sections 8.3-8.4 on improper integrals, PDF pages 440-452"
+        },
+        {
+          "title": "Course slides and worksheets",
+          "detail": "Slides 07 Integral Tentu and Worksheets 08-12"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Riemann sums and sigma notation",
+          "items": [
+            {
+              "id": "riemann",
+              "label": "Convert between Riemann sums, sigma limits, and definite integrals",
+              "detail": "Identify $\\Delta x = \\frac{b-a}{n}$ and the sampled height in a limit of sums. The special sum formulas for $\\sum k$, $\\sum k^2$, and $\\sum k^3$ cover most textbook limit problems."
+            },
+            {
+              "id": "properties",
+              "label": "Use interval additivity, linearity, and comparison properties",
+              "detail": "Split an integral at an interior point, pull constants out, and bound an integral by bounding the integrand. Swapping the limits negates the value."
+            }
+          ]
+        },
+        {
+          "heading": "Fundamental theorems",
+          "items": [
+            {
+              "id": "ftc1",
+              "label": "Differentiate an integral with a variable limit",
+              "detail": "For $F(x) = \\int_a^{g(x)} f(t)\\,dt$, the chain rule gives $F'(x) = f(g(x))\\cdot g'(x)$. The lower limit contributes when it also varies."
+            },
+            {
+              "id": "ftc2",
+              "label": "Evaluate with the second fundamental theorem",
+              "detail": "Compute $F(b) - F(a)$ for any antiderivative $F$. After a substitution, change the limits or substitute back. Never evaluate in the substituted variable with the original limits."
+            }
+          ]
+        },
+        {
+          "heading": "Average value and symmetry",
+          "items": [
+            {
+              "id": "average",
+              "label": "Compute average values of a function on an interval",
+              "detail": "The average value is $\\frac{1}{b-a}\\int_a^b f(x)\\,dx$. The mean value theorem for integrals then guarantees a point where the function equals this average."
+            },
+            {
+              "id": "symmetry",
+              "label": "Exploit even, odd, and periodic symmetry",
+              "detail": "An odd function integrates to zero on a symmetric interval. An even function doubles the half interval value. Periodic integrands repeat their value over each full period."
+            }
+          ]
+        },
+        {
+          "heading": "Improper integrals and numerical integration",
+          "items": [
+            {
+              "id": "improper",
+              "label": "Treat improper integrals as limits and test convergence",
+              "detail": "Replace an infinite limit or a singular endpoint with a limit. Know the $p$-integral thresholds on $[1,\\infty)$ and on $(0,1]$, and use comparison with a known convergent or divergent integral."
+            },
+            {
+              "id": "numerical",
+              "label": "Apply trapezoidal and Simpson rules to tabulated values",
+              "detail": "Simpson weights follow the $1,4,2,4,\\dots,1$ pattern and need an even number of subintervals. Estimate errors only when the problem asks for them."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Evaluating a substituted integral with the original limits.",
+        "Plugging infinity or a singularity directly into an antiderivative instead of taking a limit.",
+        "Forgetting the divisor $b-a$ in an average value.",
+        "Splitting at a singularity without checking both pieces separately."
+      ]
+    },
+    "integral-applications": {
+      "week": "Week 14",
+      "outcome": "Mahasiswa dapat menghitung luas daerah antara dua kurva yang diberikan dan pada interval tertentu. Mahasiswa dapat menghitung volume benda yang diperoleh dengan memutar kurva sederhana terhadap sumbu koordinat. Mahasiswa dapat menghitung panjang kurva sederhana sepanjang interval tertentu.",
+      "outcomeEn": "Compute areas between curves, volumes of solids of revolution, and arc lengths on given intervals.",
+      "prerequisites": ["definite-integrals"],
+      "textbooks": [
+        {
+          "title": "Varberg, Purcell, and Rigdon, Calculus Early Transcendentals",
+          "detail": "Chapter 6 Sections 6.1-6.7, PDF pages 328-374, covering area, disks, washers, shells, arc length, work, moments, and probability"
+        },
+        {
+          "title": "Course slides and worksheets",
+          "detail": "Slides 08 Aplikasi Integral, Worksheet 12, and the integral applications assignment"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Area between curves",
+          "items": [
+            {
+              "id": "area-dx",
+              "label": "Set up area with respect to $x$ from intersection points",
+              "detail": "Find every intersection, split where the top and bottom curves swap, and integrate $\\text{top} - \\text{bottom}$. Area uses absolute differences, so a signed integral that crosses zero is not the area."
+            },
+            {
+              "id": "area-dy",
+              "label": "Switch to $y$ as the variable when the region reads more simply",
+              "detail": "Right minus left with respect to $y$ often avoids splitting a region that is awkward in $x$. Sketch the region before choosing."
+            }
+          ]
+        },
+        {
+          "heading": "Volumes of revolution",
+          "items": [
+            {
+              "id": "disks-washers",
+              "label": "Choose disks or washers for cross sections perpendicular to the axis",
+              "detail": "A washer needs outer and inner radii measured from the axis of rotation, not from the $x$ axis by habit. Write $\\pi(R^2 - r^2)$ with the actual radii."
+            },
+            {
+              "id": "shells",
+              "label": "Choose cylindrical shells when the axis is vertical or the radius varies simply",
+              "detail": "Each shell contributes $2\\pi \\cdot \\text{radius} \\cdot \\text{height} \\cdot \\text{thickness}$. The radius is the distance from the axis, which includes any offset of the axis from the region."
+            },
+            {
+              "id": "cross-sections",
+              "label": "Build volumes from a known cross sectional area",
+              "detail": "Write $A(x)$ for squares, rectangles, triangles, or semicircles placed on a base interval, then integrate $A(x)\\,dx$."
+            }
+          ]
+        },
+        {
+          "heading": "Arc length, work, and moments",
+          "items": [
+            {
+              "id": "arc-length",
+              "label": "Set up arc length and simplify the radical",
+              "detail": "Use $\\int_a^b \\sqrt{1 + (f'(x))^2}\\,dx$. Textbook problems engineer $1 + (f')^2$ into a perfect square, so simplify before integrating."
+            },
+            {
+              "id": "work-moments",
+              "label": "Slice work and fluid force problems into thin layers",
+              "detail": "Each layer multiplies force density by weight density, layer thickness, and lift distance. Moments use the same slices weighted by the coordinate, and the centroid divides the moment by the mass or area."
+            },
+            {
+              "id": "probability",
+              "label": "Read probability densities as integrals that must total one",
+              "detail": "A density integrates to $1$ over its support. The expected value weights $x$ by the density."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Forgetting to split the integral where two curves cross.",
+        "Using a diameter where a radius is needed in disk and washer formulas.",
+        "Measuring a shell radius from the wrong axis when the axis is shifted.",
+        "Reporting signed area when the problem asks for geometric area."
+      ]
+    }
+  },
+  "dm1": {
+    "sets": {
+      "week": "Week 9",
+      "outcome": "Mahasiswa mampu menyatakan himpunan dengan beragam cara, menentukan hubungan dua buah himpunan, dan menggunakan operasi-operasi pada himpunan untuk memecahkan permasalahan.",
+      "outcomeEn": "Represent sets in varied ways, determine relations between sets, and use set operations to solve problems.",
+      "prerequisites": ["Proof methods (pre-midterm material, referenced as background)"],
+      "textbooks": [
+        {
+          "title": "Rosen, Discrete Mathematics and Its Applications, 8th edition",
+          "detail": "Sections 2.1-2.2, PDF pages 144-170"
+        },
+        {
+          "title": "Lehman, Leighton, and Meyer, Mathematics for Computer Science",
+          "detail": "Chapter 4 on mathematical data types, PDF pages 111-144"
+        },
+        {
+          "title": "Course slides and worksheets",
+          "detail": "Slides Himpunan and Worksheets Latihan Himpunan and Pembuktian Himpunan"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Representation and membership",
+          "items": [
+            {
+              "id": "representation",
+              "label": "Convert between roster form and set builder form",
+              "detail": "State the membership condition precisely, including which universe the elements come from when the condition is ambiguous."
+            },
+            {
+              "id": "equality",
+              "label": "Prove set equality by double inclusion or element chasing",
+              "detail": "Show $A \\subseteq B$ and $B \\subseteq A$, or show $x \\in A$ if and only if $x \\in B$ for an arbitrary element $x$."
+            }
+          ]
+        },
+        {
+          "heading": "Relations between sets",
+          "items": [
+            {
+              "id": "subset",
+              "label": "Distinguish subset, proper subset, and membership",
+              "detail": "$\\in$ relates an element to a set. $\\subseteq$ relates sets to sets. The empty set is a subset of every set and an element only of the power set."
+            },
+            {
+              "id": "power-set",
+              "label": "Count power set elements",
+              "detail": "A set with $n$ elements has $2^n$ subsets because each element is either included or excluded. List small power sets without duplicates."
+            }
+          ]
+        },
+        {
+          "heading": "Operations and identities",
+          "items": [
+            {
+              "id": "operations",
+              "label": "Compute unions, intersections, differences, complements, and symmetric differences",
+              "detail": "Track the universal set for complements and differences. A Venn diagram is a valid check for finite concrete sets and a guide for abstract identities."
+            },
+            {
+              "id": "identities",
+              "label": "Prove set identities such as De Morgan laws and distributivity",
+              "detail": "Element chasing handles most identities. Rewrite membership in the compound statement with logical connectives, then simplify with equivalence laws."
+            },
+            {
+              "id": "partitions",
+              "label": "Recognize partitions and disjoint families",
+              "detail": "A partition covers the universal set with pairwise disjoint nonempty blocks. Cartesian products pair elements from two sets and underlie ordered pairs and relations."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Confusing $\\in$ with $\\subseteq$, or writing $\\emptyset \\in A$ when $\\emptyset \\subseteq A$ is meant.",
+        "Forgetting the empty set and the full set when listing a power set.",
+        "Losing the universal set in complement and difference computations.",
+        "Proving only one inclusion in an equality proof."
+      ]
+    },
+    "functions-and-sequences": {
+      "week": "Weeks 10-11",
+      "outcome": "Mahasiswa mampu menjelaskan fungsi dan kaitannya dengan himpunan, menentukan tipe fungsi, dan menerapkan operasi pada fungsi untuk memecahkan permasalahan. Mahasiswa mampu menjelaskan barisan dan kaitannya dengan fungsi, menyatakan deret dari suatu barisan dengan menggunakan notasi yang tepat, dan menerapkan konsep barisan untuk menentukan sifat countable dari suatu himpunan.",
+      "outcomeEn": "Explain functions and their link to sets, classify functions, apply function operations, treat sequences and series notation, and apply sequences to countability.",
+      "prerequisites": ["sets"],
+      "textbooks": [
+        {
+          "title": "Rosen, Discrete Mathematics and Its Applications, 8th edition",
+          "detail": "Sections 2.3-2.5, PDF pages 170-218, plus Sections 9.1 and 9.5 on relations, PDF pages 622-636 and 661-673"
+        },
+        {
+          "title": "Lehman, Leighton, and Meyer, Mathematics for Computer Science",
+          "detail": "Chapter 4 on functions and relations, PDF pages 111-144, Chapter 8 on infinite sets, PDF pages 303-346, and Chapter 14 on sums, PDF pages 613-662"
+        },
+        {
+          "title": "Course slides and worksheets",
+          "detail": "Slides Fungsi, Barisan, and Kardinalitas Himpunan"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Functions and their types",
+          "items": [
+            {
+              "id": "function-basics",
+              "label": "State domain, codomain, and range, and test whether a rule is a function",
+              "detail": "Every domain element needs exactly one image. A formula only defines a function on the domain where it is defined."
+            },
+            {
+              "id": "types",
+              "label": "Determine injectivity, surjectivity, and bijectivity with proof patterns",
+              "detail": "For injectivity assume $f(a) = f(b)$ and derive $a = b$. For surjectivity start from an arbitrary target and construct a preimage. Negations use a concrete counterexample pair or an unreachable target."
+            },
+            {
+              "id": "inverse-composition",
+              "label": "Compose functions and invert only bijections",
+              "detail": "Composition applies right to left and is not commutative in general. An inverse exists exactly for bijective functions, and composing a function with its inverse gives the identity."
+            }
+          ]
+        },
+        {
+          "heading": "Sequences and summation",
+          "items": [
+            {
+              "id": "sequences",
+              "label": "Treat a sequence as a function on the natural numbers",
+              "detail": "Terms are indexed values $a_0, a_1, \\dots$ or $a_1, a_2, \\dots$. Shifting the starting index rewrites the same sequence with different notation."
+            },
+            {
+              "id": "summation",
+              "label": "Manipulate sigma notation and evaluate standard sums",
+              "detail": "Split, merge, reindex, and factor constants out of sums. Telescoping sums collapse when consecutive terms cancel. Arithmetic and geometric series have closed forms worth memorizing."
+            }
+          ]
+        },
+        {
+          "heading": "Countability",
+          "items": [
+            {
+              "id": "countable-def",
+              "label": "Define countable sets through injections and surjections to the naturals",
+              "detail": "A set is countable when it is finite or when it admits a bijection with a subset of the naturals. An enumeration $a_0, a_1, a_2, \\dots$ without repetition is the working equivalent."
+            },
+            {
+              "id": "countable-examples",
+              "label": "Enumerate the integers and rationals, and prove the reals uncountable",
+              "detail": "The integers pair positive and negative values in one list. The nonnegative rationals fill a triangular array read diagonally. Cantor diagonalization defeats any alleged list of real numbers in an interval."
+            }
+          ]
+        },
+        {
+          "heading": "Relations and equivalence",
+          "items": [
+            {
+              "id": "relations",
+              "label": "Test relations for reflexivity, symmetry, transitivity, and antisymmetry",
+              "detail": "Each property is a quantified statement over the ground set. A single counterexample pair defeats a property, while a proof starts from an arbitrary related pair."
+            },
+            {
+              "id": "equivalence",
+              "label": "Verify equivalence relations and read off equivalence classes",
+              "detail": "Equivalence needs reflexivity, symmetry, and transitivity together. The classes of one equivalence relation partition the ground set."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Proving injectivity by checking examples instead of deriving $a = b$ from $f(a) = f(b)$.",
+        "Claiming an inverse for a function that is not bijective.",
+        "Applying diagonalization to a countable set, which proves nothing.",
+        "Losing terms when reindexing a sum, especially at the endpoints."
+      ]
+    },
+    "mathematical-induction": {
+      "week": "Week 12",
+      "outcome": "Mahasiswa mampu menerapkan metode pembuktian induksi untuk membuktikan sebuah pernyataan.",
+      "outcomeEn": "Apply the induction proof method to prove statements.",
+      "prerequisites": ["functions-and-sequences"],
+      "textbooks": [
+        {
+          "title": "Rosen, Discrete Mathematics and Its Applications, 8th edition",
+          "detail": "Section 5.1, PDF pages 354-377"
+        },
+        {
+          "title": "Lehman, Leighton, and Meyer, Mathematics for Computer Science",
+          "detail": "Chapter 5, PDF pages 145-180"
+        },
+        {
+          "title": "Course slides and worksheets",
+          "detail": "Slides Induksi Matematika Bagian 1-2 and the induction worksheet for classes C and H"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "The induction template",
+          "items": [
+            {
+              "id": "template",
+              "label": "Write the full template with an explicit predicate $P(n)$",
+              "detail": "State the base case, name the inductive hypothesis $P(k)$, prove $P(k+1)$, and close with the conclusion for all $n$ from the base upward."
+            },
+            {
+              "id": "base-index",
+              "label": "Match the base case to where the statement starts",
+              "detail": "Statements starting at $n = 0$, $n = 1$, or a larger threshold need the base at that threshold. Verify the base numerically before using it."
+            }
+          ]
+        },
+        {
+          "heading": "Standard targets",
+          "items": [
+            {
+              "id": "targets",
+              "label": "Prove summation formulas, divisibility, and inequalities by induction",
+              "detail": "Summation targets expand one more term and simplify with the hypothesis. Divisibility targets expose a multiple of the divisor in $P(k+1) - P(k)$. Inequalities such as Bernoulli and $n < 2^n$ need a clean algebraic step."
+            },
+            {
+              "id": "strengthening",
+              "label": "Recognize when the hypothesis needs strengthening",
+              "detail": "If $P(k)$ is too weak to yield $P(k+1)$, prove a stronger statement by induction instead. The stronger statement must still hold at the base."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Assuming $P(k+1)$ inside the inductive step, which makes the proof circular.",
+        "Skipping the base case or verifying it for the wrong starting index.",
+        "Using $P(k-1)$ while claiming ordinary induction, which needs an extra base case and therefore strong induction.",
+        "Dropping the hypothesis name, so the reader cannot see where $P(k)$ was used."
+      ]
+    },
+    "strong-induction": {
+      "week": "Weeks 12-13 (strong induction and structural induction slides)",
+      "outcome": "The BRP places strong induction with the induction unit in Week 12, and the course releases dedicated strong induction and structural induction slide decks.",
+      "outcomeEn": "Apply strong induction, well-ordering, and structural induction to recursively defined objects.",
+      "prerequisites": ["mathematical-induction"],
+      "textbooks": [
+        {
+          "title": "Rosen, Discrete Mathematics and Its Applications, 8th edition",
+          "detail": "Section 5.2 on strong induction and well-ordering, PDF pages 377-388, and Section 5.3 on recursive definitions and structural induction, PDF pages 388-421"
+        },
+        {
+          "title": "Lehman, Leighton, and Meyer, Mathematics for Computer Science",
+          "detail": "Chapter 5 on strong induction, PDF pages 145-180, and Sections 7.1-7.4 on recursive data types, PDF pages 225-240"
+        },
+        {
+          "title": "Course slides",
+          "detail": "Slides Strong Induction Bagian 1-2"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Strong induction",
+          "items": [
+            {
+              "id": "strong-template",
+              "label": "Assume the statement for all smaller values and prove it for $n$",
+              "detail": "The hypothesis covers every $j$ with the base threshold up to $k$ when proving $P(k+1)$. The proof works whenever the step only needs smaller instances."
+            },
+            {
+              "id": "base-count",
+              "label": "Count base cases from how far back the step reaches",
+              "detail": "A step that uses $P(k-1)$ needs two base cases. A step that splits $n$ into arbitrary smaller pieces needs the first case only, because every decomposition drops strictly below $n$."
+            },
+            {
+              "id": "applications",
+              "label": "Apply strong induction to factorization, coin problems, and recurrence bounds",
+              "detail": "Existence of prime factorization splits composite numbers into smaller factors. Frobenius coin claims reduce a large amount by a coin value. Recurrence bounds assume the bound for every smaller index."
+            }
+          ]
+        },
+        {
+          "heading": "Well-ordering and structural induction",
+          "items": [
+            {
+              "id": "well-ordering",
+              "label": "Use the well-ordering principle as the engine behind strong induction",
+              "detail": "Every nonempty set of naturals has a least element. The least counterexample method assumes a smallest failing case and derives a smaller one."
+            },
+            {
+              "id": "structural",
+              "label": "Prove properties of recursively defined objects constructor by constructor",
+              "detail": "List every base constructor and every inductive constructor of the data type. Prove the property for the base objects, then assume it for the immediate subobjects and prove it for the constructed object. Strings, trees, and well-formed expressions are the standard examples."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Providing one base case when the step reaches back two values.",
+        "Reaching for strong induction when ordinary induction already works, which hides the structure of the step.",
+        "Omitting a constructor in a structural induction proof.",
+        "Assuming the statement for values larger than the current one."
+      ]
+    },
+    "counting-rules": {
+      "week": "Weeks 13-15",
+      "outcome": "Mahasiswa mampu menerapkan berbagai prinsip berhitung untuk memecahkan problem kombinatorik.",
+      "outcomeEn": "Apply the various counting principles to solve combinatorial problems.",
+      "prerequisites": ["sets", "functions-and-sequences"],
+      "textbooks": [
+        {
+          "title": "Rosen, Discrete Mathematics and Its Applications, 8th edition",
+          "detail": "Sections 6.1-6.2, PDF pages 428-451"
+        },
+        {
+          "title": "Lehman, Leighton, and Meyer, Mathematics for Computer Science",
+          "detail": "Chapter 15 on cardinality rules, PDF pages 663-742"
+        },
+        {
+          "title": "Course slides and worksheets",
+          "detail": "Slides 1 Aturan Dasar Berhitung Rev2 and Worksheets Latihan Kombinatorik and 5 Latihan Permutasi dan Kombinasi"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Sum and product rules",
+          "items": [
+            {
+              "id": "sum-product",
+              "label": "Split counts with the sum rule and chain choices with the product rule",
+              "detail": "Disjoint cases add. Sequential stages multiply when each stage count is independent of earlier choices. Tree diagrams expose overcounting before algebra starts."
+            },
+            {
+              "id": "complement",
+              "label": "Count the complement when the direct count is messy",
+              "detail": "Total minus the forbidden or missing cases works when the complement has a cleaner description. Define the complement event in words before computing."
+            }
+          ]
+        },
+        {
+          "heading": "Inclusion-exclusion",
+          "items": [
+            {
+              "id": "inclusion-exclusion",
+              "label": "Apply inclusion-exclusion for two and three sets",
+              "detail": "Add single counts, subtract pairwise intersections, and add back the triple intersection. Translate at least one and at most one wording into union and complement form first."
+            }
+          ]
+        },
+        {
+          "heading": "Pigeonhole principle",
+          "items": [
+            {
+              "id": "pigeonhole",
+              "label": "Force a collision with the pigeonhole principle",
+              "detail": "Name the items and the boxes explicitly. With $n$ items in $k$ boxes, some box holds at least $\\lceil n/k \\rceil$ items. Guarantee phrasing in a problem usually signals pigeonhole in reverse."
+            },
+            {
+              "id": "bijection",
+              "label": "Count through a bijection or by double counting",
+              "detail": "When objects correspond one to one with a countable family, count the family instead. Double counting describes one set of pairs in two ways and equates the two totals."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Multiplying stage counts that depend on earlier choices without conditioning.",
+        "Applying inclusion-exclusion with intersections computed for the wrong events.",
+        "Invoking pigeonhole without naming the boxes.",
+        "Answering the complement count when the question asked for the original event."
+      ]
+    },
+    "permutations-and-combinations": {
+      "week": "Weeks 13-15",
+      "outcome": "Mahasiswa mampu menerapkan berbagai prinsip berhitung untuk memecahkan problem kombinatorik.",
+      "outcomeEn": "Apply the various counting principles to solve combinatorial problems, with emphasis on permutations and combinations.",
+      "prerequisites": ["counting-rules"],
+      "textbooks": [
+        {
+          "title": "Rosen, Discrete Mathematics and Its Applications, 8th edition",
+          "detail": "Sections 6.3-6.5, PDF pages 451-480"
+        },
+        {
+          "title": "Lehman, Leighton, and Meyer, Mathematics for Computer Science",
+          "detail": "Chapter 15 on cardinality rules, PDF pages 663-742"
+        },
+        {
+          "title": "Course slides and worksheets",
+          "detail": "Slides Week 14 Permutasi dan Kombinasi and Worksheets 5 Latihan Permutasi dan Kombinasi and Latihan Kombinatorik"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Permutations",
+          "items": [
+            {
+              "id": "permutations",
+              "label": "Count ordered arrangements with $P(n,r)$ and factorials",
+              "detail": "Order matters for permutations. Full rearrangements use $n!$, and circular arrangements fix one position and use $(n-1)!$."
+            },
+            {
+              "id": "multiset-permutations",
+              "label": "Count arrangements of multisets by dividing out repeated permutations",
+              "detail": "For counts $n_1, \\dots, n_k$ of identical types, the count is $\\frac{n!}{n_1! \\cdots n_k!}$. This covers rearrangements of letters with repeats and distributions of identical objects into distinct boxes."
+            }
+          ]
+        },
+        {
+          "heading": "Combinations and the binomial theorem",
+          "items": [
+            {
+              "id": "combinations",
+              "label": "Count unordered selections with $\\binom{n}{r}$",
+              "detail": "Divide ordered selections by $r!$ because each unordered set appears in $r!$ orders. The symmetry $\\binom{n}{r} = \\binom{n}{n-r}$ picks the smaller computation."
+            },
+            {
+              "id": "binomial",
+              "label": "Extract binomial coefficients and apply Pascal identity",
+              "detail": "The binomial theorem expands $(x+y)^n$ with coefficients $\\binom{n}{k}$. Pascal identity $\\binom{n+1}{k} = \\binom{n}{k} + \\binom{n}{k-1}$ splits selections by whether one fixed element is included."
+            }
+          ]
+        },
+        {
+          "heading": "Combinations with repetition",
+          "items": [
+            {
+              "id": "stars-bars",
+              "label": "Distribute identical objects into distinct boxes with stars and bars",
+              "detail": "Distributing $r$ identical objects into $n$ distinct boxes gives $\\binom{n+r-1}{r}$ outcomes. State which objects are identical and which boxes are distinct before using the formula."
+            },
+            {
+              "id": "restrictions",
+              "label": "Combine selections with caps and forbidden positions",
+              "detail": "Minimum and maximum constraints shift variables or invoke inclusion-exclusion and the complement. Forbidden positions in arrangements usually count directly first and subtract or add back by inclusion-exclusion."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Treating identical objects as distinct, or the reverse, which changes the count completely.",
+        "Stars and bars off by one in the top entry of the binomial coefficient.",
+        "Using $n!$ for a circular arrangement where rotations coincide.",
+        "Choosing combinations for a problem where order matters."
+      ]
+    }
+  }
+}

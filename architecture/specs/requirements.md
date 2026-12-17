@@ -95,7 +95,15 @@ The site should look and feel like a freshly typeset LaTeX article printed on cr
 
      - **Deduplicate** checkbox (checked by default in Topic view: collapses `duplicate_of != null` entries while showing a subtle _"Also in 2022 Quiz 3"_ note on the canonical problem).
 
-4. **Single-Problem Permalink (`/problem/<id>`):**
+4. **Topic Roadmaps (`/<course>/roadmap/<topic>`):**
+
+   - One study page per post-midterm topic slug (4 for Calculus 1 and 6 for Discrete Mathematics 1), linked from the Topics index, the home course cards, and the previous and next topic in syllabus order.
+
+   - Each roadmap states the verbatim syllabus outcome, prerequisite topics (linked where a roadmap exists), the in-scope textbook sections, archive coverage with a difficulty split and final exam appearances computed at build time, an ordered technique checklist, and common pitfalls. Checklist items render with KaTeX.
+
+   - Checklist ticks persist in `math_archive_state_v2` under the `roadmap` field and travel with the Progress export and import. Legacy progress-only imports leave stored ticks unchanged.
+
+5. **Single-Problem Permalink (`/problem/<id>`):**
 
    - Clean permalink for every individual problem (used by `Random Unsolved`, `/audit` links, and cross-problem `references`).
 
@@ -111,7 +119,7 @@ Keep client JavaScript minimal and dependency-free (vanilla TypeScript modules o
 
 2. **Local Progress and Preferences Tracking (`localStorage`):**
 
-   - Per-problem state (`unseen`, `solved`, or `flagged`) and display preferences are persisted under `math_archive_state_v2`, migrating any legacy `math_archive_progress_v1` data on first load without overwriting current preferences.
+   - Per-problem state (`unseen`, `solved`, or `flagged`) and display preferences are persisted under `math_archive_state_v2`, migrating any legacy `math_archive_progress_v1` data on first load without overwriting current preferences. Roadmap checklist ticks share the same entry under the `roadmap` field, which older exports may omit.
 
    - Compact inline controls on each problem header: `[Mark Solved]` / `[Flag]`.
 

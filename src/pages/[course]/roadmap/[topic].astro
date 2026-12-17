@@ -1,0 +1,228 @@
+---
+import Base from '../../../layouts/Base.astro';
+import roadmapData from '../../../data/roadmap.json';
+import taxonomy from '../../../../pipeline/taxonomy.json';
+import {
+  COURSE_NAMES,
+  difficultyLabel,
+  displayTitle,
+  getProblems,
+  groupPapers,
+  renderMd,
+  type Course,
+} from '../../../lib/problems';
+
+type RoadmapItem = { id: string; label: string; detail: string };
+type RoadmapGroup = { heading: string; items: RoadmapItem[] };
+interface RoadmapEntry {
+  week: string;
+  outcome: string;
+  outcomeEn: string;
+  prerequisites: string[];
+  textbooks: { title: string; detail: string }[];
+  groups: RoadmapGroup[];
+  pitfalls: string[];
+}
+
+const data = roadmapData as unknown as Record<string, Record<string, RoadmapEntry>>;
+
+export function getStaticPaths() {
+  const paths: { params: { course: string; topic: string } }[] = [];
+  for (const [course, topics] of Object.entries(roadmapData)) {
+    for (const topic of Object.keys(topics)) paths.push({ params: { course, topic } });
+  }
+  return paths;
+}
+
+const course = Astro.params.course as Course;
+const slug = Astro.params.topic as string;
+const entry = data[course]?.[slug];
+if (!entry) throw new Error(`No roadmap entry for ${course}/${slug}`);
+
+const topicMeta = taxonomy.courses[course].topics;
+const title = topicMeta.find((t) => t.slug === slug)?.title ?? slug;
+if (!topicMeta.find((t) => t.slug === slug)) {
+  throw new Error(`Roadmap slug ${slug} is absent from the ${course} taxonomy`);
+}
+for (const [otherSlug, otherEntry] of Object.entries(data[course] ?? {})) {
+  for (const prereq of otherEntry.prerequisites) {
+    if (/^[a-z0-9-]+$/.test(prereq) && !data[course]?.[prereq]) {
+      throw new Error(`Roadmap ${course}/${otherSlug} lists unknown prerequisite slug ${prereq}`);
+    }
+  }
+}
+const orderedSlugs = topicMeta.map((t) => t.slug).filter((s) => data[course]?.[s]);
+const position = orderedSlugs.indexOf(slug);
+const prevSlug = position > 0 ? orderedSlugs[position - 1] : undefined;
+const nextSlug = position >= 0 && position < orderedSlugs.length - 1 ? orderedSlugs[position + 1] : undefined;
+const titleOf = (s: string) => topicMeta.find((t) => t.slug === s)?.title ?? s;
+
+const problems = await getProblems(course);
+const inTopic = problems.filter((p) => p.data.topics.includes(slug));
+const primaryCount = inTopic.filter((p) => p.data.topics[0] === slug).length;
+const difficultySplit = [1, 2, 3].map((d) => ({
+  level: d,
+  label: difficultyLabel(d),
+  count: inTopic.filter((p) => p.data.difficulty === d).length,
+}));
+const finalPapers = groupPapers(inTopic.filter((p) => p.data.assessment_type === 'uas')).map((paper) => ({
+  slug: paper.slug,
+  label: displayTitle(paper.title),
+  count: paper.problems.length,
+}));
+
+const totalItems = entry.groups.reduce((sum, group) => sum + group.items.length, 0);
+
+const renderedGroups = await Promise.all(
+  entry.groups.map(async (group) => ({
+    heading: group.heading,
+    items: await Promise.all(
+      group.items.map(async (item) => {
+        const tickId = `${course}/${slug}/${item.id}`;
+        const flatId = tickId.replaceAll('/', '-');
+        const labelRaw = (await renderMd(item.label)).trim();
+        return {
+          tickId,
+          inputId: `${flatId}-input`,
+          detailId: `${flatId}-detail`,
+          labelHtml: labelRaw.replace(/^<p>/, '').replace(/<\/p>$/, ''),
+          detailHtml: await renderMd(item.detail),
+        };
+      }),
+    ),
+  })),
+);
+const renderedPitfalls = await Promise.all(entry.pitfalls.map((pitfall) => renderMd(pitfall)));
+---
+
+<Base title={`${title} roadmap - ${COURSE_NAMES[course]}`} {course}>
+  <p class="breadcrumb">
+    <a href={`/${course}/topics`}>Topics</a>
+    <span aria-hidden="true"> / </span>
+    <a href={`/${course}`}>Question browser</a>
+  </p>
+  <h1 class="page-title">{title} roadmap</h1>
+  <p class="page-sub">
+    {entry.week}. {entry.outcomeEn} Study this page in order, then work the linked archive questions in the difficulty order 1 to 3.
+  </p>
+
+  <section class="roadmap-outcome">
+    <h2>Syllabus outcome</h2>
+    <p>{entry.outcome}</p>
+  </section>
+
+  <p class="roadmap-progress" id="roadmap-progress" aria-live="polite">
+    <noscript>Ticking requires JavaScript. Ticks are stored in this browser with your progress marks.</noscript>
+  </p>
+
+  <section class="roadmap-facts">
+    <div>
+      <h2>Before this topic</h2>
+      <ul>
+        {entry.prerequisites.map((prereq) => (
+          <li>
+            {data[course]?.[prereq] ? (
+              <a href={`/${course}/roadmap/${prereq}`}>{titleOf(prereq)} roadmap</a>
+            ) : (
+              prereq
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2>Textbook sections</h2>
+      <ul>
+        {entry.textbooks.map((book) => (
+          <li>
+            <strong>{book.title}.</strong> {book.detail}
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="roadmap-facts">
+    <div>
+      <h2>Archive coverage</h2>
+      <p>
+        {inTopic.length} questions carry this topic tag ({primaryCount} as their primary topic).
+      </p>
+      <ul>
+        {difficultySplit.map((row) => (
+          <li>
+            Difficulty {row.level} {row.label}: {row.count}
+          </li>
+        ))}
+      </ul>
+    </div>
+    <div>
+      <h2>Final exam appearances</h2>
+      {finalPapers.length === 0 && <p>No final exam question in the archive carries this topic tag.</p>}
+      {finalPapers.length > 0 && (
+        <ul>
+          {finalPapers.map((paper) => (
+            <li>
+              <a href={`/paper/${paper.slug}`}>{paper.label}</a> ({paper.count} tagged question{paper.count === 1 ? '' : 's'})
+            </li>
+          ))}
+        </ul>
+      )}
+      <p>
+        <a href={`/${course}?topic=${slug}`}>Open all {title} questions</a>
+      </p>
+    </div>
+  </section>
+
+  <h2 class="roadmap-checklist-title">Study checklist</h2>
+  <p class="roadmap-checklist-note">Tick an item when you can do it unaided on a fresh problem. Ticks persist in this browser and travel with the Progress export.</p>
+
+  {renderedGroups.map((group) => (
+    <section class="roadmap-group">
+      <h3>{group.heading}</h3>
+      <ul class="roadmap-items">
+        {group.items.map((item) => (
+          <li>
+            <div class="roadmap-item">
+              <input
+                type="checkbox"
+                id={item.inputId}
+                data-roadmap-tick={item.tickId}
+                aria-describedby={item.detailId}
+              />
+              <label class="roadmap-item-label" for={item.inputId} set:html={item.labelHtml} />
+            </div>
+            <div class="roadmap-item-detail" id={item.detailId} set:html={item.detailHtml} />
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+
+  <section class="roadmap-pitfalls">
+    <h2>Common pitfalls</h2>
+    <ul>
+      {renderedPitfalls.map((html) => (
+        <li set:html={html} />
+      ))}
+    </ul>
+  </section>
+
+  <nav class="roadmap-nav" aria-label="Roadmap order">
+    {prevSlug && (
+      <a href={`/${course}/roadmap/${prevSlug}`}>Previous: {titleOf(prevSlug)} roadmap</a>
+    )}
+    {nextSlug && (
+      <a href={`/${course}/roadmap/${nextSlug}`}>Next: {titleOf(nextSlug)} roadmap</a>
+    )}
+    <a href={`/${course}/topics`}>All topics</a>
+  </nav>
+
+  <p class="roadmap-footnote">
+    {totalItems} checklist items. Progress marks on individual questions stay in the question browser.
+  </p>
+
+  <script>
+    import '../../../scripts/roadmap';
+  </script>
+</Base>
