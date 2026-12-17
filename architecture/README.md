@@ -10,7 +10,7 @@ Internal engineering record for the Lemma math archive. Product requirements and
 | `decisions/` | empty | ADRs, none yet |
 | `references/` | active | External material and evaluation notes, indexed by `references/README.md` |
 | `history/` | empty | Superseded documents, none yet |
-| `handoffs/` | active | Session continuity ledgers, `handoffs/2026-12-17-navigation-consolidation.md`, `handoffs/2026-12-17-ui-polish.md`, and `handoffs/2026-12-17-url-normalization.md` |
+| `handoffs/` | active | Session continuity ledgers, `handoffs/2026-12-17-navigation-consolidation.md`, `handoffs/2026-12-17-ui-polish.md`, `handoffs/2026-12-17-url-normalization.md`, and `handoffs/2026-12-17-illegible-repair-pass.md` |
 
 ## Reading order
 
@@ -20,4 +20,4 @@ Internal engineering record for the Lemma math archive. Product requirements and
 
 ## Last review
 
-2026-12-15, pdf-tools assessment added to `references/` after the repair pilot.
+2026-12-17, illegible repair pass recorded in `handoffs/` and the pdf-tools friction logs indexed under `references/`.

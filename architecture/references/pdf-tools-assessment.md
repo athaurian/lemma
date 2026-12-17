@@ -43,6 +43,15 @@ The doctor output for this assessment reports contract v4 with calpdf 0.3.0 from
 | Render crop for glyphs without unicode mapping | `dm1-notes-mcs-mit-c0713-q10`, `dm1-notes-mcs-mit-c0713-q25` | Suit symbols render visibly and transcribe as suit names |
 | Render crop as a diagram, redesign or fallback | `dm1-slides-fungsi-q05`, `dm1-slides-fungsi-q06`, `dm1-notes-mcs-mit-c0264-q034` | Candidate function diagrams are raster images. A crop can be embedded as a fallback, or redrawn as TikZ after reading the render |
 
+Update 2026-12-17. The repair pass cleared 12 of these 16 problems. The remaining 4 keep their markers.
+
+- `calc1-notes-varberg-calculus-c0431-q028`
+- `dm1-notes-mcs-mit-c0264-q034`
+- `dm1-slides-fungsi-q05`
+- `dm1-slides-fungsi-q06`
+
+See `architecture/handoffs/2026-12-17-illegible-repair-pass.md` for the per-problem reasons and `pdf-tools-feedback/` for the friction logs from the pass.
+
 ## Limits that stay in force
 
 - Hosted math-OCR sends one crop per call to a hosted service and spends account quota. Every call requires the crop consent rule from the math-ocr command documentation, and the returned LaTeX is a model proposal, never the source. Renders outrank math-OCR whenever they disagree, as the $\pi/4$ and $3/4$ cases show.
