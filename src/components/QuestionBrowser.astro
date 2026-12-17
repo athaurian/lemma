@@ -58,9 +58,19 @@ const { course, topics, total, initialId, initialTopic, urlMode = 'query' } = As
     </div>
 
     <div id="question-stage" class="question-stage" aria-live="polite" aria-busy="true">
-      <div class="question-loading">
-        <span class="loading-mark" aria-hidden="true"></span>
-        <p>Loading question...</p>
+      <p class="sr-only">Loading question...</p>
+      <div class="question-skeleton" aria-hidden="true">
+        <div class="sk sk-title"></div>
+        <div class="sk sk-line sk-w90"></div>
+        <div class="sk sk-line sk-w75"></div>
+        <div class="sk sk-line sk-w60"></div>
+        <div class="sk-row">
+          <span class="sk sk-btn"></span>
+          <span class="sk sk-btn"></span>
+          <span class="sk sk-btn"></span>
+        </div>
+        <div class="sk sk-line sk-w85"></div>
+        <div class="sk sk-line sk-w50"></div>
       </div>
     </div>
   </section>

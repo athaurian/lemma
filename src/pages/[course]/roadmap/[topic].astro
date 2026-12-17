@@ -183,17 +183,17 @@ const renderedPitfalls = await Promise.all(entry.pitfalls.map((pitfall) => rende
       <h3>{group.heading}</h3>
       <ul class="roadmap-items">
         {group.items.map((item) => (
-          <li>
-            <div class="roadmap-item">
-              <input
-                type="checkbox"
-                id={item.inputId}
-                data-roadmap-tick={item.tickId}
-                aria-describedby={item.detailId}
-              />
+          <li class="roadmap-entry">
+            <input
+              type="checkbox"
+              id={item.inputId}
+              data-roadmap-tick={item.tickId}
+              aria-describedby={item.detailId}
+            />
+            <div class="roadmap-entry-text">
               <label class="roadmap-item-label" for={item.inputId} set:html={item.labelHtml} />
+              <div class="roadmap-item-detail" id={item.detailId} set:html={item.detailHtml} />
             </div>
-            <div class="roadmap-item-detail" id={item.detailId} set:html={item.detailHtml} />
           </li>
         ))}
       </ul>

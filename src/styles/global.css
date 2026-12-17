@@ -953,23 +953,62 @@ hr {
 }
 
 /* ---------- loading and empty states ---------- */
-.question-loading {
+.question-skeleton {
+  padding: 1rem 0 2rem;
+}
+
+.sk {
+  background: #e4e4e4;
+  animation: pulse 1.4s ease-in-out infinite;
+}
+
+.sk-title {
+  height: 1.9rem;
+  width: 46%;
+  margin-bottom: 1.4rem;
+}
+
+.sk-line {
+  height: 0.95rem;
+  margin-bottom: 0.65rem;
+}
+
+.sk-w50 {
+  width: 50%;
+}
+
+.sk-w60 {
+  width: 60%;
+}
+
+.sk-w75 {
+  width: 75%;
+}
+
+.sk-w85 {
+  width: 85%;
+}
+
+.sk-w90 {
+  width: 90%;
+}
+
+.sk-row {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
   gap: 0.5rem;
-  padding: 2rem 0;
-  color: var(--muted);
+  margin: 1.4rem 0;
 }
 
-.question-loading p {
-  margin: 0;
+.sk-btn {
+  height: 2rem;
+  width: 7.5rem;
 }
 
-.loading-mark {
-  width: 0.6rem;
-  height: 0.6rem;
-  background: var(--ink);
-  animation: pulse 1s ease-in-out infinite;
+@media (prefers-reduced-motion: reduce) {
+  .sk {
+    animation: none;
+  }
 }
 
 .spin {
@@ -1131,7 +1170,6 @@ hr {
 .topic-index .topic-main {
   flex: 1;
 }
-
 .topic-index .topic-count {
   color: var(--muted);
   font-size: 0.85rem;
@@ -1218,19 +1256,19 @@ hr {
   border-top: 1px solid var(--hair);
 }
 
-.roadmap-item {
-  display: flex;
-  gap: 0.75rem;
-  align-items: flex-start;
-  padding: 0.7rem 0.2rem 0.15rem;
+.roadmap-entry {
+  display: grid;
+  grid-template-columns: 1rem 1fr;
+  column-gap: 0.75rem;
+  align-items: start;
+  padding: 0.7rem 0.2rem 0.85rem;
 }
 
-.roadmap-item input {
+.roadmap-entry input {
   margin-top: 0.35rem;
   width: 1rem;
   height: 1rem;
   accent-color: #000000;
-  flex: none;
   cursor: pointer;
 }
 
@@ -1243,7 +1281,7 @@ hr {
 .roadmap-item-detail {
   color: var(--muted);
   font-size: 0.92rem;
-  margin: 0 0 0.7rem 1.95rem;
+  margin-top: 0.25rem;
 }
 
 .roadmap-item-detail p {
