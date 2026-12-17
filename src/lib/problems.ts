@@ -286,25 +286,118 @@ function keepPunctuationWithMath() {
   };
 }
 
-function createProcessor(unwrapQuestionNumber = false) {
+// Section prefixes such as "Lemma 7.2.3." or "**Proof.**" lead a paragraph.
+// Wrap them in a styled span without changing the text, so statements stay
+// verbatim and variants share one kind class.
+const PREFIX =
+  /^(Example|EXAMPLE|Exercise|EXERCISE|Problem|PROBLEM|Lemma|LEMMA|Theorem|THEOREM|Definition|DEFINITION|Corollary|COROLLARY|Proposition|PROPOSITION|Remark|REMARK|Note|NOTE|Proof|PROOF|Answer|ANSWER|Formula|FORMULA)(?:\s+([0-9]+(?:\.[0-9]+)*))?\s*([.:])?/;
+
+function textOf(node: HastNode): string {
+  if (node.type === "text") return node.value ?? "";
+  return (node.children ?? []).map(textOf).join("");
+}
+
+function splitNode(node: HastNode, length: number): [HastNode | null, HastNode | null] {
+  const size = textOf(node).length;
+  if (length >= size) return [node, null];
+  if (length <= 0) return [null, node];
+  if (node.type === "text") {
+    const value = node.value ?? "";
+    return [
+      { type: "text", value: value.slice(0, length) },
+      { type: "text", value: value.slice(length) },
+    ];
+  }
+  const head: HastNode = { ...node, children: [] };
+  const tail: HastNode = { ...node, children: [] };
+  let remaining = length;
+  for (const child of node.children ?? []) {
+    if (remaining <= 0) {
+      tail.children?.push(child);
+      continue;
+    }
+    const [headChild, tailChild] = splitNode(child, remaining);
+    if (headChild) {
+      head.children?.push(headChild);
+      remaining -= textOf(headChild).length;
+    }
+    if (tailChild) tail.children?.push(tailChild);
+  }
+  return [head.children?.length ? head : null, tail.children?.length ? tail : null];
+}
+
+function styleLeadingPrefixes() {
+  const styleParagraph = (paragraph: HastNode) => {
+    const children = paragraph.children;
+    const first = children?.[0];
+    if (!children || !first) return;
+    const match = textOf(paragraph).match(PREFIX);
+    if (!match) return;
+    const [full, rawKind = "", number, punctuation] = match;
+    const bold = first.type === "element" && first.tagName === "strong";
+    const allCaps = rawKind === rawKind.toUpperCase() && rawKind !== rawKind.toLowerCase();
+    // A number alone is ambiguous with a citation ("Theorem 4 states..."),
+    // so require a terminator, a bold label, or an all-caps label.
+    if (!punctuation && !((bold || allCaps) && number)) return;
+    const leading: HastNode[] = [];
+    const rest: HastNode[] = [];
+    let remaining = full.length;
+    for (const child of children) {
+      if (remaining <= 0) {
+        rest.push(child);
+        continue;
+      }
+      const [headChild, tailChild] = splitNode(child, remaining);
+      if (headChild) {
+        leading.push(headChild);
+        remaining -= textOf(headChild).length;
+      }
+      if (tailChild) rest.push(tailChild);
+    }
+    paragraph.children = [
+      {
+        type: "element",
+        tagName: "span",
+        properties: { className: ["qprefix", `qprefix-${rawKind.toLowerCase()}`] },
+        children: leading,
+      },
+      ...rest,
+    ];
+  };
+  return (tree: HastRoot) => {
+    const walk = (node: HastNode) => {
+      if (node.type === "element" && node.tagName === "p") styleParagraph(node);
+      for (const child of node.children ?? []) walk(child);
+    };
+    walk(tree);
+  };
+}
+
+function createProcessor(options: { unwrapQuestionNumber?: boolean; prefixes?: boolean } = {}) {
   const pipeline = unified().use(remarkParse).use(remarkMath).use(remarkGfm).use(remarkRehype);
-  if (unwrapQuestionNumber) pipeline.use(unwrapLeadingQuestionNumber);
+  if (options.unwrapQuestionNumber) pipeline.use(unwrapLeadingQuestionNumber);
+  pipeline.use(prefixDiagramSrcs);
+  if (options.prefixes) pipeline.use(styleLeadingPrefixes);
   return pipeline
-    .use(prefixDiagramSrcs)
     .use(rehypeKatex, { throwOnError: true, strict: "error" } as const)
     .use(keepPunctuationWithMath)
     .use(rehypeStringify);
 }
 
 const processor = createProcessor();
-const statementProcessor = createProcessor(true);
+const statementProcessor = createProcessor({ unwrapQuestionNumber: true, prefixes: true });
+const solutionProcessor = createProcessor({ prefixes: true });
 
 export async function renderMd(
   markdown: string,
-  options: { unwrapQuestionNumber?: boolean } = {},
+  options: { unwrapQuestionNumber?: boolean; prefixes?: boolean } = {},
 ): Promise<string> {
   if (!markdown.trim()) return "";
-  const active = options.unwrapQuestionNumber ? statementProcessor : processor;
+  const active = options.unwrapQuestionNumber
+    ? statementProcessor
+    : options.prefixes
+      ? solutionProcessor
+      : processor;
   const rendered = await active.process(normalizeLetteredLists(normalizeDisplayMath(markdown)));
   return String(rendered);
 }
@@ -419,7 +512,7 @@ export async function problemPayload(problem: Problem): Promise<ProblemPayload> 
   const [statement, hint, solution, rubric, choices, references] = await Promise.all([
     renderMd(sections.problem, { unwrapQuestionNumber: true }),
     renderMd(sections.hint),
-    renderMd(sections.solution),
+    renderMd(sections.solution, { prefixes: true }),
     renderMd(sections.rubric),
     Promise.all(
       d.choices.map(async (choice) => ({
