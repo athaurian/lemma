@@ -1,5 +1,6 @@
 import type { APIRoute } from "astro";
-import { getProblems, type Problem, problemPayload } from "../../../lib/problems";
+import { cachedPayloads } from "../../../lib/payload-cache";
+import { getProblems, type Problem, renderedPayloads } from "../../../lib/problems";
 
 export async function getStaticPaths() {
   const problems = await getProblems();
@@ -8,8 +9,8 @@ export async function getStaticPaths() {
 
 export const GET: APIRoute = async ({ props }) => {
   const problem = (props as { problem: Problem }).problem;
-  const { solution: _solution, ...summary } = await problemPayload(problem);
-  return new Response(JSON.stringify(summary), {
+  const { summary } = await cachedPayloads(problem, () => renderedPayloads(problem));
+  return new Response(summary, {
     headers: { "Content-Type": "application/json" },
   });
 };

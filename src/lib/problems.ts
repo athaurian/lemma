@@ -513,13 +513,13 @@ export async function solutionPayload(problem: Problem): Promise<{ id: string; s
   };
 }
 
-export async function problemPayload(problem: Problem): Promise<ProblemPayload> {
+// The summary omits the solution, which the UI loads on first unfold.
+export async function summaryPayload(problem: Problem): Promise<ProblemSummaryPayload> {
   const d = problem.data;
   const sections = splitSections(problem.body ?? "");
-  const [statement, hint, solution, rubric, choices, references] = await Promise.all([
+  const [statement, hint, rubric, choices, references] = await Promise.all([
     renderMd(sections.problem, { unwrapQuestionNumber: true }),
     renderMd(sections.hint),
-    renderMd(sections.solution, { prefixes: true }),
     renderMd(sections.rubric),
     Promise.all(
       d.choices.map(async (choice) => ({
@@ -576,7 +576,23 @@ export async function problemPayload(problem: Problem): Promise<ProblemPayload> 
     statement,
     statementSource: sections.problem,
     hint,
-    solution,
     rubric,
   };
+}
+
+export async function problemPayload(problem: Problem): Promise<ProblemPayload> {
+  const summary = await summaryPayload(problem);
+  const { solution } = await solutionPayload(problem);
+  return { ...summary, solution };
+}
+
+// Final JSON strings for both payload endpoints, so a problem renders once.
+export async function renderedPayloads(
+  problem: Problem,
+): Promise<{ summary: string; solution: string }> {
+  const [summary, solution] = await Promise.all([
+    summaryPayload(problem).then((payload) => JSON.stringify(payload)),
+    solutionPayload(problem).then((payload) => JSON.stringify(payload)),
+  ]);
+  return { summary, solution };
 }
