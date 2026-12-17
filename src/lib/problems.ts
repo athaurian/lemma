@@ -194,6 +194,7 @@ interface HastNode {
   tagName?: string;
   properties?: Record<string, unknown>;
   children?: HastNode[];
+  value?: string;
 }
 
 interface HastRoot {
@@ -240,12 +241,58 @@ function prefixDiagramSrcs() {
   };
 }
 
+// KaTeX output is an atomic inline, so a line break is allowed before
+// trailing punctuation. Wrap both in a nowrap span.
+const TRAILING_PUNCTUATION = /^[.,;:!?)\]]+/;
+
+function isInlineMath(node: HastNode): boolean {
+  if (node.type !== "element" || node.tagName !== "span") return false;
+  const className = node.properties?.className;
+  return Array.isArray(className) && className.includes("katex");
+}
+
+function keepPunctuationWithMath() {
+  return (tree: HastRoot) => {
+    const walk = (node: HastNode) => {
+      const children = node.children;
+      if (!children) return;
+      for (let i = children.length - 2; i >= 0; i -= 1) {
+        const current = children[i];
+        const next = children[i + 1];
+        if (!current || !next || !isInlineMath(current) || next.type !== "text") continue;
+        const value = next.value ?? "";
+        const match = value.match(TRAILING_PUNCTUATION);
+        if (!match) continue;
+        const rest = value.slice(match[0].length);
+        const replacement: HastNode[] = [
+          {
+            type: "element",
+            tagName: "span",
+            properties: { className: ["math-punct"] },
+            children: [current, { type: "text", value: match[0] }],
+          },
+        ];
+        if (rest) replacement.push({ type: "text", value: rest });
+        children.splice(i, 2, ...replacement);
+      }
+      for (const child of children) {
+        const className = child.properties?.className;
+        // Skip the wrapper just created.
+        if (Array.isArray(className) && className.includes("math-punct")) continue;
+        walk(child);
+      }
+    };
+    walk(tree);
+  };
+}
+
 function createProcessor(unwrapQuestionNumber = false) {
   const pipeline = unified().use(remarkParse).use(remarkMath).use(remarkGfm).use(remarkRehype);
   if (unwrapQuestionNumber) pipeline.use(unwrapLeadingQuestionNumber);
   return pipeline
     .use(prefixDiagramSrcs)
     .use(rehypeKatex, { throwOnError: true, strict: "error" } as const)
+    .use(keepPunctuationWithMath)
     .use(rehypeStringify);
 }
 
@@ -282,6 +329,7 @@ export interface CourseIndexEntry {
   duplicate: boolean;
   hasIllegible: boolean;
   questionNumber: number;
+  text: string;
 }
 
 export function buildCourseIndex(problems: Problem[]): CourseIndexEntry[] {
@@ -301,6 +349,10 @@ export function buildCourseIndex(problems: Problem[]): CourseIndexEntry[] {
       duplicate: d.duplicate_of !== null,
       hasIllegible: d.has_illegible,
       questionNumber: d.question_number,
+      // Statement source, whitespace collapsed, searched with the metadata fields.
+      text: splitSections(p.body ?? "")
+        .problem.replace(/\s+/g, " ")
+        .trim(),
     };
   });
 }

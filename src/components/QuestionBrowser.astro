@@ -1,13 +1,14 @@
 ---
 import { ChevronLeft, ChevronRight } from '@lucide/astro';
 import TopicBrowser from './TopicBrowser.astro';
-import { COURSE_NAMES, type Course } from '../lib/problems';
+import type { Course } from '../lib/problems';
 
 interface TopicCount {
   slug: string;
   title: string;
   order: number;
   count: number;
+  hasRoadmap: boolean;
 }
 
 interface Props {
@@ -30,11 +31,8 @@ const { course, topics, total, initialId, initialTopic, urlMode = 'query' } = As
   data-initial-topic={initialTopic}
   data-url-mode={urlMode}
 >
-  <aside class="topic-browser" id="topic-browser" aria-label="Topic browser">
-    <div class="topic-browser-head">
-      <span class="sidebar-title">{COURSE_NAMES[course]}</span>
-    </div>
-    <TopicBrowser {course} {topics} {total} />
+  <aside class="topic-browser" id="topic-browser" aria-label="Filters">
+    <TopicBrowser {topics} {total} />
   </aside>
 
   <section class="question-panel" aria-label="Question browser">
@@ -61,16 +59,16 @@ const { course, topics, total, initialId, initialTopic, urlMode = 'query' } = As
       <p class="sr-only">Loading question...</p>
       <div class="question-skeleton" aria-hidden="true">
         <div class="sk sk-title"></div>
-        <div class="sk sk-line sk-w90"></div>
-        <div class="sk sk-line sk-w75"></div>
-        <div class="sk sk-line sk-w60"></div>
+        <div class="sk sk-line"></div>
+        <div class="sk sk-line sk-mid"></div>
+        <div class="sk sk-line sk-short"></div>
         <div class="sk-row">
           <span class="sk sk-btn"></span>
           <span class="sk sk-btn"></span>
           <span class="sk sk-btn"></span>
         </div>
-        <div class="sk sk-line sk-w85"></div>
-        <div class="sk sk-line sk-w50"></div>
+        <div class="sk sk-line"></div>
+        <div class="sk sk-line sk-short"></div>
       </div>
     </div>
   </section>

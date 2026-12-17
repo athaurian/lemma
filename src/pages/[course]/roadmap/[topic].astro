@@ -96,12 +96,7 @@ const renderedGroups = await Promise.all(
 const renderedPitfalls = await Promise.all(entry.pitfalls.map((pitfall) => renderMd(pitfall)));
 ---
 
-<Base title={`${title} roadmap - ${COURSE_NAMES[course]}`} {course}>
-  <p class="breadcrumb">
-    <a href={`${base}/${course}/topics`}>Topics</a>
-    <span aria-hidden="true"> / </span>
-    <a href={`${base}/${course}`}>Question browser</a>
-  </p>
+<Base title={`${title} roadmap - ${COURSE_NAMES[course]}`} {course} view="topics">
   <h1 class="page-title">{title} roadmap</h1>
   <p class="page-sub">
     {entry.week}. {entry.outcomeEn} Study this page in order, then work the linked archive questions in the difficulty order 1 to 3.

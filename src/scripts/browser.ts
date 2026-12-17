@@ -1,6 +1,14 @@
 import type { Course, CourseIndexEntry, ProblemPayload } from "../lib/problems";
 import { icon } from "./icons";
-import { onStateChange, preferences, setPreferences, statusOf, toggleStatus } from "./state";
+import {
+  onStateChange,
+  preferences,
+  type StatusFilter,
+  setPreferences,
+  statusOf,
+  toggleStatus,
+  type VerificationFilter,
+} from "./state";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -10,10 +18,23 @@ interface BrowserState {
   currentId: string;
   topic: string;
   dedupe: boolean;
-  reviewOnly: boolean;
+  query: string;
+  types: string[];
+  status: StatusFilter;
+  verification: VerificationFilter;
   topicTitles: Map<string, string>;
   cache: Map<string, ProblemPayload>;
 }
+
+const TYPE_EXPANSION: Record<string, string[]> = {
+  exam: ["uts", "uas"],
+  quiz: ["quiz"],
+  worksheet: ["worksheet"],
+  other: ["other"],
+};
+const TYPE_FILTER_KEYS = Object.keys(TYPE_EXPANSION);
+const STATUS_FILTERS: StatusFilter[] = ["all", "unseen", "solved", "flagged"];
+const VERIFICATION_FILTERS: VerificationFilter[] = ["all", "verified", "review"];
 
 function q<T extends Element>(selector: string, root: ParentNode = document): T | null {
   return root.querySelector(selector) as T | null;
@@ -71,7 +92,10 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     currentId: "",
     topic: "all",
     dedupe: true,
-    reviewOnly: false,
+    query: "",
+    types: [],
+    status: "all",
+    verification: "all",
     topicTitles: new Map(
       topicButtons.map((button) => [button.dataset.topic ?? "", button.dataset.topicTitle ?? ""]),
     ),
@@ -79,15 +103,37 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
   };
 
   let loadToken = 0;
+  let searchTimer: number | undefined;
+  const searchHaystacks = new Map<string, string>();
+  const searchInput = q<HTMLInputElement>("#browser-search", root);
+  const searchClear = q<HTMLButtonElement>("#browser-search-clear", root);
 
   function syncControls(): void {
     for (const button of topicButtons) {
       button.setAttribute("aria-pressed", String((button.dataset.topic ?? "all") === state.topic));
     }
     const dedupe = q<HTMLInputElement>('[data-browser-filter="dedupe"]', root);
-    const review = q<HTMLInputElement>('[data-browser-filter="review"]', root);
     if (dedupe) dedupe.checked = state.dedupe;
-    if (review) review.checked = state.reviewOnly;
+    if (searchInput && document.activeElement !== searchInput) searchInput.value = state.query;
+    if (searchClear) searchClear.hidden = !(searchInput?.value ?? state.query);
+    qa<HTMLInputElement>("[data-browser-filter-type]", root).forEach((input) => {
+      input.checked = state.types.includes(input.dataset.browserFilterType ?? "");
+    });
+    qa<HTMLInputElement>('input[name="browser-status-filter"]', root).forEach((input) => {
+      input.checked = input.value === state.status;
+    });
+    qa<HTMLInputElement>('input[name="browser-verification-filter"]', root).forEach((input) => {
+      input.checked = input.value === state.verification;
+    });
+    const roadmapLink = q<HTMLAnchorElement>("#topic-roadmap-link", root);
+    if (roadmapLink) {
+      const selected = topicButtons.find(
+        (button) => (button.dataset.topic ?? "all") === state.topic,
+      );
+      const hasRoadmap = selected?.dataset.roadmap === "true";
+      roadmapLink.hidden = !hasRoadmap;
+      if (hasRoadmap) roadmapLink.href = `${BASE}/${course}/roadmap/${state.topic}`;
+    }
   }
 
   function updateUrl(): void {
@@ -96,8 +142,15 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     else url.searchParams.delete("topic");
     if (state.dedupe) url.searchParams.delete("dedupe");
     else url.searchParams.set("dedupe", "0");
-    if (state.reviewOnly) url.searchParams.set("review", "1");
-    else url.searchParams.delete("review");
+    if (state.query) url.searchParams.set("search", state.query);
+    else url.searchParams.delete("search");
+    if (state.types.length) url.searchParams.set("type", state.types.join(","));
+    else url.searchParams.delete("type");
+    if (state.status !== "all") url.searchParams.set("status", state.status);
+    else url.searchParams.delete("status");
+    if (state.verification !== "all") url.searchParams.set("verification", state.verification);
+    else url.searchParams.delete("verification");
+    url.searchParams.delete("review");
     if (state.currentId) {
       if (urlMode === "path") {
         url.pathname = `${BASE}/problem/${state.currentId}`;
@@ -113,9 +166,8 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     const index = state.filtered.findIndex((entry) => entry.id === state.currentId);
     const progress = q<HTMLElement>("#question-progress", root);
     if (progress) {
-      progress.textContent = state.filtered.length
-        ? `Question ${index >= 0 ? index + 1 : 1} of ${state.filtered.length}`
-        : "No questions match these filters";
+      const position = index >= 0 ? index + 1 : 0;
+      progress.textContent = `Question ${position} of ${state.filtered.length} matched`;
     }
     const previous = q<HTMLButtonElement>('[data-action="prev"]', root);
     const next = q<HTMLButtonElement>('[data-action="next"]', root);
@@ -140,18 +192,48 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     if (state.currentId) jump.value = state.currentId;
   }
 
+  function filtersActive(): boolean {
+    return (
+      state.query.length > 0 ||
+      state.types.length > 0 ||
+      state.status !== "all" ||
+      state.verification !== "all" ||
+      state.topic !== "all" ||
+      !state.dedupe
+    );
+  }
+
+  function updateMatchLine(): void {
+    const match = q<HTMLElement>("#filter-match", root);
+    const count = q<HTMLElement>("#filter-match-count", root);
+    if (count)
+      count.textContent = `${state.filtered.length} matched questions out of ${state.all.length} available questions`;
+    if (match) match.hidden = !filtersActive();
+  }
+
   function applyFilters(load = true): void {
+    const terms = state.query.toLowerCase().split(/\s+/).filter(Boolean);
+    const typeSet = new Set(state.types.flatMap((key) => TYPE_EXPANSION[key] ?? []));
     state.filtered = state.all.filter((entry) => {
       if (state.topic !== "all" && !entry.topics.includes(state.topic)) return false;
       if (state.dedupe && entry.duplicate) return false;
-      if (state.reviewOnly && !(entry.hasIllegible || entry.verification === "self-derived"))
-        return false;
+      if (state.types.length && !typeSet.has(entry.type)) return false;
+      if (state.status !== "all" && (statusOf(entry.id) ?? "unseen") !== state.status) return false;
+      if (state.verification !== "all") {
+        const needsReview = entry.hasIllegible || entry.verification === "self-derived";
+        if (state.verification === "review" ? !needsReview : needsReview) return false;
+      }
+      if (terms.length) {
+        const haystack = searchHaystacks.get(entry.id) ?? "";
+        if (!terms.every((term) => haystack.includes(term))) return false;
+      }
       return true;
     });
     populateJump();
+    updateMatchLine();
     if (!state.filtered.length) {
       updateControls();
-      stage.innerHTML = `<div class="empty-state">${icon("search")}<p>No questions match these filters.</p><button type="button" data-action="reset-filters">Reset filters</button></div>`;
+      stage.innerHTML = `<div class="empty-state empty-state-row"><div class="empty-state-text"><p>No questions match these filters.</p><button type="button" data-action="reset-filters">Reset filters</button></div></div>`;
       return;
     }
     if (!state.filtered.some((entry) => entry.id === state.currentId)) {
@@ -159,6 +241,20 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
       if (load && state.currentId) void loadQuestion(state.currentId);
     }
     updateControls();
+  }
+
+  function resetFilters(): void {
+    window.clearTimeout(searchTimer);
+    state.topic = "all";
+    state.query = "";
+    state.dedupe = true;
+    state.types = [];
+    state.status = "all";
+    state.verification = "all";
+    setPreferences({ dedupe: true, types: [], status: "all", verification: "all" });
+    syncControls();
+    applyFilters();
+    updateUrl();
   }
 
   function selectQuestion(id: string, updateLocation = true): void {
@@ -170,7 +266,10 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
       // This override lasts for the page view and does not rewrite preferences.
       state.topic = "all";
       state.dedupe = false;
-      state.reviewOnly = false;
+      state.query = "";
+      state.types = [];
+      state.status = "all";
+      state.verification = "all";
       syncControls();
       applyFilters(false);
       entry = state.filtered.find((item) => item.id === id);
@@ -192,17 +291,65 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     return `<p class="sr-only">Loading question...</p>
       <div class="question-skeleton" aria-hidden="true">
         <div class="sk sk-title"></div>
-        <div class="sk sk-line sk-w90"></div>
-        <div class="sk sk-line sk-w75"></div>
-        <div class="sk sk-line sk-w60"></div>
+        <div class="sk sk-line"></div>
+        <div class="sk sk-line sk-mid"></div>
+        <div class="sk sk-line sk-short"></div>
         <div class="sk-row">
           <span class="sk sk-btn"></span>
           <span class="sk sk-btn"></span>
           <span class="sk sk-btn"></span>
         </div>
-        <div class="sk sk-line sk-w85"></div>
-        <div class="sk sk-line sk-w50"></div>
+        <div class="sk sk-line"></div>
+        <div class="sk sk-line sk-short"></div>
       </div>`;
+  }
+
+  function escapeRegExp(value: string): string {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+
+  // Wrap search terms in the statement and info panel. KaTeX spans are
+  // skipped to keep math rendering intact.
+  function highlightMatches(): void {
+    const terms = state.query.toLowerCase().split(/\s+/).filter(Boolean);
+    if (!terms.length) return;
+    const sorted = [...terms].sort((a, b) => b.length - a.length);
+    const pattern = new RegExp(`(${sorted.map(escapeRegExp).join("|")})`, "gi");
+    const containers = qa<HTMLElement>(".problem-statement, .info-panel", stage);
+    for (const container of containers) {
+      const walker = document.createTreeWalker(container, NodeFilter.SHOW_TEXT, {
+        acceptNode(node) {
+          const parent = node.parentElement;
+          if (!parent || parent.closest(".katex")) return NodeFilter.FILTER_REJECT;
+          pattern.lastIndex = 0;
+          return pattern.test(node.nodeValue ?? "")
+            ? NodeFilter.FILTER_ACCEPT
+            : NodeFilter.FILTER_REJECT;
+        },
+      });
+      const nodes: Text[] = [];
+      let current = walker.nextNode();
+      while (current) {
+        nodes.push(current as Text);
+        current = walker.nextNode();
+      }
+      for (const node of nodes) {
+        pattern.lastIndex = 0;
+        const parts = (node.nodeValue ?? "").split(pattern);
+        if (parts.length < 3) continue;
+        const fragment = document.createDocumentFragment();
+        parts.forEach((part, index) => {
+          if (index % 2 === 1) {
+            const mark = document.createElement("mark");
+            mark.textContent = part;
+            fragment.append(mark);
+          } else if (part) {
+            fragment.append(document.createTextNode(part));
+          }
+        });
+        node.replaceWith(fragment);
+      }
+    }
   }
 
   async function loadQuestion(id: string): Promise<void> {
@@ -219,6 +366,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
       }
       if (token !== loadToken) return;
       stage.innerHTML = questionHtml(detail);
+      highlightMatches();
       stage.setAttribute("aria-busy", "false");
       syncStatusButtons();
       const title = q<HTMLElement>(".question-title", stage);
@@ -232,10 +380,6 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
 
   function infoRows(detail: ProblemPayload): string {
     const rows: [string, string][] = [
-      [
-        "Paper",
-        `<a href="${BASE}/paper/${escapeAttr(detail.paper.slug)}">${escapeHtml(detail.paper.title)}</a>`,
-      ],
       ["Year", escapeHtml(yearLabel(detail.paper.year, detail.paper.term))],
       ["Assessment", escapeHtml(assessmentLabel(detail.paper.type))],
       ["Points", detail.paper.points === null ? "Not listed" : escapeHtml(detail.paper.points)],
@@ -294,16 +438,6 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     const rubricList = detail.rubricFiles.length
       ? `<ul class="source-list">${detail.rubricFiles.map((source) => `<li><code>${escapeHtml(source)}</code></li>`).join("")}</ul>`
       : "";
-    const referenceList = detail.references.length
-      ? `<ul>${detail.references
-          .map((reference) => {
-            const label = escapeHtml(
-              reference.label ?? reference.id ?? reference.source ?? "Reference",
-            );
-            return `<li>${reference.id ? `<a href="${BASE}/problem/${escapeAttr(reference.id)}">${label}</a>` : label}</li>`;
-          })
-          .join("")}</ul>`
-      : "";
     const alsoList = detail.alsoAppearedIn.length
       ? `<p>Also appeared in ${detail.alsoAppearedIn
           .map((id) => `<a href="${BASE}/problem/${escapeAttr(id)}">${escapeHtml(id)}</a>`)
@@ -320,7 +454,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
       <dl class="info-list">${infoRows(detail)}</dl>
       <section class="info-section"><h3>Topics</h3><div class="meta-chips">${topics}</div></section>
       <section class="info-section"><h3>Audit status</h3>${verificationScript}${notices.join("") || "<p>No audit warnings.</p>"}</section>
-      <section class="info-section"><h3>Source citations</h3>${sourceList}${rubricList ? `<h4>Rubric files</h4>${rubricList}` : ""}${referenceList ? `<h4>References</h4>${referenceList}` : ""}${alsoList}</section>
+      <section class="info-section"><h3>Source citations</h3>${sourceList}${rubricList ? `<h4>Rubric files</h4>${rubricList}` : ""}${alsoList}</section>
     </div>`;
   }
 
@@ -531,7 +665,18 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     const hasRubric = detail.rubric.trim().length > 0;
     const attention =
       detail.hasIllegible || detail.rubricTypoSuspected || detail.verification === "self-derived";
+    const courseName = detail.course === "calc1" ? "Calculus 1" : "Discrete Mathematics 1";
+    const topicSlug = detail.topics[0];
+    const topicTitle = topicSlug ? (state.topicTitles.get(topicSlug) ?? topicSlug) : "";
+    const context = `<p class="question-context">
+        <a class="context-link" href="${BASE}/${escapeAttr(detail.course)}">${courseName}</a>${
+          topicSlug
+            ? `<span aria-hidden="true"> / </span><a class="context-link" href="${BASE}/${escapeAttr(detail.course)}?topic=${escapeAttr(topicSlug)}">${escapeHtml(topicTitle)}</a>`
+            : ""
+        }<span aria-hidden="true"> / </span><a class="context-link" href="${BASE}/paper/${escapeAttr(detail.paper.slug)}">${escapeHtml(detail.paper.title)}</a>
+      </p>`;
     return `<article class="question" data-id="${escapeAttr(detail.id)}">
+      ${context}
       <header class="question-head">
         <h1 class="question-title" tabindex="-1">Question ${escapeHtml(detail.label)}</h1>
         <button type="button" class="icon-button info-button" data-action="toggle-info" aria-expanded="false" aria-controls="info-${escapeAttr(detail.id)}" aria-label="Question information" title="Question information"${attention ? ' data-attention="true"' : ""}>${icon("info")}</button>
@@ -547,7 +692,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
         <button type="button" data-action="copy-prompt">${icon("copy")}<span>Copy prompt to study further</span></button>
         <button type="button" data-action="solved" aria-pressed="false">${icon("circle-check")}<span data-status-label>Mark solved</span></button>
         <button type="button" data-action="flagged" aria-pressed="false">${icon("flag")}<span data-status-label>Flag</span></button>
-        <a class="action-link" href="${BASE}/problem/${escapeAttr(detail.id)}">${icon("link-2")}<span>Permalink</span></a>
+        ${urlMode === "query" ? `<a class="action-link" href="${BASE}/problem/${escapeAttr(detail.id)}">${icon("link-2")}<span>Permalink</span></a>` : ""}
       </div>
       ${foldHtml("hint", "Hint", detail.hint)}
       ${foldHtml("solution", "Solution", detail.solution)}
@@ -677,8 +822,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
         window.location.reload();
         break;
       case "reset-filters":
-        state.topic = "all";
-        setPreferences({ dedupe: true, reviewOnly: false });
+        resetFilters();
         break;
       default:
         break;
@@ -697,10 +841,68 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     qa<HTMLInputElement>("[data-browser-filter]", root).forEach((input) => {
       input.addEventListener("change", () => {
         if (input.dataset.browserFilter === "dedupe") setPreferences({ dedupe: input.checked });
-        if (input.dataset.browserFilter === "review") setPreferences({ reviewOnly: input.checked });
         updateUrl();
       });
     });
+    qa<HTMLInputElement>("[data-browser-filter-type]", root).forEach((input) => {
+      input.addEventListener("change", () => {
+        state.types = qa<HTMLInputElement>("[data-browser-filter-type]:checked", root).map(
+          (item) => item.dataset.browserFilterType ?? "",
+        );
+        setPreferences({ types: state.types });
+        updateUrl();
+      });
+    });
+    qa<HTMLInputElement>('input[name="browser-status-filter"]', root).forEach((input) => {
+      input.addEventListener("change", () => {
+        if (!input.checked) return;
+        state.status = input.value as StatusFilter;
+        setPreferences({ status: state.status });
+        updateUrl();
+      });
+    });
+    qa<HTMLInputElement>('input[name="browser-verification-filter"]', root).forEach((input) => {
+      input.addEventListener("change", () => {
+        if (!input.checked) return;
+        state.verification = input.value as VerificationFilter;
+        setPreferences({ verification: state.verification });
+        updateUrl();
+      });
+    });
+    searchInput?.addEventListener("input", () => {
+      window.clearTimeout(searchTimer);
+      searchTimer = window.setTimeout(() => {
+        const next = (searchInput.value ?? "").trim();
+        if (searchClear) searchClear.hidden = !searchInput.value;
+        if (next === state.query) return;
+        state.query = next;
+        applyFilters();
+        updateUrl();
+      }, 250);
+    });
+    searchInput?.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && searchInput.value) {
+        window.clearTimeout(searchTimer);
+        searchInput.value = "";
+        state.query = "";
+        if (searchClear) searchClear.hidden = true;
+        applyFilters();
+        updateUrl();
+      }
+    });
+    searchClear?.addEventListener("click", () => {
+      if (!searchInput) return;
+      window.clearTimeout(searchTimer);
+      searchInput.value = "";
+      state.query = "";
+      searchClear.hidden = true;
+      applyFilters();
+      updateUrl();
+      searchInput.focus();
+    });
+    q<HTMLButtonElement>("#filter-clear-all", root)?.addEventListener("click", () =>
+      resetFilters(),
+    );
     q<HTMLButtonElement>('[data-action="prev"]', root)?.addEventListener("click", () => step(-1));
     q<HTMLButtonElement>('[data-action="next"]', root)?.addEventListener("click", () => step(1));
     q<HTMLSelectElement>("#jump-select", root)?.addEventListener("change", (event) => {
@@ -746,6 +948,11 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
         case "Escape":
           closeInfo();
           break;
+        case "/":
+          event.preventDefault();
+          searchInput?.focus();
+          searchInput?.select();
+          break;
         default:
           return;
       }
@@ -763,7 +970,9 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
       }
       if (change.kind === "roadmap") return;
       state.dedupe = change.preferences.dedupe;
-      state.reviewOnly = change.preferences.reviewOnly;
+      state.types = change.preferences.types;
+      state.status = change.preferences.status;
+      state.verification = change.preferences.verification;
       syncControls();
       applyFilters();
     });
@@ -776,6 +985,12 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
       if (!response.ok) throw new Error(`Index request failed with ${response.status}`);
       const data = (await response.json()) as { problems: CourseIndexEntry[] };
       state.all = data.problems;
+      for (const entry of state.all) {
+        searchHaystacks.set(
+          entry.id,
+          `${entry.id} ${entry.label} ${entry.paperTitle} ${entry.topics.join(" ")} ${entry.text}`.toLowerCase(),
+        );
+      }
       const params = new URLSearchParams(window.location.search);
       const hash = window.location.hash.replace(/^#/, "");
       const requestedTopic = params.get("topic") ?? root.dataset.initialTopic ?? "all";
@@ -784,9 +999,29 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
         : "all";
       const stored = preferences();
       const dedupeParam = params.get("dedupe");
-      const reviewParam = params.get("review");
       state.dedupe = dedupeParam !== null ? dedupeParam !== "0" : stored.dedupe;
-      state.reviewOnly = reviewParam !== null ? reviewParam === "1" : stored.reviewOnly;
+      state.query = params.get("search") ?? "";
+      const typeParam = params.get("type");
+      state.types =
+        typeParam !== null
+          ? typeParam.split(",").filter((key) => TYPE_FILTER_KEYS.includes(key))
+          : stored.types;
+      const statusParam = params.get("status");
+      state.status =
+        statusParam !== null && STATUS_FILTERS.includes(statusParam as StatusFilter)
+          ? (statusParam as StatusFilter)
+          : stored.status;
+      const verificationParam = params.get("verification") ?? params.get("review");
+      let verification = stored.verification;
+      if (verificationParam === "review" || verificationParam === "1") {
+        verification = "review";
+      } else if (
+        verificationParam !== null &&
+        VERIFICATION_FILTERS.includes(verificationParam as VerificationFilter)
+      ) {
+        verification = verificationParam as VerificationFilter;
+      }
+      state.verification = verification;
       syncControls();
       applyFilters(false);
       const initial = root.dataset.initialId || params.get("q") || hash || state.filtered[0]?.id;

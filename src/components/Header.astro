@@ -7,10 +7,12 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   <div class="head-inner">
     <a class="brand" href={`${base}/`}>Lemma</a>
     <nav class="utilities" aria-label="Utilities">
-      <button type="button" data-action="random"><Shuffle class="icon" /><span>Random</span></button>
-      <button type="button" data-action="progress"><ChartNoAxesColumn class="icon" /><span>Progress</span></button>
       <a href={`${base}/audit`}><FileCheck2 class="icon" /><span>Audit</span></a>
-      <button type="button" data-action="shortcuts"><Keyboard class="icon" /><span>Shortcuts</span></button>
+      <div class="utility-actions">
+        <button type="button" data-action="random"><Shuffle class="icon" /><span>Random</span></button>
+        <button type="button" data-action="progress"><ChartNoAxesColumn class="icon" /><span>Progress</span></button>
+        <button type="button" data-action="shortcuts"><Keyboard class="icon" /><span>Shortcuts</span></button>
+      </div>
     </nav>
   </div>
 </header>

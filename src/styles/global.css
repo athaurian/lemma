@@ -57,6 +57,9 @@ html {
 
 body {
   margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   color: var(--ink);
   font-family: var(--serif);
@@ -180,15 +183,107 @@ hr {
   border-color: var(--hair);
 }
 
+/* Audit navigates to a page. The rest are transient actions, so keep them apart. */
+.utility-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.2rem;
+  margin-left: 0.35rem;
+  padding-left: 0.5rem;
+  border-left: 1px solid var(--hair);
+}
+
+/* ---------- course view tabs ---------- */
+.course-views {
+  border-bottom: 1px solid var(--hair);
+}
+
+.views-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.45rem 1.25rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.views-divider {
+  width: 1px;
+  height: 1.2em;
+  background: var(--hair);
+}
+
+.view-link {
+  padding: 0.15rem 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+
+.view-link:hover {
+  color: var(--ink);
+}
+
+.view-link.active {
+  border-bottom-color: var(--ink);
+  color: var(--ink);
+  font-weight: 700;
+}
+
 /* ---------- layout ---------- */
 .page {
   max-width: var(--measure);
+  /* Grows for the sticky footer. Auto margins stop a flex item from stretching. */
+  flex: 1 0 auto;
+  width: 100%;
   margin: 0 auto 4rem;
   padding: 1.5rem 1.25rem 0;
 }
 
 .page.wide {
   max-width: 1400px;
+}
+
+.site-foot {
+  position: sticky;
+  bottom: 0;
+  z-index: 30;
+  background: var(--bg);
+  border-top: 1px solid var(--hair);
+}
+
+.foot-inner {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0.55rem 1.25rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.foot-link {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.foot-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
+}
+
+.foot-icon {
+  display: inline-flex;
+  align-items: center;
+}
+
+.foot-count {
+  margin-left: auto;
+  font-variant-numeric: tabular-nums;
 }
 
 .page-title {
@@ -203,16 +298,6 @@ hr {
   color: var(--muted);
   font-size: 0.9rem;
   margin: 0 0 2rem;
-}
-
-.breadcrumb {
-  margin: 0 0 0.5rem;
-  font-size: 0.8rem;
-  color: var(--muted);
-}
-
-.breadcrumb a {
-  color: var(--muted);
 }
 
 .home-head {
@@ -280,43 +365,28 @@ hr {
 
 .topic-browser {
   position: sticky;
-  top: 1rem;
-  max-height: calc(100vh - 2rem);
+  top: 1.5rem;
+  /* Keeps the scrollable filters clear of the sticky footer. */
+  max-height: calc(100vh - 5rem);
   overflow: auto;
   overscroll-behavior: contain;
   border-right: 1px solid var(--hair);
   padding-right: 1.25rem;
 }
 
-.topic-browser-head {
+.course-switch {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  border-bottom: 1px solid var(--ink);
-  padding-bottom: 0.5rem;
-  margin-bottom: 0.75rem;
-}
-
-.sidebar-title {
-  font-weight: 700;
-  font-size: 0.95rem;
-}
-
-.course-switch {
-  display: grid;
-  gap: 0.2rem;
-  margin-bottom: 1.4rem;
+  gap: 0.25rem;
 }
 
 .course-link {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.45rem;
-  padding: 0.4rem 0.5rem;
+  padding: 0.2rem 0.45rem;
   border: 1px solid transparent;
   text-decoration: none;
-  font-size: 0.9rem;
+  font-size: 0.88rem;
 }
 
 .course-link:hover {
@@ -330,6 +400,11 @@ hr {
 
 .sidebar-section {
   margin: 1.3rem 0;
+}
+
+/* Aligns with the question toolbar instead of 1.3rem lower. */
+.topic-browser-body > .sidebar-section:first-child {
+  margin-top: 0;
 }
 
 .sidebar-label {
@@ -384,24 +459,96 @@ hr {
   font-size: 0.85rem;
 }
 
-.sidebar-links {
-  display: grid;
-  gap: 0.35rem;
-  margin-top: 1.5rem;
-  padding-top: 0.75rem;
-  border-top: 1px solid var(--hair);
+.search-control {
+  position: relative;
 }
 
-.sidebar-links a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
+.search-control input {
+  width: 100%;
+  padding: 0.5rem 2.1rem 0.5rem 0.65rem;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  /* No focus outline: the sidebar edge clips it and the border stays visible. */
+  outline: none;
+}
+
+.search-control input::-webkit-search-cancel-button,
+.search-control input::-webkit-search-clear-button {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.search-control input::-ms-clear {
+  display: none;
+}
+
+.problem-statement mark,
+.info-panel mark {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 0 0.08em;
+}
+
+.search-clear {
+  position: absolute;
+  right: 0.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.sidebar-hint {
+  color: var(--muted);
   font-size: 0.85rem;
-  text-decoration: none;
+  margin: 0.45rem 0 0;
 }
 
-.sidebar-links a:hover {
+.filter-group {
+  border: 0;
+  margin: 0 0 0.9rem;
+  padding: 0;
+}
+
+.filter-group legend {
+  font-weight: 700;
+  font-size: 0.9rem;
+  margin-bottom: 0.3rem;
+  padding: 0;
+}
+
+.filter-group .check-row {
+  padding: 0.15rem 0;
+}
+
+.filter-match {
+  color: var(--muted);
+  font-size: 0.88rem;
+  margin: 1rem 0 0;
+}
+
+.filter-clear-btn {
+  display: block;
+  margin-top: 0.35rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink);
+  font: inherit;
   text-decoration: underline;
+  cursor: pointer;
+}
+
+.sidebar-roadmap-link {
+  display: inline-block;
+  margin-top: 0.55rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.sidebar-roadmap-link[hidden] {
+  display: none;
 }
 
 .question-panel {
@@ -436,6 +583,8 @@ hr {
 }
 
 .jump-control select {
+  /* Fixed so the toolbar does not reflow when the options populate. */
+  width: 18rem;
   max-width: 18rem;
   border: 1px solid var(--hair);
   background: var(--bg);
@@ -465,6 +614,22 @@ hr {
 .question-stage {
   min-height: 20rem;
   padding: 1.5rem 0 4rem;
+}
+
+.question-context {
+  margin: 0 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.context-link {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.context-link:hover {
+  color: var(--ink);
+  text-decoration: underline;
 }
 
 /* ---------- one question ---------- */
@@ -785,6 +950,11 @@ hr {
   text-align: center;
 }
 
+/* Math plus its trailing punctuation must not split across lines. */
+.math-punct {
+  white-space: nowrap;
+}
+
 /* KaTeX sizes itself at 1.21em and depends on its own 1.2 line-height.
    Keep a slight reduction (about 0.94 of KaTeX's default) while preserving
    the internal line box metrics. */
@@ -954,6 +1124,8 @@ hr {
 
 /* ---------- loading and empty states ---------- */
 .question-skeleton {
+  /* Same content column as .question, so the layout does not shift on load. */
+  max-width: 72ch;
   padding: 1rem 0 2rem;
 }
 
@@ -964,33 +1136,22 @@ hr {
 
 .sk-title {
   height: 1.9rem;
-  width: 46%;
+  width: 40%;
   margin-bottom: 1.4rem;
 }
 
 .sk-line {
   height: 0.95rem;
   margin-bottom: 0.65rem;
+  width: 100%;
 }
 
-.sk-w50 {
-  width: 50%;
+.sk-mid {
+  width: 72%;
 }
 
-.sk-w60 {
-  width: 60%;
-}
-
-.sk-w75 {
-  width: 75%;
-}
-
-.sk-w85 {
-  width: 85%;
-}
-
-.sk-w90 {
-  width: 90%;
+.sk-short {
+  width: 55%;
 }
 
 .sk-row {
@@ -1045,6 +1206,16 @@ hr {
 .empty-state button {
   border-bottom: 1px solid var(--ink);
   font-style: normal;
+}
+.empty-state-row {
+  flex-direction: row;
+  align-items: center;
+  gap: 0.75rem;
+  /* The stage top padding already sets the rhythm. */
+  padding: 0 0 2rem;
+}
+.empty-state-text p {
+  margin: 0;
 }
 
 /* ---------- index tables ---------- */
@@ -1579,7 +1750,12 @@ html[data-mobile-device="true"] main.page {
 }
 
 @media print {
+  .no-print {
+    display: none !important;
+  }
+
   .site-head,
+  .course-views,
   .topic-browser,
   .question-toolbar,
   .question-actions,
