@@ -1,40 +1,38 @@
 ---
-import Base from '../../layouts/Base.astro';
-import QuestionSummary from '../../components/QuestionSummary.astro';
-import { COURSE_NAMES, displayTitle, getProblems, groupPapers, type Paper } from '../../lib/problems';
+// Old paper URL. Static stub that points to the canonical
+// /{course}/papers/{slug}/ page.
+import { getProblems, groupPapers } from '../../lib/problems';
 
 export async function getStaticPaths() {
   const papers = groupPapers(await getProblems());
-  return papers.map((paper) => ({ params: { slug: paper.slug }, props: { paper } }));
+  return papers.map((paper) => ({
+    params: { slug: paper.slug },
+    props: { course: paper.course },
+  }));
 }
 
 interface Props {
-  paper: Paper;
+  course: string;
 }
-const { paper } = Astro.props;
-const year = paper.academicYear === 'Unknown' ? 'Year unknown' : paper.academicYear;
+const { course } = Astro.props;
+const slug = Astro.params.slug ?? '';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const target = `${base}/${course}/papers/${slug}/`;
+const canonical = Astro.site ? new URL(target, Astro.site).href : target;
 ---
 
-<Base title={`${displayTitle(paper.title)} - Lemma`} course={paper.course} view="papers">
-  <header class="paper-head">
-    <h1>{displayTitle(paper.title)}</h1>
-    <div class="paper-meta">
-      {COURSE_NAMES[paper.course]}, {year}{paper.term !== 'Unknown' ? `, ${paper.term}` : ''}
-      {paper.points !== null ? `, ${paper.points} points` : ''}, {paper.problems.length} questions
-    </div>
-  </header>
-
-  <table class="question-list">
-    <thead>
-      <tr>
-        <th scope="col">Question</th>
-        <th scope="col">Source</th>
-        <th scope="col">Date</th>
-        <th scope="col">Difficulty</th>
-      </tr>
-    </thead>
-    <tbody>
-      {paper.problems.map((problem) => <QuestionSummary {problem} />)}
-    </tbody>
-  </table>
-</Base>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Paper moved - Lemma</title>
+    <link rel="canonical" href={canonical} />
+    <meta http-equiv="refresh" content={`0; url=${target}`} />
+    <script is:inline define:vars={{ target }}>window.location.replace(target);</script>
+  </head>
+  <body>
+    <p>This paper moved to <a href={target}>{target}</a>.</p>
+  </body>
+</html>

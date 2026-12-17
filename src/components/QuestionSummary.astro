@@ -11,7 +11,7 @@ const year = d.academic_year === 'Unknown' ? 'Year unknown' : d.academic_year;
 ---
 
 <tr class="question-summary">
-  <td class="summary-title"><a href={`${base}/problem/${d.id}`}>Question {d.question_label}</a></td>
+  <td class="summary-title"><a href={`${base}/${d.course}/questions/${d.id}`}>Question {d.question_label}</a></td>
   <td class="summary-meta">{assessmentLabel(d.assessment_type)}</td>
   <td class="summary-meta">{year}</td>
   <td class="summary-difficulty">{difficultyLabel(d.difficulty)}</td>

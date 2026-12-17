@@ -71,7 +71,7 @@ async function randomUnsolved(): Promise<void> {
     return;
   }
   const pick = candidates[Math.floor(Math.random() * candidates.length)];
-  if (pick) window.location.href = `${BASE}/problem/${pick.id}`;
+  if (pick) window.location.href = `${BASE}/${course}/questions/${pick.id}`;
 }
 
 function syncProgressArea(): void {

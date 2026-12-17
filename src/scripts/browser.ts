@@ -1,3 +1,4 @@
+import { courseOfId } from "../lib/course";
 import type { Course, CourseIndexEntry, ProblemPayload } from "../lib/problems";
 import { icon } from "./icons";
 import {
@@ -150,13 +151,12 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     else url.searchParams.delete("status");
     if (state.verification !== "all") url.searchParams.set("verification", state.verification);
     else url.searchParams.delete("verification");
-    url.searchParams.delete("review");
     if (state.currentId) {
       if (urlMode === "path") {
-        url.pathname = `${BASE}/problem/${state.currentId}`;
-        url.searchParams.delete("q");
+        url.pathname = `${BASE}/${course}/questions/${state.currentId}`;
+        url.searchParams.delete("question");
       } else {
-        url.searchParams.set("q", state.currentId);
+        url.searchParams.set("question", state.currentId);
       }
     }
     window.history.replaceState(null, "", url);
@@ -419,7 +419,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     }
     if (detail.duplicateOf) {
       notices.push(
-        `<p>Duplicate of <a href="${BASE}/problem/${escapeAttr(detail.duplicateOf)}">${escapeHtml(detail.duplicateOf)}</a>.</p>`,
+        `<p>Duplicate of <a href="${BASE}/${course}/questions/${escapeAttr(detail.duplicateOf)}">${escapeHtml(detail.duplicateOf)}</a>.</p>`,
       );
     }
     if (detail.hasDiagram) {
@@ -440,7 +440,10 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
       : "";
     const alsoList = detail.alsoAppearedIn.length
       ? `<p>Also appeared in ${detail.alsoAppearedIn
-          .map((id) => `<a href="${BASE}/problem/${escapeAttr(id)}">${escapeHtml(id)}</a>`)
+          .map(
+            (id) =>
+              `<a href="${BASE}/${courseOfId(id)}/questions/${escapeAttr(id)}">${escapeHtml(id)}</a>`,
+          )
           .join(", ")}.</p>`
       : "";
     const verificationScript = detail.verificationScript
@@ -644,7 +647,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
         parts.push(`<div class="reference-target">
           <p class="reference-target-meta">${escapeHtml(target.paper.title)}, Question ${escapeHtml(target.label)}</p>
           <div class="reference-statement">${target.statement}</div>
-          <a class="reference-open" href="${BASE}/problem/${escapeAttr(reference.id)}">Open full question</a>
+          <a class="reference-open" href="${BASE}/${courseOfId(reference.id)}/questions/${escapeAttr(reference.id)}">Open full question</a>
         </div>`);
       } catch {
         parts.push(`<p class="reference-note">This referenced question could not be loaded.</p>`);
@@ -673,7 +676,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
           topicSlug
             ? `<span aria-hidden="true"> / </span><a class="context-link" href="${BASE}/${escapeAttr(detail.course)}?topic=${escapeAttr(topicSlug)}">${escapeHtml(topicTitle)}</a>`
             : ""
-        }<span aria-hidden="true"> / </span><a class="context-link" href="${BASE}/paper/${escapeAttr(detail.paper.slug)}">${escapeHtml(detail.paper.title)}</a>
+        }<span aria-hidden="true"> / </span><a class="context-link" href="${BASE}/${course}/papers/${escapeAttr(detail.paper.slug)}">${escapeHtml(detail.paper.title)}</a>
       </p>`;
     return `<article class="question" data-id="${escapeAttr(detail.id)}">
       ${context}
@@ -692,7 +695,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
         <button type="button" data-action="copy-prompt">${icon("copy")}<span>Copy prompt to study further</span></button>
         <button type="button" data-action="solved" aria-pressed="false">${icon("circle-check")}<span data-status-label>Mark solved</span></button>
         <button type="button" data-action="flagged" aria-pressed="false">${icon("flag")}<span data-status-label>Flag</span></button>
-        ${urlMode === "query" ? `<a class="action-link" href="${BASE}/problem/${escapeAttr(detail.id)}">${icon("link-2")}<span>Permalink</span></a>` : ""}
+        ${urlMode === "query" ? `<a class="action-link" href="${BASE}/${course}/questions/${escapeAttr(detail.id)}">${icon("link-2")}<span>Permalink</span></a>` : ""}
       </div>
       ${foldHtml("hint", "Hint", detail.hint)}
       ${foldHtml("solution", "Solution", detail.solution)}
@@ -1011,20 +1014,16 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
         statusParam !== null && STATUS_FILTERS.includes(statusParam as StatusFilter)
           ? (statusParam as StatusFilter)
           : stored.status;
-      const verificationParam = params.get("verification") ?? params.get("review");
-      let verification = stored.verification;
-      if (verificationParam === "review" || verificationParam === "1") {
-        verification = "review";
-      } else if (
+      const verificationParam = params.get("verification");
+      state.verification =
         verificationParam !== null &&
         VERIFICATION_FILTERS.includes(verificationParam as VerificationFilter)
-      ) {
-        verification = verificationParam as VerificationFilter;
-      }
-      state.verification = verification;
+          ? (verificationParam as VerificationFilter)
+          : stored.verification;
       syncControls();
       applyFilters(false);
-      const initial = root.dataset.initialId || params.get("q") || hash || state.filtered[0]?.id;
+      const initial =
+        root.dataset.initialId || params.get("question") || hash || state.filtered[0]?.id;
       if (initial) selectQuestion(initial, false);
       else applyFilters();
     } catch {

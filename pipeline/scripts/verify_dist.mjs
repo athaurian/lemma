@@ -4,7 +4,9 @@
 // Usage: node pipeline/scripts/verify_dist.mjs
 //
 // Checks:
-//   1. Every problem in src/content/problems is built and reachable.
+//   1. Every problem in src/content/problems is built and reachable, both as
+//      its canonical /{course}/questions/{id}/ page and as a stub at the old
+//      /problem/{id}/ URL that points there. Paper stubs are checked the same way.
 //   2. Zero broken /diagrams/ links.
 //   3. Zero unrendered KaTeX error spans (.katex-error).
 //   4. All fonts and KaTeX assets are bundled locally (no CDN references).
@@ -41,14 +43,37 @@ const jsonFiles = distFiles.filter((f) => extname(f) === ".json");
 const html = new Map(htmlFiles.map((f) => [f, readFileSync(f, "utf8")]));
 const textFiles = [...html.entries(), ...jsonFiles.map((f) => [f, readFileSync(f, "utf8")])];
 
-// 1. every problem reachable as a page and as an on-demand payload
+// 1. every problem reachable as a canonical page, a stub, and an on-demand payload
+function canonicalPath(html) {
+  const match = html.match(/<link rel="canonical" href="([^"]+)"/);
+  if (!match) return null;
+  const pathname = new URL(match[1]).pathname;
+  return BASE && pathname.startsWith(`${BASE}/`) ? pathname.slice(BASE.length) : pathname;
+}
+
+function checkStub(stubPath, label) {
+  if (!existsSync(stubPath)) {
+    errors.push(`stub not built: ${label}`);
+    return;
+  }
+  const target = canonicalPath(readFileSync(stubPath, "utf8"));
+  if (!target) errors.push(`stub has no canonical link: ${label}`);
+  else if (!existsSync(join(DIST, target, "index.html")))
+    errors.push(`canonical page missing for ${label}: ${target}`);
+}
+
 const problemFiles = readdirSync(CONTENT).filter((n) => n.endsWith(".md"));
 for (const md of problemFiles) {
   const id = md.replace(/\.md$/, "");
-  const target = join(DIST, "problem", id, "index.html");
-  if (!existsSync(target)) errors.push(`problem not built: ${id}`);
+  checkStub(join(DIST, "problem", id, "index.html"), `problem ${id}`);
   const payload = join(DIST, "data", "problems", `${id}.json`);
   if (!existsSync(payload)) errors.push(`problem payload not built: ${id}`);
+}
+
+const paperStubs = join(DIST, "paper");
+if (existsSync(paperStubs)) {
+  for (const slug of readdirSync(paperStubs))
+    checkStub(join(paperStubs, slug, "index.html"), `paper ${slug}`);
 }
 
 // 2. broken diagram links, in pages and in the on-demand question payloads.
