@@ -1,5 +1,7 @@
 import { clearProgress, importState, serializeState, statusOf } from "./state";
 
+const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
+
 interface RandomEntry {
   id: string;
   duplicate: boolean;
@@ -53,7 +55,7 @@ async function randomUnsolved(): Promise<void> {
   let entries = randomCache.get(course);
   if (!entries) {
     try {
-      const response = await fetch(`/data/courses/${course}.json`);
+      const response = await fetch(`${BASE}/data/courses/${course}.json`);
       if (!response.ok) throw new Error(`Index request failed with ${response.status}`);
       const data = (await response.json()) as { problems: RandomEntry[] };
       entries = data.problems;
@@ -69,7 +71,7 @@ async function randomUnsolved(): Promise<void> {
     return;
   }
   const pick = candidates[Math.floor(Math.random() * candidates.length)];
-  if (pick) window.location.href = `/problem/${pick.id}`;
+  if (pick) window.location.href = `${BASE}/problem/${pick.id}`;
 }
 
 function syncProgressArea(): void {

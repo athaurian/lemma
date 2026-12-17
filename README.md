@@ -51,13 +51,18 @@ Pipeline dependencies (Python 3, TeX, Poppler, and OCR tools) are only required 
 | `src/components/`       | Header, problem card, filter bar                                                |
 | `src/scripts/app.ts`    | Progress tracking, filters, keyboard shortcuts, print modes                     |
 | `src/styles/global.css` | Black-and-white design system and print stylesheet                              |
-| `public/fonts/`         | Locally bundled Latin Modern WOFF2 fonts *(untracked)*                          |
-| `public/diagrams/`      | Rendered TikZ SVGs and monochrome fallback crops *(untracked)*                  |
-| `pipeline/`             | Extraction pipeline, scope/schema docs, and taxonomy *(working data untracked)* |
+| `src/assets/fonts/`     | Locally bundled Latin Modern WOFF2 fonts                                          |
+| `public/diagrams/`      | Rendered TikZ SVGs and monochrome fallback crops                                  |
+| `pipeline/`             | Extraction pipeline, scope/schema docs, and taxonomy *(working data untracked, except `taxonomy.json`, `lib/problem_schema.mjs`, and `scripts/verify_dist.mjs`)* |
+| `.github/workflows/`    | GitHub Pages deployment workflow                                                  |
 
 ## Topic roadmaps
 
 Each post-midterm topic has a study roadmap at `/<course>/roadmap/<topic>`. A roadmap states the syllabus outcome, the prerequisite topics, the textbook sections in scope, and an ordered checklist of techniques to master before the final exam. Coverage counts, the difficulty split, and final exam appearances are computed from the archive at build time. Checklist ticks persist in the browser like problem progress and are included in the Progress export.
+
+## GitHub Pages
+
+The site deploys to GitHub Pages at `https://athaurian.github.io/lemma/`. Every push to `main` runs `.github/workflows/deploy.yml`, which installs dependencies with Bun, builds with `ASTRO_BASE=/lemma`, verifies the output with `pipeline/scripts/verify_dist.mjs`, and publishes `dist/` through `actions/deploy-pages`. Local builds keep the root base path, so the local preview URLs stay unchanged.
 
 ## Updating the archive
 

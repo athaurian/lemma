@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "source": "calc_01/admin/syllabus.pdf (Silabus Kalkulus 1, Semester Ganjil 2026/2027) and md_01/admin/rencana.pdf (CSGE601010 rencana pembelajaran)",
+  "courses": {
+    "calc1": {
+      "title": "Calculus 1",
+      "topics": [
+        {
+          "slug": "number-systems-and-functions",
+          "title": "Number Systems and Functions",
+          "order": 1,
+          "aliases": ["sistem bilangan", "bilangan riil", "real numbers", "pertidaksamaan", "inequality", "nilai mutlak", "absolute value", "domain", "range", "invers fungsi", "inverse function", "fungsi transenden", "transcendental functions", "komposisi fungsi", "function composition"]
+        },
+        {
+          "slug": "limits-and-continuity",
+          "title": "Limits and Continuity",
+          "order": 2,
+          "aliases": ["limit", "limit fungsi", "kekontinuan", "continuity", "limit tak hingga", "infinite limit", "limit menuju tak hingga", "limit at infinity", "asimtot", "asymptote", "teorema apit", "squeeze theorem", "limit trigonometri", "limit trigonometri", "limit sepihak", "one-sided limit"]
+        },
+        {
+          "slug": "derivatives",
+          "title": "Derivatives",
+          "order": 3,
+          "aliases": ["turunan", "derivative", "aturan turunan", "differentiation rules", "aturan rantai", "chain rule", "turunan implisit", "implicit differentiation", "turunan logaritmik", "logarithmic differentiation", "turunan tingkat tinggi", "higher-order derivative", "turunan parametrik", "parametric derivative", "turunan parsial", "partial derivative", "teorema rolle", "mean value theorem", "related rates", "laju berhubungan"]
+        },
+        {
+          "slug": "derivative-applications",
+          "title": "Applications of Derivatives",
+          "order": 4,
+          "aliases": ["aplikasi turunan", "kemonotonan", "monotonicity", "ekstrem", "extremum", "titik kritis", "critical point", "kecekungan", "concavity", "titik belok", "inflection point", "sketsa grafik", "curve sketching", "optimisasi", "optimization", "aturan l'hopital", "l'hopital", "l'hopital's rule", "maksimum minimum", "maximum minimum"]
+        },
+        {
+          "slug": "indefinite-integrals",
+          "title": "Indefinite Integrals",
+          "order": 5,
+          "aliases": ["integral tak tentu", "indefinite integral", "antiturunan", "antiderivative", "integral fungsi transenden", "integral trigonometry", "integral trigonometri"]
+        },
+        {
+          "slug": "integration-techniques",
+          "title": "Integration Techniques",
+          "order": 6,
+          "aliases": ["teknik pengintegralan", "integration techniques", "substitusi", "substitution", "u-substitution", "integral parsial", "integration by parts", "integral trigonometri", "trigonometric integral", "substitusi trigonometri", "trigonometric substitution", "pecahan parsial", "partial fractions"]
+        },
+        {
+          "slug": "definite-integrals",
+          "title": "Definite Integrals",
+          "order": 7,
+          "aliases": ["integral tentu", "definite integral", "notasi sigma", "sigma notation", "jumlahan riemann", "riemann sum", "teorema dasar kalkulus", "fundamental theorem of calculus", "nilai rata-rata", "average value", "improper integral", "integral tak wajar"]
+        },
+        {
+          "slug": "integral-applications",
+          "title": "Applications of Integrals",
+          "order": 8,
+          "aliases": ["aplikasi integral", "luas daerah", "area under curve", "luas area", "volume benda putar", "volume of revolution", "panjang kurva", "arc length", "luas permukaan", "surface area", "daerah antara dua kurva", "area between curves"]
+        }
+      ]
+    },
+    "dm1": {
+      "title": "Discrete Mathematics 1",
+      "topics": [
+        {
+          "slug": "propositional-logic",
+          "title": "Propositional Logic",
+          "order": 1,
+          "aliases": ["logika proposisi", "propositional logic", "proposisi", "proposition", "operator logika", "logical operator", "tabel kebenaran", "truth table", "tautologi", "tautology", "kontradiksi", "contradiction", "satisfiable", "ekivalensi logis", "logical equivalence", "hukum ekivalensi", "equivalence laws", "logic puzzle"]
+        },
+        {
+          "slug": "predicate-logic",
+          "title": "Predicate Logic and Quantifiers",
+          "order": 2,
+          "aliases": ["logika predikat", "predicate logic", "predikat", "predicate", "kuantor", "quantifier", "kuantor bersarang", "nested quantifier", "negasi kuantor", "negation of quantifier", "translasi logika", "translation", "urutan kuantor", "order of quantifiers", "domain of discourse"]
+        },
+        {
+          "slug": "inference-rules",
+          "title": "Rules of Inference",
+          "order": 3,
+          "aliases": ["aturan inferensi", "rules of inference", "argumen valid", "valid argument", "modus ponens", "modus tollens", "silogisme", "syllogism", "resolusi", "resolution", "kekeliruan logika", "fallacy", "proof by resolution"]
+        },
+        {
+          "slug": "proof-methods",
+          "title": "Proof Methods",
+          "order": 4,
+          "aliases": ["metode pembuktian", "proof methods", "direct proof", "bukti langsung", "kontraposisi", "contraposition", "kontradiksi", "contradiction", "vacuous proof", "trivial proof", "biconditional proof", "proof by cases", "counterexample", "bukti ekuivalensi", "kesalahan pembuktian", "existence proof", "uniqueness proof"]
+        },
+        {
+          "slug": "sets",
+          "title": "Sets",
+          "order": 5,
+          "aliases": ["himpunan", "sets", "kardinalitas", "cardinality", "operasi himpunan", "set operations", "union", "irisan", "intersection", "subset", "proper subset", "power set", "himpunan kuasa", "cartesian product", "produk kartesian", "kesamaan himpunan", "set equality", "identitas himpunan", "set identity", "selisih himpunan", "set difference", "komplemen", "complement"]
+        },
+        {
+          "slug": "functions-and-sequences",
+          "title": "Functions and Sequences",
+          "order": 6,
+          "aliases": ["fungsi", "functions", "relasi", "relations", "injektif", "injective", "one-to-one", "surjektif", "surjective", "onto", "bijektif", "bijective", "fungsi invers", "inverse function", "komposisi fungsi", "function composition", "barisan", "sequences", "deret", "series", "summation", "notasi sigma", "countability", "terhitung", "kardinalitas tak hingga", "infinite cardinality"]
+        },
+        {
+          "slug": "mathematical-induction",
+          "title": "Mathematical Induction",
+          "order": 7,
+          "aliases": ["induksi matematika", "mathematical induction", "weak induction", "induksi lemah", "base case", "inductive step", "langkah induktif", "hipotesis induksi", "inductive hypothesis"]
+        },
+        {
+          "slug": "strong-induction",
+          "title": "Strong Induction",
+          "order": 8,
+          "aliases": ["strong induction", "induksi kuat", "structural induction", "induksi struktural", "well-ordering", "prinsip urutan baik", "recursive definition", "definisi rekursif"]
+        },
+        {
+          "slug": "counting-rules",
+          "title": "Counting Rules",
+          "order": 9,
+          "aliases": ["aturan dasar berhitung", "counting", "aturan perkalian", "product rule", "aturan penjumlahan", "sum rule", "inklusi-eksklusi", "inclusion-exclusion", "division rule", "pigeonhole principle", "prinsip sarang merpati", "bijeksi dalam berhitung"]
+        },
+        {
+          "slug": "permutations-and-combinations",
+          "title": "Permutations and Combinations",
+          "order": 10,
+          "aliases": ["permutasi", "permutations", "kombinasi", "combinations", "koefisien binomial", "binomial coefficient", "segitiga pascal", "pascal triangle", "teorema binomial", "binomial theorem", "permutasi dengan pengulangan", "combinations with repetition", "multiset"]
+        }
+      ]
+    }
+  }
+}

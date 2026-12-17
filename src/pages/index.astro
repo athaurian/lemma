@@ -6,6 +6,7 @@ import { COURSE_NAMES, getProblems, type Course } from '../lib/problems';
 const courses: Course[] = ['calc1', 'dm1'];
 const counts = new Map<Course, number>();
 for (const course of courses) counts.set(course, (await getProblems(course)).length);
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
 <Base title="Lemma - Math archive">
@@ -20,9 +21,9 @@ for (const course of courses) counts.set(course, (await getProblems(course)).len
         <h2>{COURSE_NAMES[course]}</h2>
         <p class="course-count">{counts.get(course) ?? 0} questions</p>
         <div class="course-actions">
-          <a class="primary-link" href={`/${course}`}><span>Open question browser</span><ArrowRight class="icon" /></a>
-          <a href={`/${course}/papers`}><BookOpen class="icon" /><span>Papers</span></a>
-          <a href={`/${course}/topics`}><Route class="icon" /><span>Topic roadmaps</span></a>
+          <a class="primary-link" href={`${base}/${course}`}><span>Open question browser</span><ArrowRight class="icon" /></a>
+          <a href={`${base}/${course}/papers`}><BookOpen class="icon" /><span>Papers</span></a>
+          <a href={`${base}/${course}/topics`}><Route class="icon" /><span>Topic roadmaps</span></a>
         </div>
       </section>
     ))}

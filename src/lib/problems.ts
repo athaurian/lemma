@@ -9,6 +9,9 @@ import { unified } from "unified";
 import { normalizeDisplayMath } from "./display-math";
 import { normalizeLetteredLists } from "./lettered-lists";
 
+// No @types/node in this project. Only the build-time base override is read.
+declare const process: { env: Record<string, string | undefined> };
+
 export type Problem = CollectionEntry<"problems">;
 export type Course = "calc1" | "dm1";
 
@@ -189,6 +192,7 @@ interface HastElement {
 interface HastNode {
   type: string;
   tagName?: string;
+  properties?: Record<string, unknown>;
   children?: HastNode[];
 }
 
@@ -215,10 +219,32 @@ function unwrapLeadingQuestionNumber() {
   };
 }
 
+// Markdown sources embed diagrams as root-relative /diagrams/... URLs.
+// Prefix them with the site base so project-page deployments resolve. This
+// module runs server-side at build time, where BASE_URL stays at the root
+// base, so read the same ASTRO_BASE override that astro.config.mjs uses.
+function prefixDiagramSrcs() {
+  const configured = process.env.ASTRO_BASE?.replace(/\/$/, "");
+  const base = configured ? `${configured}/` : "/";
+  return (tree: HastRoot) => {
+    const walk = (node: HastNode) => {
+      if (node.type === "element" && node.tagName === "img") {
+        const src = node.properties?.src;
+        if (typeof src === "string" && src.startsWith("/diagrams/")) {
+          node.properties = { ...node.properties, src: `${base}${src.slice(1)}` };
+        }
+      }
+      for (const child of node.children ?? []) walk(child);
+    };
+    walk(tree);
+  };
+}
+
 function createProcessor(unwrapQuestionNumber = false) {
   const pipeline = unified().use(remarkParse).use(remarkMath).use(remarkGfm).use(remarkRehype);
   if (unwrapQuestionNumber) pipeline.use(unwrapLeadingQuestionNumber);
   return pipeline
+    .use(prefixDiagramSrcs)
     .use(rehypeKatex, { throwOnError: true, strict: "error" } as const)
     .use(rehypeStringify);
 }

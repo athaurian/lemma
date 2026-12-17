@@ -9,6 +9,10 @@ const markdownProcessor = unified({
 });
 
 export default defineConfig({
+  // GitHub Pages serves this project site under /lemma/. The deploy workflow
+  // sets ASTRO_BASE=/lemma. Local builds keep the root base.
+  site: "https://athaurian.github.io",
+  base: process.env.ASTRO_BASE || "/",
   output: "static",
   trailingSlash: "ignore",
   markdown: {

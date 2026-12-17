@@ -9,6 +9,7 @@ export function getStaticPaths() {
 }
 
 const course = Astro.params.course as Course;
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const problems = await getProblems(course);
 const roadmapSlugs = new Set(Object.keys((roadmapData as Record<string, Record<string, unknown>>)[course] ?? {}));
 const topics = taxonomy.courses[course].topics.map((topic) => ({
@@ -21,7 +22,7 @@ const topics = taxonomy.courses[course].topics.map((topic) => ({
 ---
 
 <Base title={`${COURSE_NAMES[course]} - Topics`} {course}>
-  <p class="breadcrumb"><a href={`/${course}`}>Question browser</a></p>
+  <p class="breadcrumb"><a href={`${base}/${course}`}>Question browser</a></p>
   <h1 class="page-title">Topics</h1>
   <p class="page-sub">Browse the archive by BRP unit. Post-midterm topics open their study roadmap. The question count opens the same topic in the question browser.</p>
 
@@ -29,16 +30,16 @@ const topics = taxonomy.courses[course].topics.map((topic) => ({
     {topics.map((topic) => (
       <li>
         {topic.hasRoadmap ? (
-          <a class="topic-main" href={`/${course}/roadmap/${topic.slug}`}>
+          <a class="topic-main" href={`${base}/${course}/roadmap/${topic.slug}`}>
             <span>{topic.order}. {topic.title}</span>
           </a>
         ) : (
-          <a class="topic-main" href={`/${course}?topic=${topic.slug}`}>
+          <a class="topic-main" href={`${base}/${course}?topic=${topic.slug}`}>
             <span>{topic.order}. {topic.title}</span>
           </a>
         )}
         {topic.hasRoadmap ? (
-          <a class="topic-count" href={`/${course}?topic=${topic.slug}`}>{topic.count} questions</a>
+          <a class="topic-count" href={`${base}/${course}?topic=${topic.slug}`}>{topic.count} questions</a>
         ) : (
           <span class="topic-count">{topic.count} questions</span>
         )}
