@@ -21,19 +21,19 @@ source_files:
 rubric_files:
   - "calc_01/quizzes/kuis_07_kode_a.pdf (pp. 6-8)"
 has_diagram: false
-has_illegible: true
+has_illegible: false
 audit_notes:
   - "The source PDF is the combined solution and rubric document, so the statement and the official rubric come from the same file."
   - "The dispatched rubric file solusi_rubrik_kuis_7_kode_a.pdf covers a different Quiz 7 paper (dated 20 Nov 2026, different problems) and was not used."
   - "Academic year and term inferred from the printed date 14 Nov 2025. The paper prints no academic year."
-  - "The piecewise formula for f in the statement is an embedded raster image with no text layer. OCR of the image is unreliable, so the statement keeps an ILLEGIBLE marker and the two pieces are quoted in the Solution from the official solution: (x+2)e^{x+2} on [-2,0] and 1/sqrt(16-x^2) on [0,2]."
+  - "The piecewise formula for f in the statement is an embedded raster image with no text layer. It was recovered from a 300 dpi render and cross-checked with hosted math-OCR, which read the same two pieces and the conditions x <= 0 and x > 0. The official solution uses (x+2)e^{x+2} on [-2,0] and 1/sqrt(16-x^2) on [0,2], consistent with the recovered statement."
 ---
 
 ## Problem
 
 3. [40 poin] Hitung $\int_{-2}^{2} f(x)\,dx$ jika diketahui
 
-[ILLEGIBLE: kuis_07_kode_a.pdf, page 5 - the piecewise formula for f is an embedded image with no text layer]
+$$f(x) = \begin{cases} (x+2)e^{x+2} & ;\ x \le 0 \\ \dfrac{1}{\sqrt{16-x^2}} & ;\ x > 0 \end{cases}$$
 
 ## Hint
 
@@ -41,7 +41,7 @@ Split the integral at $x = 0$. On the left piece, substitute $p = x+2$ and integ
 
 ## Solution
 
-The statement's formula is an embedded image. The two pieces of $f$ are quoted here from the official solution: $f(x) = (x+2)e^{x+2}$ on $[-2,0]$ and $f(x) = \dfrac{1}{\sqrt{16-x^2}}$ on $[0,2]$. Split the integral into two intervals:
+The official solution splits at $x = 0$ and uses $f(x) = (x+2)e^{x+2}$ on $[-2,0]$ and $f(x) = \dfrac{1}{\sqrt{16-x^2}}$ on $[0,2]$. Split the integral into two intervals:
 
 $$\int_{-2}^{2} f(x)\,dx = \int_{-2}^{0} f(x)\,dx + \int_{0}^{2} f(x)\,dx.$$
 

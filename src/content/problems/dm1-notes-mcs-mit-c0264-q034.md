@@ -20,6 +20,8 @@ source_files:
 rubric_files: []
 has_diagram: false
 has_illegible: true
+audit_notes:
+  - "The part (c) set display prints only four opening braces, a comma and four closing braces in the source PDF, the inner elements are missing so the piles cannot be determined."
 ---
 
 ## Problem
@@ -29,7 +31,7 @@ has_illegible: true
 (b) What is the representation of $\mathrm{Nim}\langle 4\rangle$ as a pure set "built out of nothing?"
 
 (c) What piles of stones are there is the Nim game whose set representation is
-$$[{\small\text{ILLEGIBLE: md\_01/refs/mcs\_mit.pdf, page 286} - \text{set display; the text layer yields four opening braces, a comma and four closing braces with the inner elements missing}}]$$
+$${{{{,}}}}\quad[{\small\text{ILLEGIBLE: md\_01/refs/mcs\_mit.pdf, page 286} - \text{the source prints only four opening braces, a comma and four closing braces, the inner elements are missing from the PDF}}]$$
 
 ## Hint
 
@@ -44,4 +46,4 @@ $$\mathrm{Fmv}\langle 4\rangle = \{\mathrm{Nim}\langle 0\rangle, \mathrm{Nim}\la
 $$\mathrm{Nim}\langle 4\rangle = \boxed{\{\varnothing, \{\varnothing\}, \{\varnothing, \{\varnothing\}\}, \{\varnothing, \{\varnothing\}, \{\varnothing, \{\varnothing\}\}\}\}},$$
 which is exactly the von Neumann numeral $4$: four nested applications of the operation $S(x) = x \cup \{x\}$ starting from $\varnothing$.
 
-(c) The printed set display is not recoverable from the text layer (see the ILLEGIBLE marker). Under the standard von Neumann reading, a pure-set numeral $k = \{0, 1, \dots, k-1\}$ represents the Nim game with one pile of $k$ stones, because its elements are exactly the games reachable in one move. A display of the form $\{\{\},\{\{\}\}\}$ would be $2$, hence a single pile of two stones.
+(c) In the pure-set encoding a game is the set of its possible moves, so a set display is decoded by listing its elements. Each element is a game reachable in one move, and for a single pile $\mathrm{Nim}\langle k\rangle = k = \{0, 1, \dots, k-1\}$. The display printed in the source is incomplete, since it contains only four opening braces, a comma and four closing braces with the inner elements missing from the PDF (see the ILLEGIBLE marker), so the piles of stones cannot be determined from this source. For comparison, a complete display $\{\{\},\{\{\}\}\}$ is the numeral $2 = \{0, 1\}$, which is $\mathrm{Nim}\langle 2\rangle$, a single pile of two stones.

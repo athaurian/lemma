@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T09:48:36.879341+00:00",
+  "generated_at": "2026-12-17T12:45:14.948399+00:00",
   "stats": {
     "source_files": 248,
     "units_total": 152,
@@ -8,117 +8,19 @@
     "problems_total": 3257,
     "verification": {
       "rubric-verified": 287,
-      "computed-verified": 1958,
-      "self-derived": 1012
+      "computed-verified": 1965,
+      "self-derived": 1005
     },
     "diagrams": {
-      "svg": 38,
-      "fallback": 16
+      "svg": 40,
+      "fallback": 19
     }
   },
   "illegible": [
     {
-      "id": "calc1-notes-varberg-calculus-c0268-q203",
-      "markers": [
-        "[ILLEGIBLE: Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf, page 304 - the superscripts on the secant and tangent factors overlap in the span dump]"
-      ],
-      "note": null
-    },
-    {
-      "id": "calc1-notes-varberg-calculus-c0366-q36",
-      "markers": [
-        "[ILLEGIBLE: Varberg Calculus, page 363 - Figure 22 is a 40 cm tall lamina with width labels 5, 6.5, 8, 9, 10, 10.5, 10.5, 10, 10 stacked down the left side and 8 at the base; the labels cannot be reliably paired with the 5 cm dimension lines from the text layer alone.]"
-      ],
-      "note": null
-    },
-    {
-      "id": "calc1-notes-varberg-calculus-c0366-q37",
-      "markers": [
-        "[ILLEGIBLE: Varberg Calculus, page 363 - Figure 23 - the center of the 2.5 cm hole cannot be located reliably from the text layer.]"
-      ],
-      "note": null
-    },
-    {
-      "id": "calc1-notes-varberg-calculus-c0366-q38",
-      "markers": [
-        "[ILLEGIBLE: Varberg Calculus, page 363 - Figure 24 - the placement of the boundary-offset distances (13, 10, 85, 50, 30, 25, 15, 10 miles) on the map cannot be recovered from the text layer. The east-west width column reads 140, 132, 139, 151, 184, 179, 192, 209, 212, 206, 191, 170, 167, 155, 137, 124, 95, 79, 58 from north to south, with total north-south extent 380 miles.]"
-      ],
-      "note": null
-    },
-    {
-      "id": "calc1-notes-varberg-calculus-c0431-q027",
-      "markers": [
-        "[ILLEGIBLE: Calculus Early Transcendentals, PDF p. 434 - Figure 2 could not be inspected in this text-only extraction, so the areas cannot be expressed in terms of t. The two limits are both of the form 0/0 as t tends to 0.]"
-      ],
-      "note": null
-    },
-    {
       "id": "calc1-notes-varberg-calculus-c0431-q028",
       "markers": [
-        "[ILLEGIBLE: Calculus Early Transcendentals, PDF p. 435 - Figure 3 could not be inspected in this text-only extraction, so the relations between x, y and t are unknown.]"
-      ],
-      "note": null
-    },
-    {
-      "id": "calc1-quiz-07-a-q03",
-      "markers": [
-        "[ILLEGIBLE: kuis_07_kode_a.pdf, page 5 - the piecewise formula for f is an embedded image with no text layer]"
-      ],
-      "note": null
-    },
-    {
-      "id": "calc1-worksheet-08-q04",
-      "markers": [
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 2 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 2 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 2 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 2 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 2 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 2 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 3 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 3 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 3 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 3 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 3 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 4 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 4 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_08.pdf, page 4 - embedded equation image, no text layer]"
-      ],
-      "note": null
-    },
-    {
-      "id": "calc1-worksheet-11-q03",
-      "markers": [
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 4 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 4 - embedded equation image, no text layer]"
-      ],
-      "note": null
-    },
-    {
-      "id": "calc1-worksheet-11-q04",
-      "markers": [
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 5 - given value 1]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 5 - given value 2]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 5 - given value 3]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 5 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 5 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 5 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 5 - embedded equation image, no text layer]"
-      ],
-      "note": null
-    },
-    {
-      "id": "calc1-worksheet-11-q05",
-      "markers": [
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 5 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 5 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 5 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 6 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 6 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 6 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 7 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 7 - embedded equation image, no text layer]",
-        "[ILLEGIBLE: calc_01/worksheets/worksheet_11_reg.pdf, page 8 - embedded equation image, no text layer]"
+        "[ILLEGIBLE: Calculus Early Transcendentals, PDF p. 435 - the relations between x, y, and t in Figure 3 could not be determined from the text-only extraction]"
       ],
       "note": null
     },
@@ -128,34 +30,16 @@
       "note": "has_illegible is true"
     },
     {
-      "id": "dm1-notes-mcs-mit-c0713-q10",
-      "markers": [
-        "[ILLEGIBLE: mcs_mit.pdf, page 718 - suit symbols of the example hand]"
-      ],
-      "note": null
-    },
-    {
-      "id": "dm1-notes-mcs-mit-c0713-q25",
-      "markers": [
-        "[ILLEGIBLE: mcs_mit.pdf, page 724 - suit symbols of the selected cards]",
-        "[ILLEGIBLE: mcs_mit.pdf, page 724 - suit symbols in the two displayed lineups]",
-        "[ILLEGIBLE: mcs_mit.pdf, page 724 - suit symbol]",
-        "[ILLEGIBLE: mcs_mit.pdf, page 724 - suit symbol]",
-        "[ILLEGIBLE: mcs_mit.pdf, page 724 - suit symbol]"
-      ],
-      "note": null
-    },
-    {
       "id": "dm1-slides-fungsi-q05",
       "markers": [
-        "[ILLEGIBLE: md_01/slides/fungsi.pdf, page 11 - candidate function diagrams are embedded raster images with no text layer]"
+        "[ILLEGIBLE: md_01/slides/fungsi.pdf, page 11 - element labels inside the embedded raster diagrams are below the resolution limit]"
       ],
       "note": null
     },
     {
       "id": "dm1-slides-fungsi-q06",
       "markers": [
-        "[ILLEGIBLE: md_01/slides/fungsi.pdf, page 13 - function diagrams are embedded raster images with no text layer]"
+        "[ILLEGIBLE: md_01/slides/fungsi.pdf, page 13 - element labels inside the embedded raster diagrams are below the resolution limit]"
       ],
       "note": null
     }
@@ -252,9 +136,6 @@
     },
     {
       "id": "calc1-notes-varberg-calculus-c0268-q169"
-    },
-    {
-      "id": "calc1-notes-varberg-calculus-c0268-q203"
     },
     {
       "id": "calc1-notes-varberg-calculus-c0268-q206"
@@ -611,9 +492,6 @@
       "id": "calc1-notes-varberg-calculus-c0366-q30"
     },
     {
-      "id": "calc1-notes-varberg-calculus-c0366-q36"
-    },
-    {
       "id": "calc1-notes-varberg-calculus-c0366-q37"
     },
     {
@@ -833,9 +711,6 @@
       "id": "calc1-notes-varberg-calculus-c0431-q025"
     },
     {
-      "id": "calc1-notes-varberg-calculus-c0431-q027"
-    },
-    {
       "id": "calc1-notes-varberg-calculus-c0431-q028"
     },
     {
@@ -1026,18 +901,6 @@
     },
     {
       "id": "calc1-tk-02-q08"
-    },
-    {
-      "id": "calc1-worksheet-08-q04"
-    },
-    {
-      "id": "calc1-worksheet-11-q03"
-    },
-    {
-      "id": "calc1-worksheet-11-q04"
-    },
-    {
-      "id": "calc1-worksheet-11-q05"
     },
     {
       "id": "dm1-notes-mcs-mit-c0111-q002"
@@ -3290,6 +3153,10 @@
       "note": ""
     },
     {
+      "id": "calc1-notes-varberg-calculus-c0431-q028",
+      "note": "Figure 3 is a vector drawing with no usable text layer. The embedded diagram is a thresholded raster crop of the source page.; The figure labels A(x,0), B(0,y), D(1,0), C, E, F and t are confirmed from span positions, and E lies on the unit circle centered at O, but the construction that defines x and y could not be verified. The solution stays open."
+    },
+    {
       "id": "calc1-ti-04-q05",
       "note": "The source figure is a shaded 3D illustration of the bead. It is kept as a grayscale raster fallback, since a redrawn vector figure cannot be visually verified by this subagent."
     },
@@ -3312,6 +3179,14 @@
     {
       "id": "calc1-worksheet-12-q03",
       "note": "The five sub-figures are embedded raster images with no text layer. Legible labels are y=2^x and y=3-x (b), y=sin x and y=cos x (c), y=4, x=y/4 and x=sqrt(y) (d), x=y^3-4y^2+3y and x=y^2-y (e). Labels in (a) are only partly legible, so the figures are kept as fallback crops and the bounding curves used in the solutions were read from the plotted geometry."
+    },
+    {
+      "id": "dm1-slides-fungsi-q05",
+      "note": "The candidate function diagrams are embedded raster images (native 195x151 and 274x198 pixels) whose element labels are only a few pixels tall. Renders at the 300 dpi cap and the native images were inspected, and the labels stay below reliable reading resolution, so the diagrams are embedded as monochrome raster fallbacks instead of a redrawn TikZ figure.; The arrow structure is visible, but the mapping of each candidate cannot be confirmed without reading the labels, so no candidate can be classified as surjective or not with certainty.; Difficulty 2 is a placeholder, since the actual difficulty cannot be assessed without reading the diagrams."
+    },
+    {
+      "id": "dm1-slides-fungsi-q06",
+      "note": "The function diagrams are embedded raster images (native 531x161 and 373x161 pixels) whose element labels are only a few pixels tall. Renders at the 300 dpi cap and the native images were inspected, and the labels stay below reliable reading resolution, so the diagrams are embedded as monochrome raster fallbacks instead of a redrawn TikZ figure.; The arrow structure is visible, but the mapping of each candidate cannot be confirmed without reading the labels, so no candidate can be classified as injective, surjective, or bijective with certainty.; Difficulty 2 is a placeholder, since the actual difficulty cannot be assessed without reading the diagrams."
     }
   ],
   "proposed_topics": [
@@ -7705,6 +7580,10 @@
     {
       "id": "calc1-quiz-06-a-q03",
       "duplicate_of": "calc1-quiz-06-b-q03"
+    },
+    {
+      "id": "calc1-quiz-07-a-q03",
+      "duplicate_of": "calc1-quiz-07-b-q03"
     },
     {
       "id": "calc1-quiz-08-a-q02",

@@ -18,18 +18,24 @@ verification: "self-derived"
 source_files:
   - "md_01/slides/fungsi.pdf (p. 11)"
 rubric_files: []
-has_diagram: false
+has_diagram: true
+diagram_fallback: true
 has_illegible: true
 audit_notes:
-  - "The candidate functions are embedded raster images with no text layer. This session cannot read image content, so the diagrams could not be transcribed."
-  - "Difficulty 2 is a placeholder, since the actual difficulty cannot be assessed without the diagrams."
+  - "The candidate function diagrams are embedded raster images (native 195x151 and 274x198 pixels) whose element labels are only a few pixels tall. Renders at the 300 dpi cap and the native images were inspected, and the labels stay below reliable reading resolution, so the diagrams are embedded as monochrome raster fallbacks instead of a redrawn TikZ figure."
+  - "The arrow structure is visible, but the mapping of each candidate cannot be confirmed without reading the labels, so no candidate can be classified as surjective or not with certainty."
+  - "Difficulty 2 is a placeholder, since the actual difficulty cannot be assessed without reading the diagrams."
 ---
 
 ## Problem
 
 Manakah yang merupakan fungsi surjektif?
 
-[ILLEGIBLE: md_01/slides/fungsi.pdf, page 11 - candidate function diagrams are embedded raster images with no text layer]
+![Candidate function diagrams, first group, from slide 11](/diagrams/dm1-slides-fungsi-q05-fig1-fallback.png)
+
+![Candidate function diagrams, second group, from slide 11](/diagrams/dm1-slides-fungsi-q05-fig2-fallback.png)
+
+[ILLEGIBLE: md_01/slides/fungsi.pdf, page 11 - element labels inside the embedded raster diagrams are below the resolution limit]
 
 ## Hint
 
@@ -39,4 +45,4 @@ A function $f \colon A \to B$ is surjective when every element $b \in B$ has at 
 
 To decide surjectivity, compare the range with the codomain. For a function $f \colon A \to B$, check whether every element of $B$ is the endpoint of at least one arrow. If an element of $B$ has no incoming arrow, the function is not surjective.
 
-The individual candidates on the slide are raster diagrams that this session cannot read, so which of them is surjective cannot be determined here. A vision-capable reader is needed to answer the question for the specific diagrams.
+The candidates are reproduced in the two embedded figures, but their element labels cannot be read at the source raster resolution. Which of the candidates are surjective cannot be determined from this extraction, and the figures are kept for a reader who can interpret the original slide.
