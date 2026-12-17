@@ -964,7 +964,12 @@ hr {
 
 .problem-statement img,
 .diagram-frame img {
+  /* One display box for every figure: centered, never wider than the column,
+     never taller than most of the viewport. The browser keeps the ratio. */
+  display: block;
+  margin: var(--space-4) auto;
   max-width: 100%;
+  max-height: min(70vh, 40rem);
   height: auto;
   border: 1px solid var(--ink);
   background: #fff;
@@ -1149,6 +1154,7 @@ hr {
 .fold-body img {
   display: block;
   max-width: 100%;
+  max-height: min(70vh, 40rem);
   height: auto;
   margin: var(--space-3) auto;
 }
