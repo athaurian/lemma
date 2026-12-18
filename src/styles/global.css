@@ -140,7 +140,13 @@ hr {
 }
 
 /* Shared icon + text row. Every label with an icon uses this instead of
-   repeating display, centering, and gap. */
+   repeating display, centering, and gap.
+
+   An inline-flex box has no text baseline of its own, so the baseline derives
+   from the first flex item. A box that a table cell aligns with
+   `vertical-align: baseline` takes that item's edge instead of the label text,
+   so the table scope below assigns the baseline to the label. Buttons and links
+   own their line boxes and keep this centering. */
 .icon-label {
   display: inline-flex;
   align-items: center;
@@ -1319,6 +1325,18 @@ hr {
    keeps the default baseline alignment. */
 .paper-head .paper-type {
   vertical-align: middle;
+}
+
+/* Table cells share one text baseline with the title, year, and count columns.
+   The icon-first inline-flex box would take its baseline from the icon and push
+   the badge label 1.5 px above the row, so the label takes the baseline and the
+   icon stays centered on the label's line box. */
+.paper-table .icon-label {
+  align-items: baseline;
+}
+
+.paper-table .icon-label > .icon {
+  align-self: center;
 }
 
 .paper-type-cell {
