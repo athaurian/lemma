@@ -1315,6 +1315,19 @@ hr {
   text-decoration: underline;
 }
 
+.paper-type {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  white-space: nowrap;
+}
+
+.paper-type-cell {
+  color: var(--muted);
+  font-size: 0.78rem;
+  white-space: nowrap;
+}
+
 .paper-count {
   color: var(--muted);
   font-size: 0.78rem;

@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import PaperTypeBadge from '../../../components/PaperTypeBadge.astro';
 import QuestionSummary from '../../../components/QuestionSummary.astro';
 import { COURSE_NAMES, displayTitle, getProblems, groupPapers, type Paper } from '../../../lib/problems';
 
@@ -22,8 +23,8 @@ const year = paper.academicYear === 'Unknown' ? 'Year unknown' : paper.academicY
   <header class="paper-head">
     <h1>{displayTitle(paper.title)}</h1>
     <div class="paper-meta">
-      {COURSE_NAMES[paper.course]}, {year}{paper.term !== 'Unknown' ? `, ${paper.term}` : ''}
-      {paper.points !== null ? `, ${paper.points} points` : ''}, {paper.problems.length} questions
+      <PaperTypeBadge type={paper.type} />
+      <span>{COURSE_NAMES[paper.course]}, {year}{paper.term !== 'Unknown' ? `, ${paper.term}` : ''}{paper.points !== null ? `, ${paper.points} points` : ''}, {paper.problems.length} questions</span>
     </div>
   </header>
 
