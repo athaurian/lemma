@@ -134,6 +134,17 @@ hr {
   width: 1em;
   height: 1em;
   flex: none;
+  /* One stroke weight for server-rendered Lucide icons and the client set in
+     src/scripts/icons.ts. */
+  stroke-width: 1.8;
+}
+
+/* Shared icon + text row. Every label with an icon uses this instead of
+   repeating display, centering, and gap. */
+.icon-label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
 }
 
 .sr-only {
@@ -179,9 +190,6 @@ hr {
 
 .utilities a,
 .utilities button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
   padding: var(--space-1) var(--space-2);
   border: 1px solid transparent;
   color: var(--muted);
@@ -350,9 +358,6 @@ hr {
 }
 
 .course-actions a {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
   text-decoration: none;
   border-bottom: 1px solid transparent;
 }
@@ -473,8 +478,6 @@ hr {
 }
 
 .check-row {
-  display: flex;
-  align-items: center;
   gap: var(--space-2);
   padding: var(--space-1) 0;
   font-size: 0.85rem;
@@ -803,8 +806,6 @@ hr {
 }
 
 .reference-toggle {
-  display: flex;
-  align-items: center;
   gap: var(--space-2);
   width: 100%;
   padding: var(--space-1) 0;
@@ -1094,9 +1095,6 @@ hr {
 
 .question-actions button,
 .question-actions .action-link {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
   color: var(--muted);
   text-decoration: none;
   border-bottom: 1px dotted var(--hair);
@@ -1313,9 +1311,6 @@ hr {
 }
 
 .paper-type {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
   /* An inline-flex baseline is the baseline of its first item, the SVG, so
      the icon rides high on the surrounding text line. Middle aligns the box
      midpoint with the text. */
@@ -1511,10 +1506,11 @@ hr {
 }
 
 .roadmap-entry input {
-  /* Optical offset only: no margin, so the item's top stays flush. */
+  /* Optical offset only: no margin, so the item's top stays flush. The value
+     aligns the control center with the first line's cap center. */
   margin: 0;
   position: relative;
-  top: 8px;
+  top: 7px;
   width: 1rem;
   height: 1rem;
   accent-color: #000000;
@@ -1652,9 +1648,6 @@ hr {
 }
 
 .progress-actions button {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
   border-bottom: 1px solid var(--ink);
 }
 

@@ -119,9 +119,9 @@ const corpusCount = (await getCollection('problems')).length.toLocaleString('en-
         <p class="overlay-note">Progress, display preferences, and roadmap checklist ticks are stored in this browser. Export them to back them up or move them to another browser. Clear removes problem marks only. Roadmap ticks change by importing a backup.</p>
         <textarea id="progress-area" class="progress-area" spellcheck="false"></textarea>
         <div class="progress-actions">
-          <button type="button" data-action="progress-export"><Download class="icon" /><span>Export</span></button>
-          <button type="button" data-action="progress-import"><Upload class="icon" /><span>Import</span></button>
-          <button type="button" data-action="progress-clear"><Trash2 class="icon" /><span>Clear</span></button>
+          <button type="button" class="icon-label" data-action="progress-export"><Download class="icon" /><span>Export</span></button>
+          <button type="button" class="icon-label" data-action="progress-import"><Upload class="icon" /><span>Import</span></button>
+          <button type="button" class="icon-label" data-action="progress-clear"><Trash2 class="icon" /><span>Clear</span></button>
         </div>
       </div>
     </div>

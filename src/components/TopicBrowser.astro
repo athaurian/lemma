@@ -60,32 +60,32 @@ const { topics, total } = Astro.props;
 
     <fieldset class="filter-group">
       <legend>Type</legend>
-      <label class="check-row"><input type="checkbox" data-browser-filter-type="uas" /> <GraduationCap class="icon" /> Final</label>
-      <label class="check-row"><input type="checkbox" data-browser-filter-type="uts" /> <ClipboardList class="icon" /> Midterm</label>
-      <label class="check-row"><input type="checkbox" data-browser-filter-type="quiz" /> <CircleQuestionMark class="icon" /> Quiz</label>
-      <label class="check-row"><input type="checkbox" data-browser-filter-type="worksheet" /> <SquarePen class="icon" /> Worksheet</label>
-      <label class="check-row"><input type="checkbox" data-browser-filter-type="textbook" /> <BookOpen class="icon" /> Textbook</label>
-      <label class="check-row"><input type="checkbox" data-browser-filter-type="notes" /> <NotebookPen class="icon" /> Notes</label>
-      <label class="check-row"><input type="checkbox" data-browser-filter-type="slides" /> <Presentation class="icon" /> Slides</label>
-      <label class="check-row"><input type="checkbox" data-browser-filter-type="other" /> <FileText class="icon" /> Other</label>
+      <label class="check-row icon-label"><input type="checkbox" data-browser-filter-type="uas" /> <GraduationCap class="icon" /> Final</label>
+      <label class="check-row icon-label"><input type="checkbox" data-browser-filter-type="uts" /> <ClipboardList class="icon" /> Midterm</label>
+      <label class="check-row icon-label"><input type="checkbox" data-browser-filter-type="quiz" /> <CircleQuestionMark class="icon" /> Quiz</label>
+      <label class="check-row icon-label"><input type="checkbox" data-browser-filter-type="worksheet" /> <SquarePen class="icon" /> Worksheet</label>
+      <label class="check-row icon-label"><input type="checkbox" data-browser-filter-type="textbook" /> <BookOpen class="icon" /> Textbook</label>
+      <label class="check-row icon-label"><input type="checkbox" data-browser-filter-type="notes" /> <NotebookPen class="icon" /> Notes</label>
+      <label class="check-row icon-label"><input type="checkbox" data-browser-filter-type="slides" /> <Presentation class="icon" /> Slides</label>
+      <label class="check-row icon-label"><input type="checkbox" data-browser-filter-type="other" /> <FileText class="icon" /> Other</label>
     </fieldset>
 
     <fieldset class="filter-group">
       <legend>Status</legend>
-      <label class="check-row"><input type="radio" name="browser-status-filter" value="all" checked /> All</label>
-      <label class="check-row"><input type="radio" name="browser-status-filter" value="unseen" /> Unseen</label>
-      <label class="check-row"><input type="radio" name="browser-status-filter" value="solved" /> Solved</label>
-      <label class="check-row"><input type="radio" name="browser-status-filter" value="flagged" /> Flagged</label>
+      <label class="check-row icon-label"><input type="radio" name="browser-status-filter" value="all" checked /> All</label>
+      <label class="check-row icon-label"><input type="radio" name="browser-status-filter" value="unseen" /> Unseen</label>
+      <label class="check-row icon-label"><input type="radio" name="browser-status-filter" value="solved" /> Solved</label>
+      <label class="check-row icon-label"><input type="radio" name="browser-status-filter" value="flagged" /> Flagged</label>
     </fieldset>
 
     <fieldset class="filter-group">
       <legend>Verification</legend>
-      <label class="check-row"><input type="radio" name="browser-verification-filter" value="all" checked /> All</label>
-      <label class="check-row"><input type="radio" name="browser-verification-filter" value="verified" /> Verified only</label>
-      <label class="check-row"><input type="radio" name="browser-verification-filter" value="review" /> Needs review only</label>
+      <label class="check-row icon-label"><input type="radio" name="browser-verification-filter" value="all" checked /> All</label>
+      <label class="check-row icon-label"><input type="radio" name="browser-verification-filter" value="verified" /> Verified only</label>
+      <label class="check-row icon-label"><input type="radio" name="browser-verification-filter" value="review" /> Needs review only</label>
     </fieldset>
 
-    <label class="check-row"><input type="checkbox" data-browser-filter="dedupe" checked /> Hide duplicates</label>
+    <label class="check-row icon-label"><input type="checkbox" data-browser-filter="dedupe" checked /> Hide duplicates</label>
 
     <p class="filter-match" id="filter-match" hidden>
       <span id="filter-match-count"></span>

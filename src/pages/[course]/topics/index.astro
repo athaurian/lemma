@@ -1,5 +1,6 @@
 ---
 import Base from '../../../layouts/Base.astro';
+import { ArrowRight } from '@lucide/astro';
 import roadmapData from '../../../data/roadmap.json';
 import taxonomy from '../../../../pipeline/taxonomy.json';
 import { COURSE_NAMES, getProblems, type Course } from '../../../lib/problems';
@@ -40,8 +41,8 @@ const topics = taxonomy.courses[course].topics.map((topic) => ({
           </a>
         )}
         {topic.hasRoadmap ? (
-          <a class="topic-count" href={`${base}/${course}?topic=${topic.slug}`} aria-label={`${topic.title} questions`}>
-            {topic.count} question{topic.count === 1 ? '' : 's'} <span aria-hidden="true">→</span>
+          <a class="topic-count icon-label" href={`${base}/${course}?topic=${topic.slug}`} aria-label={`${topic.title} questions`}>
+            {topic.count} question{topic.count === 1 ? '' : 's'} <ArrowRight class="icon" aria-hidden="true" />
           </a>
         ) : (
           <span class="topic-count">{topic.count} question{topic.count === 1 ? '' : 's'}</span>

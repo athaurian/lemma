@@ -29,4 +29,4 @@ const ICONS = {
 const Icon = ICONS[type as keyof typeof ICONS] ?? FileText;
 ---
 
-<span class="paper-type"><Icon class="icon" /><span>{assessmentLabel(type)}</span></span>
+<span class="paper-type icon-label"><Icon class="icon" /><span>{assessmentLabel(type)}</span></span>

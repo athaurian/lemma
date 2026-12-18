@@ -626,7 +626,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     const items = detail.references
       .map(
         (reference, index) => `<li class="reference-item">
-          <button type="button" class="reference-toggle" data-action="toggle-reference" data-ref="${index}" aria-expanded="false" aria-controls="reference-panel-${index}">
+          <button type="button" class="reference-toggle icon-label" data-action="toggle-reference" data-ref="${index}" aria-expanded="false" aria-controls="reference-panel-${index}">
             ${icon("link-2")}
             <span class="reference-kind">${escapeHtml(referenceKindLabel(reference.kind))}</span>
             <span class="reference-label">${escapeHtml(referenceLabel(reference, index))}</span>
@@ -705,13 +705,13 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
       ${referencesHtml(detail)}
       ${choicesHtml(detail)}
       <div class="question-actions">
-        <button type="button" data-action="fold" data-fold="hint" aria-expanded="false">${icon("lightbulb")}<span>Hint</span></button>
-        <button type="button" data-action="fold" data-fold="solution" aria-expanded="false">${icon("list-checks")}<span>Solution</span></button>
-        ${hasRubric ? `<button type="button" data-action="fold" data-fold="rubric" aria-expanded="false">${icon("file-text")}<span>Rubric notes</span></button>` : ""}
-        <button type="button" data-action="copy-prompt">${icon("copy")}<span>Copy prompt to study further</span></button>
-        <button type="button" data-action="solved" aria-pressed="false">${icon("circle-check")}<span data-status-label>Mark solved</span></button>
-        <button type="button" data-action="flagged" aria-pressed="false">${icon("flag")}<span data-status-label>Flag</span></button>
-        ${urlMode === "query" ? `<a class="action-link" href="${BASE}/${course}/questions/${escapeAttr(detail.id)}">${icon("link-2")}<span>Permalink</span></a>` : ""}
+        <button type="button" class="icon-label" data-action="fold" data-fold="hint" aria-expanded="false">${icon("lightbulb")}<span>Hint</span></button>
+        <button type="button" class="icon-label" data-action="fold" data-fold="solution" aria-expanded="false">${icon("list-checks")}<span>Solution</span></button>
+        ${hasRubric ? `<button type="button" class="icon-label" data-action="fold" data-fold="rubric" aria-expanded="false">${icon("file-text")}<span>Rubric notes</span></button>` : ""}
+        <button type="button" class="icon-label" data-action="copy-prompt">${icon("copy")}<span>Copy prompt to study further</span></button>
+        <button type="button" class="icon-label" data-action="solved" aria-pressed="false">${icon("circle-check")}<span data-status-label>Mark solved</span></button>
+        <button type="button" class="icon-label" data-action="flagged" aria-pressed="false">${icon("flag")}<span data-status-label>Flag</span></button>
+        ${urlMode === "query" ? `<a class="action-link icon-label" href="${BASE}/${course}/questions/${escapeAttr(detail.id)}">${icon("link-2")}<span>Permalink</span></a>` : ""}
       </div>
       ${foldHtml("hint", "Hint", detail.hint)}
       <div class="fold" data-fold-name="solution" hidden>
