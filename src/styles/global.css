@@ -481,10 +481,7 @@ hr {
 }
 
 .check-row input {
-  /* Optical centering: the line box center is above the x-height center. */
   margin: 0;
-  position: relative;
-  top: 1px;
 }
 
 .search-control {
@@ -1319,6 +1316,10 @@ hr {
   display: inline-flex;
   align-items: center;
   gap: var(--space-1);
+  /* An inline-flex baseline is the baseline of its first item, the SVG, so
+     the icon rides high on the surrounding text line. Middle aligns the box
+     midpoint with the text. */
+  vertical-align: middle;
   white-space: nowrap;
 }
 
