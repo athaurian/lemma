@@ -1,12 +1,21 @@
 // Shared Zod schema for problem entries.
 // Imported both by src/content.config.ts (Astro content collection) and by
-// pipeline/verify_problem.mjs (fast CLI validator), so there is exactly one
-// definition of the contract.
+// pipeline/verify_problem.mjs (fast CLI validator), so the contract has exactly
+// one definition.
 import { z } from "zod";
 
 export const COURSES = ["calc1", "dm1"];
 export const TERMS = ["Odd", "Even", "Short", "Unknown"];
-export const ASSESSMENT_TYPES = ["quiz", "uts", "uas", "worksheet", "other"];
+export const ASSESSMENT_TYPES = [
+  "uas",
+  "uts",
+  "quiz",
+  "worksheet",
+  "textbook",
+  "notes",
+  "slides",
+  "other",
+];
 export const LANGUAGES = ["id", "en", "mixed"];
 export const QUESTION_FORMATS = ["open", "mcq", "true-false", "short-answer"];
 export const VERIFICATIONS = ["rubric-verified", "computed-verified", "self-derived"];

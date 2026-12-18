@@ -3,7 +3,7 @@ id: "calc1-notes-varberg-calculus-c0318-q034"
 course: "calc1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "textbook"
 assessment_title: "Calculus Early Transcendentals - Problem Set 5.6 (Numerical Integration)"
 paper_slug: "varberg-calculus-5-6"
 question_number: 34

@@ -3,7 +3,7 @@ id: calc1-notes-varberg-calculus-c0318-q084
 course: calc1
 academic_year: Unknown
 term: Unknown
-assessment_type: other
+assessment_type: textbook
 assessment_title: Calculus Early Transcendentals 5.7 - Sample Test Problems
 paper_slug: varberg-calculus-5-7-sample-test
 question_number: 3

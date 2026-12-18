@@ -3,7 +3,7 @@ id: "calc1-slides-08-aplikasi-integral-q12"
 course: "calc1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "slides"
 assessment_title: "Contoh Luas Permukaan Benda Putar"
 paper_slug: "calc1-slides-08-aplikasi-integral"
 question_number: 12

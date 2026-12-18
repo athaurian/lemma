@@ -3,7 +3,7 @@ id: "calc1-notes-varberg-calculus-c0414-q36"
 course: "calc1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "textbook"
 assessment_title: "Calculus Early Transcendentals (Varberg): Chapter 7 Review Sample Test"
 paper_slug: "calc1-notes-varberg-calculus-c0414-sample-test"
 question_number: 26

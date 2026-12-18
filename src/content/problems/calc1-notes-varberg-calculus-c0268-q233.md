@@ -3,7 +3,7 @@ id: calc1-notes-varberg-calculus-c0268-q233
 course: calc1
 academic_year: Unknown
 term: Unknown
-assessment_type: other
+assessment_type: textbook
 assessment_title: Varberg Calculus - Chapter 5, Problem Set 5.4
 paper_slug: calc1-notes-varberg-calculus-c0268-ps54
 question_number: 64

@@ -3,7 +3,7 @@ id: "dm1-notes-mcs-mit-c0225-q01"
 course: "dm1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "textbook"
 assessment_title: "MCS, Mathematics for Computer Science (2018) - Section 7.2 Strings of Matched Brackets"
 paper_slug: "dm1-notes-mcs-mit-c0225"
 question_number: 1

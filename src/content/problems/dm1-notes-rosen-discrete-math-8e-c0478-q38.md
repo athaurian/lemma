@@ -3,7 +3,7 @@ id: "dm1-notes-rosen-discrete-math-8e-c0478-q38"
 course: "dm1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "textbook"
 assessment_title: "Rosen, Discrete Mathematics and Its Applications, 8th ed. - Section 6.5 Exercises (pp. 478-480)"
 paper_slug: "dm1-notes-rosen-discrete-math-8e-c0478"
 question_number: 38

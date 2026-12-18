@@ -3,7 +3,7 @@ id: "calc1-tk-02-q02"
 course: "calc1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "worksheet"
 assessment_title: "Tugas Kelompok 2 Kalkulus 1"
 paper_slug: "calc1-tk-02"
 question_number: 2

@@ -3,7 +3,7 @@ id: dm1-slides-strong-induction-bagian-1-q02
 course: dm1
 academic_year: Unknown
 term: Unknown
-assessment_type: other
+assessment_type: slides
 assessment_title: Slides Discrete Mathematics 1 - Strong Induction (Bagian 1)
 paper_slug: dm1-slides-strong-induction-bagian-1
 question_number: 2

@@ -3,7 +3,7 @@ id: "dm1-slides-pembuktian-injective-dan-surjective-q02"
 course: "dm1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "slides"
 assessment_title: "Slides Discrete Mathematics 1 - Pembuktian Injective dan Surjective"
 paper_slug: "dm1-slides-pembuktian-injective-dan-surjective"
 question_number: 2

@@ -3,7 +3,7 @@ id: calc1-slides-07-integral-tentu-q06
 course: calc1
 academic_year: Unknown
 term: Unknown
-assessment_type: other
+assessment_type: slides
 assessment_title: Slides Calculus 1 - 07 Integral Tentu
 paper_slug: calc1-slides-07-integral-tentu
 question_number: 6
