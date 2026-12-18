@@ -1,5 +1,15 @@
 ---
-import { X } from '@lucide/astro';
+import {
+  BookOpen,
+  CircleQuestionMark,
+  ClipboardList,
+  FileText,
+  GraduationCap,
+  NotebookPen,
+  Presentation,
+  SquarePen,
+  X,
+} from '@lucide/astro';
 
 export interface TopicCount {
   slug: string;
@@ -50,10 +60,14 @@ const { topics, total } = Astro.props;
 
     <fieldset class="filter-group">
       <legend>Type</legend>
-      <label class="check-row"><input type="checkbox" data-browser-filter-type="exam" /> Exam</label>
-      <label class="check-row"><input type="checkbox" data-browser-filter-type="quiz" /> Quiz</label>
-      <label class="check-row"><input type="checkbox" data-browser-filter-type="worksheet" /> Worksheet</label>
-      <label class="check-row"><input type="checkbox" data-browser-filter-type="other" /> Other</label>
+      <label class="check-row"><input type="checkbox" data-browser-filter-type="uas" /> <GraduationCap class="icon" /> Final</label>
+      <label class="check-row"><input type="checkbox" data-browser-filter-type="uts" /> <ClipboardList class="icon" /> Midterm</label>
+      <label class="check-row"><input type="checkbox" data-browser-filter-type="quiz" /> <CircleQuestionMark class="icon" /> Quiz</label>
+      <label class="check-row"><input type="checkbox" data-browser-filter-type="worksheet" /> <SquarePen class="icon" /> Worksheet</label>
+      <label class="check-row"><input type="checkbox" data-browser-filter-type="textbook" /> <BookOpen class="icon" /> Textbook</label>
+      <label class="check-row"><input type="checkbox" data-browser-filter-type="notes" /> <NotebookPen class="icon" /> Notes</label>
+      <label class="check-row"><input type="checkbox" data-browser-filter-type="slides" /> <Presentation class="icon" /> Slides</label>
+      <label class="check-row"><input type="checkbox" data-browser-filter-type="other" /> <FileText class="icon" /> Other</label>
     </fieldset>
 
     <fieldset class="filter-group">

@@ -8,7 +8,10 @@ import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { normalizeDisplayMath } from "./display-math";
 import { normalizeLetteredLists } from "./lettered-lists";
+import { assessmentLabel, TYPE_ORDER } from "./paper-types";
 import { normalizeQuotes, smartQuotes } from "./typographic-quotes";
+
+export { assessmentLabel, TYPE_ORDER } from "./paper-types";
 
 // No @types/node in this project. Only the build-time base override is read.
 declare const process: { env: Record<string, string | undefined> };
@@ -21,25 +24,8 @@ export const COURSE_NAMES: Record<Course, string> = {
   dm1: "Discrete Mathematics 1",
 };
 
-export const TYPE_ORDER = ["uts", "uas", "quiz", "worksheet", "other"] as const;
-
 export function difficultyLabel(d: number): string {
   return d === 1 ? "Routine" : d === 2 ? "Standard" : "Challenging";
-}
-
-export function assessmentLabel(t: string): string {
-  switch (t) {
-    case "uts":
-      return "Midterm";
-    case "uas":
-      return "Final";
-    case "quiz":
-      return "Quiz";
-    case "worksheet":
-      return "Worksheet";
-    default:
-      return "Other";
-  }
 }
 
 export function typeLabel(t: string): string {
@@ -124,9 +110,9 @@ export function groupPapers(problems: Problem[]): Paper[] {
   }
   return papers.sort(
     (a, b) =>
-      b.academicYear.localeCompare(a.academicYear) ||
       TYPE_ORDER.indexOf(a.type as (typeof TYPE_ORDER)[number]) -
         TYPE_ORDER.indexOf(b.type as (typeof TYPE_ORDER)[number]) ||
+      b.academicYear.localeCompare(a.academicYear) ||
       a.title.localeCompare(b.title),
   );
 }

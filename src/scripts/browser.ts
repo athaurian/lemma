@@ -1,4 +1,5 @@
 import { courseOfId } from "../lib/course";
+import { assessmentLabel, PAPER_TYPES, TYPE_ORDER } from "../lib/paper-types";
 import { fetchJson, prefetchJson, whenIdle } from "../lib/prefetch";
 import type { Course, CourseIndexEntry, ProblemSummaryPayload } from "../lib/problems";
 import { icon } from "./icons";
@@ -28,11 +29,11 @@ interface BrowserState {
   current?: ProblemSummaryPayload;
 }
 
+// Each type filters itself, and the legacy "exam" key keeps old URLs and
+// saved preferences working by covering both exam types.
 const TYPE_EXPANSION: Record<string, string[]> = {
-  exam: ["uts", "uas"],
-  quiz: ["quiz"],
-  worksheet: ["worksheet"],
-  other: ["other"],
+  exam: ["uas", "uts"],
+  ...Object.fromEntries(PAPER_TYPES.map((type) => [type, [type]])),
 };
 const TYPE_FILTER_KEYS = Object.keys(TYPE_EXPANSION);
 const STATUS_FILTERS: StatusFilter[] = ["all", "unseen", "solved", "flagged"];
@@ -57,21 +58,6 @@ function escapeHtml(value: unknown): string {
 
 function escapeAttr(value: unknown): string {
   return escapeHtml(value);
-}
-
-function assessmentLabel(type: string): string {
-  switch (type) {
-    case "uts":
-      return "Midterm";
-    case "uas":
-      return "Final";
-    case "quiz":
-      return "Quiz";
-    case "worksheet":
-      return "Worksheet";
-    default:
-      return "Other";
-  }
 }
 
 function languageLabel(language: string): string {
@@ -185,13 +171,34 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     }
   }
 
+  function typeRank(type: string): number {
+    const index = TYPE_ORDER.indexOf(type as (typeof TYPE_ORDER)[number]);
+    return index === -1 ? TYPE_ORDER.length : index;
+  }
+
   function populateJump(): void {
     const jump = q<HTMLSelectElement>("#jump-select", root);
     if (!jump) return;
-    jump.innerHTML = state.filtered
+    // Group by paper type, then paper title. The sort is stable, so questions
+    // inside one paper keep their original order.
+    const entries = [...state.filtered].sort(
+      (a, b) => typeRank(a.type) - typeRank(b.type) || a.paperTitle.localeCompare(b.paperTitle),
+    );
+    const groups = new Map<string, CourseIndexEntry[]>();
+    for (const entry of entries) {
+      const list = groups.get(entry.type) ?? [];
+      list.push(entry);
+      groups.set(entry.type, list);
+    }
+    jump.innerHTML = [...groups.entries()]
       .map(
-        (entry) =>
-          `<option value="${escapeAttr(entry.id)}">Question ${escapeHtml(entry.label)}, ${escapeHtml(entry.paperTitle)}</option>`,
+        ([type, list]) =>
+          `<optgroup label="${escapeAttr(assessmentLabel(type))}">${list
+            .map(
+              (entry) =>
+                `<option value="${escapeAttr(entry.id)}">Question ${escapeHtml(entry.label)}, ${escapeHtml(entry.paperTitle)}</option>`,
+            )
+            .join("")}</optgroup>`,
       )
       .join("");
     if (state.currentId) jump.value = state.currentId;

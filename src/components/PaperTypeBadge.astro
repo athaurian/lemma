@@ -1,0 +1,32 @@
+---
+import {
+  BookOpen,
+  CircleQuestionMark,
+  ClipboardList,
+  FileText,
+  GraduationCap,
+  NotebookPen,
+  Presentation,
+  SquarePen,
+} from '@lucide/astro';
+import { assessmentLabel } from '../lib/paper-types';
+
+interface Props {
+  type: string;
+}
+const { type } = Astro.props;
+
+const ICONS = {
+  uas: GraduationCap,
+  uts: ClipboardList,
+  quiz: CircleQuestionMark,
+  worksheet: SquarePen,
+  textbook: BookOpen,
+  notes: NotebookPen,
+  slides: Presentation,
+  other: FileText,
+};
+const Icon = ICONS[type as keyof typeof ICONS] ?? FileText;
+---
+
+<span class="paper-type"><Icon class="icon" /><span>{assessmentLabel(type)}</span></span>
