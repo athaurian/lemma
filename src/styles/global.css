@@ -1311,11 +1311,14 @@ hr {
 }
 
 .paper-type {
-  /* An inline-flex baseline is the baseline of its first item, the SVG, so
-     the icon rides high on the surrounding text line. Middle aligns the box
-     midpoint with the text. */
-  vertical-align: middle;
   white-space: nowrap;
+}
+
+/* The header badge shares a line with the paper meta text, so middle alignment
+   matches the text midpoint. Table cells share a baseline, so the table badge
+   keeps the default baseline alignment. */
+.paper-head .paper-type {
+  vertical-align: middle;
 }
 
 .paper-type-cell {
