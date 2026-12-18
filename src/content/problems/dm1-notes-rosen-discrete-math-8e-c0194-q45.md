@@ -3,7 +3,7 @@ id: "dm1-notes-rosen-discrete-math-8e-c0194-q45"
 course: "dm1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "textbook"
 assessment_title: "Rosen, Discrete Mathematics and Its Applications, 8th ed. (pp. 194-218)"
 paper_slug: "dm1-notes-rosen-discrete-math-8e-c0194"
 question_number: 45

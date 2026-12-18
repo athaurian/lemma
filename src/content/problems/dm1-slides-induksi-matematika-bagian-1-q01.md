@@ -3,7 +3,7 @@ id: dm1-slides-induksi-matematika-bagian-1-q01
 course: dm1
 academic_year: Unknown
 term: Unknown
-assessment_type: other
+assessment_type: slides
 assessment_title: Induksi Matematika (Bagian 1) - Slide Discrete Mathematics 1
 paper_slug: dm1-slides-induksi-matematika-bagian-1
 question_number: 1

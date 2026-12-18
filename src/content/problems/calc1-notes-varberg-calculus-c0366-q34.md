@@ -3,7 +3,7 @@ id: "calc1-notes-varberg-calculus-c0366-q34"
 course: "calc1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "textbook"
 assessment_title: "Varberg, Calculus Early Transcendentals - Chapter 6 Applications of the Integral - Problem Set 6.6 - Moments and Center of Mass"
 paper_slug: "calc1-notes-varberg-calculus-c0366"
 question_number: 34

@@ -3,7 +3,7 @@ id: calc1-notes-varberg-calculus-c0378-q045
 course: calc1
 academic_year: Unknown
 term: Unknown
-assessment_type: other
+assessment_type: textbook
 assessment_title: 'Calculus Early Transcendentals (Varberg): Problem Set 7.1'
 paper_slug: calc1-notes-varberg-calculus-c0378-7-1
 question_number: 45

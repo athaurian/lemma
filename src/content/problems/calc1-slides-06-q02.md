@@ -3,7 +3,7 @@ id: "calc1-slides-06-q02"
 course: "calc1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "slides"
 assessment_title: "Slides Calculus 1 - Teknik Pengintegralan"
 paper_slug: "calc1-slides-06-teknik-pengintegralan"
 question_number: 2

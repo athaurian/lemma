@@ -3,7 +3,7 @@ id: "calc1-slides-08-aplikasi-integral-q08"
 course: "calc1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "slides"
 assessment_title: "Contoh Volume Benda Pejal Lain"
 paper_slug: "calc1-slides-08-aplikasi-integral"
 question_number: 8

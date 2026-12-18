@@ -3,7 +3,7 @@ id: "calc1-notes-varberg-calculus-c0318-q132"
 course: "calc1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "textbook"
 assessment_title: "Calculus Early Transcendentals 6 - Review & Preview Problems"
 paper_slug: "varberg-calculus-6-review-preview"
 question_number: 10

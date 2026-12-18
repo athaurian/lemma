@@ -3,7 +3,7 @@ id: "dm1-notes-mcs-mit-c0264-q016"
 course: "dm1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "textbook"
 assessment_title: "MIT Mathematics for Computer Science (2018) - Chapter 7: Recursive Data Types"
 paper_slug: "mcs-2018-ch7"
 question_number: 16

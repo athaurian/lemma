@@ -3,7 +3,7 @@ id: "dm1-slides-fungsi-q08"
 course: "dm1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "slides"
 assessment_title: "Slides Discrete Mathematics 1 - Fungsi"
 paper_slug: "dm1-slides-fungsi"
 question_number: 8

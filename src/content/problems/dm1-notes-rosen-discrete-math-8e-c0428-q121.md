@@ -3,7 +3,7 @@ id: "dm1-notes-rosen-discrete-math-8e-c0428-q121"
 course: "dm1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "textbook"
 assessment_title: "Rosen, Discrete Mathematics and Its Applications, 8th ed. - Section 6.2 - The Pigeonhole Principle"
 paper_slug: "dm1-notes-rosen-discrete-math-8e-c0428"
 question_number: 43

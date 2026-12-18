@@ -3,7 +3,7 @@ id: "dm1-notes-mcs-mit-c0713-q51"
 course: "dm1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "textbook"
 assessment_title: "MCS, Mathematics for Computer Science (2018) - Chapter 15 Cardinality Rules Problem Set"
 paper_slug: "mcs-mit-ch15"
 question_number: 75

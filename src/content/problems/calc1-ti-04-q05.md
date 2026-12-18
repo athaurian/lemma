@@ -3,7 +3,7 @@ id: "calc1-ti-04-q05"
 course: "calc1"
 academic_year: "2026/2027"
 term: "Odd"
-assessment_type: "other"
+assessment_type: "worksheet"
 assessment_title: "Tugas Individu 4 Kalkulus 1"
 paper_slug: "calc1-ti-04"
 question_number: 5

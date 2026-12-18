@@ -3,7 +3,7 @@ id: "dm1-slides-1-aturandasarberhitung-rev2-q07"
 course: "dm1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "slides"
 assessment_title: "Analisis Kombinatorik 1: Aturan Dasar Berhitung (Slides, Discrete Mathematics 1)"
 paper_slug: "dm1-slides-1-aturandasarberhitung-rev2"
 question_number: 7

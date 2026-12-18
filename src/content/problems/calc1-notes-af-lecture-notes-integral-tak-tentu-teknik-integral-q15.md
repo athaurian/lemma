@@ -3,7 +3,7 @@ id: "calc1-notes-af-lecture-notes-integral-tak-tentu-teknik-integral-q15"
 course: "calc1"
 academic_year: "2026/2027"
 term: "Odd"
-assessment_type: "other"
+assessment_type: "notes"
 assessment_title: "Notes Calculus 1 - af_lecture_notes_integral_tak_tentu_teknik_integral"
 paper_slug: "calc1-notes-af-lecture-notes-integral-tak-tentu-teknik-integral"
 question_number: 15

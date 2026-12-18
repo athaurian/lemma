@@ -3,7 +3,7 @@ id: calc1-notes-varberg-calculus-c0329-q76
 course: calc1
 academic_year: Unknown
 term: Unknown
-assessment_type: other
+assessment_type: textbook
 assessment_title: 'Varberg, Calculus Early Transcendentals - Chapter 6 Applications of the Integral - Problem Set 6.3 - Volumes of Solids of Revolution: Shells'
 paper_slug: calc1-notes-varberg-calculus-c0329
 question_number: 6

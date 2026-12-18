@@ -3,7 +3,7 @@ id: "calc1-notes-varberg-calculus-c0431-q161"
 course: "calc1"
 academic_year: "Unknown"
 term: "Unknown"
-assessment_type: "other"
+assessment_type: "textbook"
 assessment_title: "Varberg, Purcell, Rigdon, Calculus Early Transcendentals (Chapter 8)"
 paper_slug: "varberg-calculus-ch08"
 question_number: 161

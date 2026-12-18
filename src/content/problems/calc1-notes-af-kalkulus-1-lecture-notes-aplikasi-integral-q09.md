@@ -3,7 +3,7 @@ id: "calc1-notes-af-kalkulus-1-lecture-notes-aplikasi-integral-q09"
 course: "calc1"
 academic_year: "2026/2027"
 term: "Odd"
-assessment_type: "other"
+assessment_type: "notes"
 assessment_title: "Notes Calculus 1 - Aplikasi Integral"
 paper_slug: "calc1-notes-af-kalkulus-1-aplikasi-integral"
 question_number: 9

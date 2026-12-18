@@ -3,7 +3,7 @@ id: calc1-notes-varberg-calculus-c0399-q203
 course: calc1
 academic_year: Unknown
 term: Unknown
-assessment_type: other
+assessment_type: textbook
 assessment_title: 'Calculus Early Transcendentals (Varberg): Chapter 7 Review: Concepts Test'
 paper_slug: calc1-notes-varberg-calculus-c0399-7-9-concepts
 question_number: 8
