@@ -1,0 +1,39 @@
+---
+id: "dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594-q223"
+course: "dm2"
+academic_year: "Unknown"
+term: "Unknown"
+assessment_type: "textbook"
+assessment_title: "Rosen, Discrete Mathematics and Its Applications, 7th International Edition - Section 9.5 Equivalence Relations - Exercises"
+paper_slug: "dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594"
+question_number: 223
+question_label: "Exercise 61"
+points: null
+language: "en"
+topics:
+  - "relations"
+  - "advanced-counting"
+difficulty: 1
+question_format: "open"
+verification: "self-derived"
+source_files:
+  - "npc-guide/semester-2/MD2/(Materi-Jadwal)/MATDIS2 - Kenneth H. Rosen. Discrete Mathematics and Its Applications, 7th International Edition, McGraw-Hill, 2007.pdf (PDF p. 639 / book p. 618)"
+rubric_files: []
+has_diagram: false
+has_illegible: false
+---
+## Problem
+
+Determine the number of different equivalence relations on a set with three elements by listing them.
+
+## Hint
+
+Equivalence relations correspond to partitions, so list the partitions of a 3-element set.
+
+## Solution
+
+Let the set be $\{1, 2, 3\}$. The equivalence relations correspond to the partitions:
+
+$\{1, 2, 3\}$, $\{1, 2\}\{3\}$, $\{1, 3\}\{2\}$, $\{2, 3\}\{1\}$, $\{1\}\{2\}\{3\}$.
+
+There are $5$ of them, so $p(3) = 5$.

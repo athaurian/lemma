@@ -1,0 +1,38 @@
+---
+id: "dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594-q191"
+course: "dm2"
+academic_year: "Unknown"
+term: "Unknown"
+assessment_type: "textbook"
+assessment_title: "Rosen, Discrete Mathematics and Its Applications, 7th International Edition - Section 9.5 Equivalence Relations - Exercises"
+paper_slug: "dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594"
+question_number: 191
+question_label: "Exercise 29"
+points: null
+language: "en"
+topics:
+  - "relations"
+difficulty: 1
+question_format: "open"
+verification: "self-derived"
+source_files:
+  - "npc-guide/semester-2/MD2/(Materi-Jadwal)/MATDIS2 - Kenneth H. Rosen. Discrete Mathematics and Its Applications, 7th International Edition, McGraw-Hill, 2007.pdf (PDF p. 637 / book p. 616)"
+references:
+  - kind: problem
+    label: "Exercise 25"
+    id: "dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594-q187"
+rubric_files: []
+has_diagram: false
+has_illegible: false
+---
+## Problem
+
+What is the equivalence class of the bit string 011 for the equivalence relation in Exercise 25?
+
+## Hint
+
+Count the 1s in 011.
+
+## Solution
+
+The string 011 contains two 1s, so its class is the set of all bit strings containing exactly two 1s, such as 110, 101, 0110, and 000110.
