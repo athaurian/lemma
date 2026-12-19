@@ -4,7 +4,7 @@
 // one definition.
 import { z } from "zod";
 
-export const COURSES = ["calc1", "dm1"];
+export const COURSES = ["calc1", "dm1", "alin", "calc2", "dm2"];
 export const TERMS = ["Odd", "Even", "Short", "Unknown"];
 export const ASSESSMENT_TYPES = [
   "uas",

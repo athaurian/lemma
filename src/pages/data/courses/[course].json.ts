@@ -1,8 +1,9 @@
 import type { APIRoute } from "astro";
+import { COURSE_IDS } from "../../../lib/courses";
 import { buildCourseIndex, type Course, getProblems } from "../../../lib/problems";
 
 export function getStaticPaths() {
-  return [{ params: { course: "calc1" } }, { params: { course: "dm1" } }];
+  return COURSE_IDS.map((course) => ({ params: { course } }));
 }
 
 export const GET: APIRoute = async ({ params }) => {

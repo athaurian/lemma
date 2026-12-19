@@ -1,10 +1,29 @@
 # Product & Content Requirements: Lemma
 
+Status: approved
+Date: 2026-12-18
+Owners: user, agent
+Related ADRs: 0001, 0002, 0003, 0004
+
+## Note on structure
+
+This requirements document keeps its numbered section layout instead of the `## Scope` through `## Test plan` headings in the record convention. The numbered sections answer the same questions. Section 1 states the scope, section 2 states the non-negotiable set, section 3 states the content policy, and section 4 states the interfaces and the behavior.
+
 ## 1. Product Goal & Scope
 
-Lemma is a static, offline-capable, strictly black-and-white, LaTeX-typeset archive browser for **Calculus 1** (`calc1`) and **Discrete Mathematics 1** (`dm1`) built with **Astro + KaTeX**.
+Lemma is a static, offline-capable, strictly black-and-white, LaTeX-typeset archive browser for the five courses in the table below. It is built with **Astro + KaTeX**.
 
-- **Content scope:** Post-midterm material only, covering finals (UAS), post-midterm quizzes, worksheets, assignments, lecture slides/notes exercises, and scoped textbook exercise sets as defined in `pipeline/scope.md`. Pre-midterm assessments (including UTS) are out of scope.
+| Course | Id | Scope |
+| --- | --- | --- |
+| Calculus 1 | `calc1` | Post-midterm weeks of the tracked semester |
+| Discrete Mathematics 1 | `dm1` | Post-midterm weeks of the tracked semester |
+| Linear Algebra | `alin` | Full semester |
+| Calculus 2 | `calc2` | Full semester |
+| Discrete Mathematics 2 | `dm2` | Full semester |
+
+- **Course registry:** `src/lib/courses.ts` defines the course ids, names, and listing order. `pipeline/scope.md` defines the topics, sources, and boundaries per course.
+- **Scope for `calc1` and `dm1`:** Post-midterm material only, drawn from the post-midterm weeks of the tracked semester across every source kind in the problem definition table of `pipeline/scope.md`.
+- **Scope for `alin`, `calc2`, and `dm2`:** Every week from week 1 through the final exam. The archive contains material from earlier offerings, and no live teaching plan exists yet.
 - **Browsing modes:** Users must be able to browse **By Paper** (reconstructing each assessment or source unit in original order) and **By Topic -> Difficulty**.
 - **Language policy:** The interface and all newly authored text are in English. Problem statements and official rubrics remain verbatim in their original language (Indonesian or English).
 
@@ -61,7 +80,7 @@ The site should look and feel like a freshly typeset LaTeX article printed on cr
 
 1. **Top Academic Header (minimalist, single bar + hairline rule):**
 
-   - Course switcher: **Calculus 1** | **Discrete Mathematics 1**
+   - Course switcher: a disclosure menu that shows the active course and opens the course list, grouped by semester. The menu lists every course from `src/lib/courses.ts`, so a later semester adds one group.
 
    - Primary mode tabs: **By Paper** | **By Topic**
 
@@ -99,7 +118,7 @@ The site should look and feel like a freshly typeset LaTeX article printed on cr
 
 4. **Topic Roadmaps (`/<course>/roadmap/<topic>`):**
 
-   - One study page per post-midterm topic slug (4 for Calculus 1 and 6 for Discrete Mathematics 1), linked from the Topics index, the home course cards, and the previous and next topic in syllabus order.
+   - One study page per post-midterm topic slug, linked from the Topics index, the home course cards, and the previous and next topic in syllabus order. `calc1` carries 4 roadmaps and `dm1` carries 6, and the three semester 2 courses carry none yet.
 
    - Each roadmap states the verbatim syllabus outcome, prerequisite topics (linked where a roadmap exists), the in-scope textbook sections, archive coverage with a difficulty split and final exam appearances computed at build time, an ordered technique checklist, and common pitfalls. Checklist items render with KaTeX.
 

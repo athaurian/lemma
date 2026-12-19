@@ -1,5 +1,7 @@
 ---
-import { COURSE_NAMES, type Course } from '../lib/problems';
+import { ChevronDown } from '@lucide/astro';
+import { COURSE_NAMES, coursesBySemester } from '../lib/courses';
+import type { Course } from '../lib/problems';
 
 export type CourseView = 'questions' | 'papers' | 'topics';
 
@@ -9,7 +11,7 @@ interface Props {
 }
 const { course, active } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const courses: Course[] = ['calc1', 'dm1'];
+const groups = coursesBySemester();
 const views: { key: CourseView; label: string; href: string }[] = [
   { key: 'questions', label: 'Questions', href: `${base}/${course}` },
   { key: 'papers', label: 'Papers', href: `${base}/${course}/papers` },
@@ -19,15 +21,30 @@ const views: { key: CourseView; label: string; href: string }[] = [
 
 <nav class="course-views" aria-label={`${COURSE_NAMES[course]} views`}>
   <div class="views-inner">
-    <div class="course-switch" role="group" aria-label="Course">
-      {courses.map((item) => (
-        <a
-          href={`${base}/${item}`}
-          class:list={['course-link', { active: item === course }]}
-          aria-current={item === course ? 'page' : undefined}
-        >{COURSE_NAMES[item]}</a>
-      ))}
-    </div>
+    {/* The switcher lists every course and grows with each semester, so a
+        disclosure menu replaces the pairwise links. The summary names the
+        active course, and the panel groups the rest by semester. Native
+        summary toggling keeps it usable without client script. */}
+    <details class="course-menu">
+      <summary class="course-link course-menu-summary">
+        <span>{COURSE_NAMES[course]}</span>
+        <ChevronDown class="icon" aria-hidden="true" />
+      </summary>
+      <div class="course-menu-panel">
+        {groups.map((group) => (
+          <div class="course-menu-group">
+            <p class="course-menu-heading">Semester {group.semester}</p>
+            {group.courses.map((item) => (
+              <a
+                href={`${base}/${item}`}
+                class:list={['course-menu-item', { active: item === course }]}
+                aria-current={item === course ? 'page' : undefined}
+              >{COURSE_NAMES[item]}</a>
+            ))}
+          </div>
+        ))}
+      </div>
+    </details>
     <span class="views-divider" aria-hidden="true"></span>
     {views.map((view) => (
       <a
