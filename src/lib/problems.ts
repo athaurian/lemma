@@ -270,6 +270,38 @@ function keepPunctuationWithMath() {
   };
 }
 
+// Inline KaTeX is one unbreakable box, so a long expression pushes the
+// column wide instead of wrapping. Mark math whose TeX source is long enough
+// to overflow, and let the stylesheet scroll just that box.
+const WIDE_MATH_TEX = 80;
+
+function texSourceOf(node: HastNode): string {
+  let tex = "";
+  const find = (n: HastNode) => {
+    if (n.type === "element" && n.tagName === "annotation") tex = textOf(n);
+    for (const child of n.children ?? []) find(child);
+  };
+  find(node);
+  return tex;
+}
+
+function markWideMath() {
+  return (tree: HastRoot) => {
+    const walk = (node: HastNode, inDisplay: boolean) => {
+      const className = node.properties?.className;
+      const display = inDisplay || (Array.isArray(className) && className.includes("katex-display"));
+      for (const child of node.children ?? []) {
+        const classes = child.properties?.className;
+        if (!display && isInlineMath(child) && texSourceOf(child).length > WIDE_MATH_TEX && Array.isArray(classes)) {
+          classes.push("math-wide");
+        }
+        walk(child, display);
+      }
+    };
+    walk(tree, false);
+  };
+}
+
 // Section prefixes such as "Lemma 7.2.3." or "**Proof.**" lead a paragraph.
 // Wrap them in a styled span without changing the text, so statements stay
 // verbatim and variants share one kind class.
@@ -365,6 +397,7 @@ function createProcessor(options: { unwrapQuestionNumber?: boolean; prefixes?: b
   return pipeline
     .use(rehypeKatex, { throwOnError: true, strict: "error" } as const)
     .use(keepPunctuationWithMath)
+    .use(markWideMath)
     .use(rehypeStringify);
 }
 

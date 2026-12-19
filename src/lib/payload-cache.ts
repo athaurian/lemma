@@ -10,7 +10,7 @@ import type { Problem } from "./problems";
 declare const process: { env: Record<string, string | undefined> };
 
 // Bump when the rendering pipeline changes in a way the source hash misses.
-const CACHE_VERSION = "1";
+const CACHE_VERSION = "2";
 const CACHE_DIR = ".cache/payloads";
 
 export interface CachedPayloads {
