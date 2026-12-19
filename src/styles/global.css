@@ -1076,6 +1076,17 @@ hr {
   white-space: nowrap;
 }
 
+/* Inline KaTeX is one unbreakable box. Math long enough to overflow the
+   column scrolls inside its own box instead of widening the page. */
+.katex.math-wide {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  scrollbar-width: thin;
+}
+
 /* KaTeX sizes itself at 1.21em and depends on its own 1.2 line-height.
    Keep a slight reduction (about 0.94 of KaTeX's default) while preserving
    the internal line box metrics. */
