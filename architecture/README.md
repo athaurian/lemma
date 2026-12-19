@@ -11,7 +11,7 @@ Internal engineering record for the Lemma math archive. Product requirements and
 | `references/` | active | External material and evaluation notes, indexed by `references/README.md` |
 | `history/` | empty | Superseded documents, none yet |
 | `backlog.md` | active | Deferred work with the reason it is deferred and the revisit condition |
-| `handoffs/` | active | Session continuity ledgers, `handoffs/2026-12-17-navigation-consolidation.md`, `handoffs/2026-12-17-ui-polish.md`, `handoffs/2026-12-17-url-normalization.md`, `handoffs/2026-12-17-illegible-repair-pass.md`, `handoffs/2026-12-17-performance-pass.md`, and `handoffs/2026-12-17-quote-normalization.md`, `handoffs/2026-12-18-build-caching.md`, `handoffs/2026-12-18-diagram-fallbacks.md`, and `handoffs/2026-12-18-course-expansion.md` |
+| `handoffs/` | active | Session continuity ledgers, `handoffs/2026-12-17-navigation-consolidation.md`, `handoffs/2026-12-17-ui-polish.md`, `handoffs/2026-12-17-url-normalization.md`, `handoffs/2026-12-17-illegible-repair-pass.md`, `handoffs/2026-12-17-performance-pass.md`, and `handoffs/2026-12-17-quote-normalization.md`, `handoffs/2026-12-18-build-caching.md`, `handoffs/2026-12-18-diagram-fallbacks.md`, `handoffs/2026-12-18-course-expansion.md`, and `handoffs/2026-12-19-semester2-extraction.md` |
 
 ## Reading order
 
@@ -21,4 +21,4 @@ Internal engineering record for the Lemma math archive. Product requirements and
 
 ## Last review
 
-2026-12-18, course expansion to semester 2 recorded in `decisions/0004-course-expansion.md` and `handoffs/2026-12-18-course-expansion.md`.
+2026-12-19, semester 2 extraction phase recorded in `handoffs/2026-12-19-semester2-extraction.md`.
