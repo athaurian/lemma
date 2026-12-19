@@ -1,6 +1,6 @@
 {
-  "version": 1,
-  "source": "calc_01/admin/syllabus.pdf (Silabus Kalkulus 1, Semester Ganjil 2026/2027) and md_01/admin/rencana.pdf (CSGE601010 rencana pembelajaran)",
+  "version": 2,
+  "source": "calc_01/admin/syllabus.pdf (Silabus Kalkulus 1, Semester Ganjil 2026/2027), md_01/admin/rencana.pdf (CSGE601010 rencana pembelajaran), npc-guide/semester-2/Alin/(Materi-Jadwal)/BRP ALIN Genap 20252026_UPDATED.pdf (CSGE602012 CPMK) and BRP Singkat Kelas B.pdf (weekly plan), npc-guide/semester-2/Kalku2/(Materi-Jadwal)/Silabus Kalkulus 2.pdf (CSCM601213, Semester Genap 2025/2026), and npc-guide/semester-2/MD2/(Materi-Jadwal)/BRP MD2 2-25-26.docx.pdf (Matematika Diskrit 2)",
   "courses": {
     "calc1": {
       "title": "Calculus 1",
@@ -117,6 +117,135 @@
           "title": "Permutations and Combinations",
           "order": 10,
           "aliases": ["permutasi", "permutations", "kombinasi", "combinations", "koefisien binomial", "binomial coefficient", "segitiga pascal", "pascal triangle", "teorema binomial", "binomial theorem", "permutasi dengan pengulangan", "combinations with repetition", "multiset"]
+        }
+      ]
+    },
+    "alin": {
+      "title": "Linear Algebra",
+      "topics": [
+        {
+          "slug": "linear-systems",
+          "title": "Linear Systems",
+          "order": 1,
+          "aliases": ["sistem persamaan linear", "spl", "linear system", "persamaan linear", "linear equation", "konsistensi", "consistency", "eliminasi-substitusi", "elimination", "metode geometris", "geometric method", "gauss-jordan", "eliminasi gauss", "bentuk eselon", "row echelon", "eselon baris tereduksi", "reduced row echelon", "spl istimewa", "special system"]
+        },
+        {
+          "slug": "matrix-algebra",
+          "title": "Matrix Algebra",
+          "order": 2,
+          "aliases": ["aljabar matriks", "matrix algebra", "operasi matriks", "matrix operations", "penjumlahan matriks", "matrix addition", "perkalian skalar", "scalar multiplication", "perkalian matriks", "matrix multiplication", "matriks transpone", "transpose", "inverse matriks", "matrix inverse", "matriks invers", "operasi baris elementer", "elementary row operations", "sifat operasi matriks"]
+        },
+        {
+          "slug": "determinants",
+          "title": "Determinants",
+          "order": 3,
+          "aliases": ["determinan", "determinant", "sarrus", "aturan sarrus", "kofaktor", "cofactor", "ekspansi kofaktor", "cofactor expansion", "minor", "adjoint", "aturan cramer", "cramer's rule", "cramer", "invers dan determinan"]
+        },
+        {
+          "slug": "vectors-in-plane-and-space",
+          "title": "Vectors in Plane and Space",
+          "order": 4,
+          "aliases": ["vektor", "vectors", "aljabar vektor", "vector algebra", "vektor pada bidang", "vector in the plane", "vektor pada ruang", "vector in space", "hasil kali titik", "dot product", "hasil kali silang", "cross product", "panjang vektor", "vector norm", "vektor satuan", "unit vector", "jarak antara dua vektor", "sudut antara dua vektor", "proyeksi ortogonal vektor", "persamaan garis bidang", "line in space", "bidang di ruang", "plane in space", "persamaan garis", "persamaan bidang"]
+        },
+        {
+          "slug": "vector-spaces",
+          "title": "Vector Spaces",
+          "order": 5,
+          "aliases": ["ruang vektor", "vector space", "ruang vektor umum", "general vector space", "subruang", "subspace", "himpunan perentang", "spanning set", "dependensi linear", "linear dependence", "independensi linear", "linear independence", "basis", "dimensi", "dimension", "ruang baris", "row space", "ruang kolom", "column space", "ruang null", "null space", "rank", "nulitas", "nullity", "teorema konsistensi", "consistency theorem"]
+        },
+        {
+          "slug": "inner-product-spaces",
+          "title": "Inner Product Spaces",
+          "order": 6,
+          "aliases": ["ruang hasil kali dalam", "inner product space", "hasil kali dalam", "inner product", "fungsi hasil kali dalam", "panjang dan jarak", "length and distance", "sudut antara vektor", "angle between vectors", "ortogonalitas", "orthogonality", "vektor ortogonal", "orthogonal vector", "komplemen ortogonal", "orthogonal complement", "himpunan ortogonal", "ortogonalisasi gram-schmidt", "gram-schmidt", "matriks ortogonal", "orthogonal matrix", "kuadrat terkecil", "least squares", "least square solution", "curve fitting", "data fitting", "persamaan normal", "normal equations"]
+        },
+        {
+          "slug": "eigenvalues-and-eigenvectors",
+          "title": "Eigenvalues and Eigenvectors",
+          "order": 7,
+          "aliases": ["nilai eigen", "eigenvalue", "vektor eigen", "eigenvector", "ruang eigen", "eigenspace", "persamaan karakteristik", "characteristic equation", "determinan karakteristik", "similaritas", "similarity", "matriks serupa", "diagonalisasi", "diagonalization", "matriks diagonalizable", "basis eigen", "eigenbasis", "sifat invariant similaritas"]
+        },
+        {
+          "slug": "linear-transformations",
+          "title": "Linear Transformations",
+          "order": 8,
+          "aliases": ["transformasi linear", "linear transformation", "matriks standar", "standard matrix", "operator linear", "linear operator", "isomorfisma", "isomorphism", "komposisi transformasi", "composition of transformations", "invers transformasi", "range transformasi", "kernel transformasi", "rank dan nulitas transformasi", "determinan transformasi", "nilai eigen operator linear", "transformasi di ruang euclid"]
+        }
+      ]
+    },
+    "calc2": {
+      "title": "Calculus 2",
+      "topics": [
+        {
+          "slug": "derivative-and-integral-review",
+          "title": "Derivative and Integral Review",
+          "order": 1,
+          "aliases": ["review turunan", "differential review", "review integral", "integral review", "aturan turunan", "differentiation rules", "turunan tingkat tinggi", "higher-order derivative", "turunan implisit", "implicit differentiation", "diferensial", "differential", "mean value theorem", "teorema nilai rata-rata", "teknik integral", "integration techniques", "substitusi", "substitution", "integral parsial", "integration by parts", "sifat-sifat integral"]
+        },
+        {
+          "slug": "indeterminate-forms-and-improper-integrals",
+          "title": "Indeterminate Forms and Improper Integrals",
+          "order": 2,
+          "aliases": ["bentuk tak tentu", "indeterminate form", "integral tak wajar", "improper integral", "integran tak hingga", "infinite integrand", "limit tak hingga pengintegralan", "l'hopital", "l'hôpital", "kaidah l'hopital", "aturan l'hopital", "bentuk 0/0", "bentuk infinity/infinity", "integral tak wajar tak terhingga"]
+        },
+        {
+          "slug": "sequences-and-series",
+          "title": "Sequences and Series",
+          "order": 3,
+          "aliases": ["barisan", "sequence", "barisan tak hingga", "infinite sequence", "deret", "series", "deret tak hingga", "infinite series", "konvergensi", "convergence", "divergensi", "divergence", "deret positif", "positive series", "uji integral", "integral test", "uji perbandingan", "comparison test", "uji hasil bagi", "ratio test", "uji akar", "root test", "deret berpangkat", "power series", "jangkauan konvergensi", "radius of convergence", "deret taylor", "taylor series", "deret maclaurin", "maclaurin series", "aproksimasi taylor", "taylor approximation"]
+        },
+        {
+          "slug": "conic-sections",
+          "title": "Conic Sections",
+          "order": 4,
+          "aliases": ["irisan kerucut", "conic sections", "parabola", "elips", "ellipse", "hiperbola", "hyperbola", "titik fokus", "focus", "direktriks", "directrix", "eksentrisitas", "eccentricity", "translasi sumbu", "translation of axes", "rotasi sumbu", "rotation of axes", "irisian kerucut"]
+        },
+        {
+          "slug": "parametric-and-polar-curves",
+          "title": "Parametric and Polar Curves",
+          "order": 5,
+          "aliases": ["kurva parametrik", "parametric curve", "pernyataan parametrik kurva", "plane curve", "persamaan parametrik", "parametric equations", "koordinat polar", "polar coordinates", "sistem koordinat polar", "polar coordinate system", "persamaan polar", "polar equation", "grafik persamaan polar", "polar graph", "kalkulus pada koordinat polar", "calculus in polar coordinates", "turunan kurva polar", "integral polar", "luas daerah polar", "polar area", "panjang kurva polar", "arc length", "kartesius ke polar", "polar ke kartesius", "ros khatulistiwa", "rose curve", "lemniscate", "kardioid"]
+        },
+        {
+          "slug": "multivariable-functions",
+          "title": "Functions of Several Variables",
+          "order": 6,
+          "aliases": ["fungsi peubah banyak", "functions of several variables", "fungsi dua variabel", "function of two variables", "fungsi multivariable", "multivariable function", "kurva level", "level curve", "permukaan level", "level surface", "limit fungsi multivariable", "limit and continuity", "kekontinuan", "continuity", "turunan parsial", "partial derivative", "diferensiabilitas", "differentiability", "turunan tingkat tinggi", "higher-order partial derivative", "turunan berarah", "directional derivative", "gradien", "gradient", "aturan rantai", "chain rule", "bidang singgung", "tangent plane", "diferensial total", "total differential", "keoptimuman", "optimization", "titik kritis", "critical point", "maksimum minimum", "maximum minimum", "pengali lagrange", "lagrange multiplier", "metode pengali lagrange"]
+        },
+        {
+          "slug": "multiple-integrals",
+          "title": "Multiple Integrals",
+          "order": 7,
+          "aliases": ["integral lipat", "multiple integrals", "integral ganda", "double integral", "integral lipat dua", "integral berulang", "iterated integral", "integral lipat pada koordinat polar", "double integral in polar coordinates", "aplikasi integral lipat dua", "volume benda padat", "solid volume", "daerah permukaan", "surface area", "integral lipat tiga", "triple integral", "koordinat silindris", "cylindrical coordinates", "koordinat sferis", "spherical coordinates", "perubahan variabel", "change of variables", "transformasi jacobi", "jacobian"]
+        }
+      ]
+    },
+    "dm2": {
+      "title": "Discrete Mathematics 2",
+      "topics": [
+        {
+          "slug": "number-theory",
+          "title": "Number Theory",
+          "order": 1,
+          "aliases": ["teori bilangan", "number theory", "keterbagian", "divisibility", "bilangan bulat", "integers", "aritmetika modular", "modular arithmetic", "representasi bilangan bulat", "integer representations", "pemangkatan modular", "modular exponentiation", "bilangan prima", "primes", "fpb", "gcd", "greatest common divisor", "kpk", "lcm", "least common multiple", "algoritma euclid", "euclidean algorithm", "kongruensi linear", "linear congruences", "sistem kongruensi", "kriptografi", "cryptography", "teorema sisa cina", "chinese remainder theorem", "uji keprimaan", "primality test"]
+        },
+        {
+          "slug": "advanced-counting",
+          "title": "Advanced Counting Techniques",
+          "order": 2,
+          "aliases": ["teknik berhitung lanjut", "advanced counting techniques", "relasi rekurensi", "recurrence relation", "pemodelan rekurensi", "modeling with recurrence relations", "rekurensi linear", "linear recurrence", "penyelesaian rekurensi", "solving recurrences", "fungsi pembangkit", "generating function", "fungsi pembangkit biasa", "ordinary generating function", "koefisien fungsi pembangkit", "pemecahan rekurensi dengan fungsi pembangkit"]
+        },
+        {
+          "slug": "relations",
+          "title": "Relations",
+          "order": 3,
+          "aliases": ["relasi", "relations", "relasi biner", "binary relation", "relasi n-ari", "n-ary relation", "relasi dan aplikasinya", "representasi relasi", "representing relations", "matriks relasi", "relation matrix", "graf berarah", "directed graph", "properti relasi", "properties of relations", "reflektif", "reflexive", "simetris", "symmetric", "antisimetris", "antisymmetric", "transitif", "transitive", "penutup relasi", "closure of relations", "penutup transitif", "transitive closure", "algoritma warshall", "warshall's algorithm", "relasi ekivalen", "equivalence relations", "kelas ekivalen", "equivalence class", "partisi", "relasi terurut", "partial order", "poset", "pemesanan total", "total order", "diagram hasse", "hasse diagram", "elemen maksimal minimal"]
+        },
+        {
+          "slug": "graphs",
+          "title": "Graphs",
+          "order": 4,
+          "aliases": ["graf", "graphs", "teori graf", "graph theory", "model graf", "graph models", "graf tak berarah", "undirected graph", "terminologi graf", "graph terminology", "simpul", "vertex", "sisi", "edge", "derajat simpul", "degree of a vertex", "teorema jabat tangan", "handshaking theorem", "graf istimewa", "special types of graphs", "graf lengkap", "complete graph", "graf siklik", "cycle graph", "graf roda", "wheel graph", "bipartit", "bipartite", "representasi graf", "representing graphs", "matriks ketetanggaan", "adjacency matrix", "daftar ketetanggaan", "adjacency list", "isomorfisme graf", "graph isomorphism", "invarian isomorfisme", "keterhubungan", "connectivity", "lintasan", "path", "sirkuit", "circuit", "lintasan euler", "euler path", "sirkuit euler", "euler circuit", "lintasan hamilton", "hamilton path", "sirkuit hamilton", "hamilton circuit", "teorem dirac dan ore", "pencocokan", "matching", "pencocokan maksimum", "maximum matching", "graf subdivisi", "subgraph", "penyatuan graf", "union of graphs"]
         }
       ]
     }

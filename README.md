@@ -5,7 +5,7 @@
 
 </div>
 
-Hi. This is my math archive for Calculus 1 and Discrete Mathematics 1 past-paper problems, drawn from the SCeLE course archive, the course textbooks, and the MIT *Mathematics for Computer Science* notes. Only post-midterm material is in scope, as defined in `pipeline/scope.md`.
+Hi. This is my math archive for past-paper problems in five university math courses: Calculus 1 and Discrete Mathematics 1 from semester 1, plus Linear Algebra, Calculus 2, and Discrete Mathematics 2 from semester 2. The material is drawn from the SCeLE course archive, the course textbooks, and the MIT _Mathematics for Computer Science_ notes. `pipeline/scope.md` defines what is in scope per course. Calculus 1 and Discrete Mathematics 1 cover post-midterm material, and the three semester 2 courses cover the full semester.
 
 It's built with Astro and KaTeX, renders in strict black and white with locally bundled Latin Modern fonts, and loads no external assets.
 

@@ -6,23 +6,20 @@ import remarkMath from "remark-math";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
+import type { Course } from "./courses";
 import { normalizeDisplayMath } from "./display-math";
 import { normalizeLetteredLists } from "./lettered-lists";
 import { assessmentLabel, TYPE_ORDER } from "./paper-types";
 import { normalizeQuotes, smartQuotes } from "./typographic-quotes";
 
+export type { Course } from "./courses";
+export { COURSE_NAMES, courseName } from "./courses";
 export { assessmentLabel, TYPE_ORDER } from "./paper-types";
 
 // No @types/node in this project. Only the build-time base override is read.
 declare const process: { env: Record<string, string | undefined> };
 
 export type Problem = CollectionEntry<"problems">;
-export type Course = "calc1" | "dm1";
-
-export const COURSE_NAMES: Record<Course, string> = {
-  calc1: "Calculus 1",
-  dm1: "Discrete Mathematics 1",
-};
 
 export function difficultyLabel(d: number): string {
   return d === 1 ? "Routine" : d === 2 ? "Standard" : "Challenging";

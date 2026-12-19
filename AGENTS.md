@@ -1,6 +1,6 @@
 # AGENTS.md
 
-Repository guidance for coding agents working on Lemma, a static archive browser for Calculus 1 and Discrete Mathematics 1 past-paper problems.
+Repository guidance for coding agents working on Lemma, a static archive browser for past-paper problems in five courses. `src/lib/courses.ts` lists the course ids, names, and listing order, and every route and filter derives its course list from it.
 
 ## Repository map
 

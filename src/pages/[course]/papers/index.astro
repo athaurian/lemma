@@ -1,10 +1,11 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import PaperTypeBadge from '../../../components/PaperTypeBadge.astro';
+import { COURSE_IDS } from '../../../lib/courses';
 import { COURSE_NAMES, displayTitle, getProblems, groupPapers, type Course } from '../../../lib/problems';
 
 export function getStaticPaths() {
-  return [{ params: { course: 'calc1' } }, { params: { course: 'dm1' } }];
+  return COURSE_IDS.map((course) => ({ params: { course } }));
 }
 
 const course = Astro.params.course as Course;

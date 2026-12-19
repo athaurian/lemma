@@ -1,4 +1,5 @@
 import { courseOfId } from "../lib/course";
+import { courseName } from "../lib/courses";
 import { assessmentLabel, PAPER_TYPES, TYPE_ORDER } from "../lib/paper-types";
 import { fetchJson, prefetchJson, whenIdle } from "../lib/prefetch";
 import type { Course, CourseIndexEntry, ProblemSummaryPayload } from "../lib/problems";
@@ -245,6 +246,12 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     updateMatchLine();
     if (!state.filtered.length) {
       updateControls();
+      // A course with no extracted problems reads differently from a filtered
+      // subset, so the reset button appears only when filters can change.
+      if (!state.all.length) {
+        stage.innerHTML = `<div class="empty-state"><p>No problems have been transcribed yet for this course.</p></div>`;
+        return;
+      }
       stage.innerHTML = `<div class="empty-state empty-state-row"><div class="empty-state-text"><p>No questions match these filters.</p><button type="button" data-action="reset-filters">Reset filters</button></div></div>`;
       return;
     }
@@ -507,13 +514,12 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
 
   function studyPrompt(detail: ProblemSummaryPayload): string {
     const topics = detail.topics.map((slug) => state.topicTitles.get(slug) ?? slug);
-    const courseName = detail.course === "calc1" ? "Calculus 1" : "Discrete Mathematics 1";
     const language = languageLabel(detail.language).toLowerCase();
     const lines = [
       "You are my study tutor for a university mathematics problem. Work through it with me interactively instead of handing me the solution.",
       "",
       "## Context",
-      `- Course: ${courseName}`,
+      `- Course: ${courseName(detail.course)}`,
       `- Paper: ${detail.paper.title}`,
       `- Question: ${detail.label}`,
       `- Topics: ${topics.join(", ")}`,
@@ -684,11 +690,11 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     const hasRubric = detail.rubric.trim().length > 0;
     const attention =
       detail.hasIllegible || detail.rubricTypoSuspected || detail.verification === "self-derived";
-    const courseName = detail.course === "calc1" ? "Calculus 1" : "Discrete Mathematics 1";
+    const courseTitle = courseName(detail.course);
     const topicSlug = detail.topics[0];
     const topicTitle = topicSlug ? (state.topicTitles.get(topicSlug) ?? topicSlug) : "";
     const context = `<p class="question-context">
-        <a class="context-link" href="${BASE}/${escapeAttr(detail.course)}">${courseName}</a>${
+        <a class="context-link" href="${BASE}/${escapeAttr(detail.course)}">${courseTitle}</a>${
           topicSlug
             ? `<span aria-hidden="true"> / </span><a class="context-link" href="${BASE}/${escapeAttr(detail.course)}?topic=${escapeAttr(topicSlug)}">${escapeHtml(topicTitle)}</a>`
             : ""

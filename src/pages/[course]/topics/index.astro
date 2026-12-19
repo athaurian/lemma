@@ -3,10 +3,11 @@ import Base from '../../../layouts/Base.astro';
 import { ArrowRight } from '@lucide/astro';
 import roadmapData from '../../../data/roadmap.json';
 import taxonomy from '../../../../pipeline/taxonomy.json';
+import { COURSE_IDS } from '../../../lib/courses';
 import { COURSE_NAMES, getProblems, type Course } from '../../../lib/problems';
 
 export function getStaticPaths() {
-  return [{ params: { course: 'calc1' } }, { params: { course: 'dm1' } }];
+  return COURSE_IDS.map((course) => ({ params: { course } }));
 }
 
 const course = Astro.params.course as Course;
