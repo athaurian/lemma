@@ -22,7 +22,7 @@ Formula transcription can use the hosted math OCR, which requires `NVIDIA_API_KE
 
 ## Batch state
 
-`dm2` is fully processed: all 81 units are extracted, dispatched, and recorded, with 58 done and 8 needs_review and none pending. The build reports 4,757 problems site-wide with 932 diagram references and no external assets.
+`dm2` is fully processed: all 66 units in the manifest are extracted, dispatched, and recorded, with 58 done and 8 needs_review and none pending. The build reports 4,757 problems site-wide with 932 diagram references and no external assets.
 
 The eight `needs_review` units:
 
@@ -37,15 +37,25 @@ The textbook ranges are mapped from the BRP: Rosen 7e sections 4.1-4.4, 8.1, 8.4
 
 Direct image reading works in this deployment, so render-based transcription is the accepted local method. The hosted math OCR remains an optional cross-check.
 
+## Alin preparation
+
+The alin tree review covered the NPC guide, the IK 22 mirror and the textbook mirror. It settled three questions:
+
+- Quiz units split by year: `unit_key_sem2` appends a year tag for alin quizzes from the file name or nearest directory, so `alin-quiz-01` no longer mixes four different papers, and other courses keep their grouping so completed progress persists.
+- Drive material is indexed as course material: the `alin drive kak sean` dump contributes quizzes, exams, worksheets, slides, and asistensi, while student submissions, notebooks, and grade recaps stay ignored.
+- File classification: markdown link notes and docx-derived notes become notes, a BRP file anywhere in the name becomes syllabus, and the FGD report, the refleksi documents, the textbook copies, and the duplicate quiz files stay ignored.
+
+The tree mixes Ganjil and Genap material, so units record the semester from the file dates, not from the parent directory. Alin has 284 pending units.
 ## Open items
 
-- `alin` classification: the `alin drive kak sean` tree requires a review pass before its batch. Multi-year quiz papers also merge under one quiz number because the token parser ignores the year.
-- `calc2` overlap: settle `duplicate_of` and `also_appeared_in` handling before the calc2 batch, per `backlog.md`.
-- Duplicate metadata: the full dedupe pass has not run. `dedupe_and_audit.py --audit-only` reports 558 duplicate clusters and 1223 secondary entries, and the known `also_appeared_in` defect in `backlog.md` should be settled before the frontmatter is rewritten.
-- Next courses: `calc2` after the dedupe decision, then `alin` after its tree review.
+- `calc2` extraction is the next batch (73 units). `alin` follows its preparation notes above (284 units).
+- Duplicate metadata: `dedupe_and_audit.py` matches across resources only, with raw-text similarity of at least 0.9 on top of the masked 0.82 threshold. The full run reports 111 clusters (from 558) and 222 linked files, and the rule defect is closed.
+- Next courses: `calc2` first, then `alin`.
 
 ## Log
 
 2026-12-19: indexer extended to the five course roots, protocol revised to pdf-tools only, and math OCR blocked by the hosted 503.
 
-2026-12-19: dm2 extraction completed, 81 of 81 units (58 done, 8 needs_review). Textbook page ranges narrowed from the BRP, and the audit regenerated with --audit-only.
+2026-12-19: dm2 extraction completed, all 66 manifest units processed (58 done, 8 needs_review). Textbook page ranges narrowed from the BRP, and the audit regenerated with --audit-only.
+
+2026-12-19: dedupe matching rule fixed and the full pass re-run (111 clusters, 222 linked files). Alin tree review settled quiz splitting, drive indexing and classifications (284 units).
