@@ -14,11 +14,11 @@ The pipeline scripts are untracked working data. The behavior below is recorded 
 
 ## Extraction protocol revision
 
-Subagents read sources through the pdf-tools plugin (`pdf_text`, `pdf_page_layout`, `pdf_search`, `pdf_render`, `pdf_ocr`, `pdf_ocr_region`) inside Code Mode, never through shell Poppler or Tesseract commands. Complicated formulas are cross-checked with hosted math OCR (`pdf_ocr_region` formula mode). When the math OCR is unavailable or disagrees with the other evidence, the subagent marks the uncertain token `[ILLEGIBLE]` and the unit `needs_review` instead of guessing.
+Subagents read sources through the pdf-tools plugin (`pdf_text`, `pdf_page_layout`, `pdf_search`, `pdf_render`, `pdf_ocr`, `pdf_ocr_region`) inside Code Mode, never through shell Poppler or Tesseract commands. Complicated formulas are rendered with `pdf_render` and read directly, since the model accepts image input, then cross-checked against the span dump. Hosted math OCR (`pdf_ocr_region` formula mode) is an optional third opinion when the service is available, not a requirement. When the readings disagree, the subagent marks the uncertain token `[ILLEGIBLE]` and the unit `needs_review` instead of guessing.
 
 ## Hosted math OCR
 
-Formula transcription requires `NVIDIA_API_KEY`. The key is in the user's `~/.config/opencode/secrets.env` and is loaded into the running OpenCode server environment. The hosted service returned `503 content safety screening is temporarily unavailable` on every attempt so far. Formula OCR waits for the service to recover. The key is not stored in `service.json`.
+Formula transcription can use the hosted math OCR, which requires `NVIDIA_API_KEY`. The key is in the user's `~/.config/opencode/secrets.env` and is loaded into the running OpenCode server environment, and it is not stored in `service.json`. The service returned `503 content safety screening is temporarily unavailable` on every attempt so far. Direct image reading covers formula transcription locally, so the hosted service is an optional cross-check and does not block extraction.
 
 ## Batch state
 
@@ -36,7 +36,7 @@ Formula transcription requires `NVIDIA_API_KEY`. The key is in the user's `~/.co
 
 The other 74 units are pending.
 
-Re-check the render-based units once the math OCR works: `dm2-preclass-quiz-02`, `dm2-preclass-quiz-03`, and `dm2-postclass-quiz-01`.
+Direct image reading works in this deployment, so render-based transcription is the accepted local method and the three `needs_review` units do not need a cloud re-check. The hosted math OCR remains an optional cross-check.
 
 ## Open items
 
