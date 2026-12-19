@@ -473,11 +473,9 @@ hr {
 }
 
 .course-menu-heading {
-  margin: var(--space-2) var(--space-3) var(--space-1);
+  margin: var(--space-1) var(--space-3);
   color: var(--muted);
   font-size: 0.72rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 
 .course-menu-item {
@@ -1302,14 +1300,15 @@ hr {
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-2);
-  padding: var(--space-7) 0;
+  /* The page header or stage above already sets the rhythm, so the top
+     padding only adds a small lead-in. */
+  padding: var(--space-2) 0 var(--space-6);
   color: var(--muted);
   font-style: italic;
 }
 
 .empty-state p {
   margin: 0;
-  font-style: normal;
 }
 
 .empty-state button {

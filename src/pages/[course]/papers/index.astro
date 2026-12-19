@@ -18,7 +18,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
   <h1 class="page-title">Papers</h1>
   <p class="page-sub">{papers.length} papers, {problems.length} questions.</p>
 
-  {papers.length === 0 && <p class="empty-state">No papers have been transcribed yet.</p>}
+  {papers.length === 0 && <div class="empty-state"><p>No papers have been transcribed yet for this course.</p></div>}
 
   {papers.length > 0 && (
     <table class="paper-table">
