@@ -29,10 +29,6 @@ audit_notes:
 duplicate_of: calc1-slides-08-aplikasi-integral-q18
 also_appeared_in:
 - calc1-slides-08-aplikasi-integral-q18
-- calc1-slides-08-aplikasi-integral-q17
-- calc1-slides-08-aplikasi-integral-q16
-- calc1-aplikasi-integral-q05
-- calc1-aplikasi-integral-q04
 ---
 
 ## Problem

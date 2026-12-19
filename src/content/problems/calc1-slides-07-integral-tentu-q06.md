@@ -21,9 +21,8 @@ source_files:
 rubric_files: []
 has_diagram: false
 has_illegible: false
-duplicate_of: calc1-slides-07-integral-tentu-q07
-also_appeared_in:
-- calc1-slides-07-integral-tentu-q07
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

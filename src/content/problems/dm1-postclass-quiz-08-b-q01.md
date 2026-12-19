@@ -28,8 +28,7 @@ audit_notes:
 - Academic year and term inferred from the printed date (Jumat, 7 November 2025).
 - The printed summand is (5n-2) under the index i, while the official solution works with the expanded series 3 + 8 + ... + (5n-2), i.e. summand 5i-2. The statement is kept verbatim and flagged rubric_typo_suspected.
 duplicate_of: null
-also_appeared_in:
-- dm1-postclass-quiz-08-a-q01
+also_appeared_in: []
 ---
 
 ## Problem

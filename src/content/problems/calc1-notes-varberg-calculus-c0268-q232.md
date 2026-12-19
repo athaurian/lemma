@@ -21,14 +21,12 @@ rubric_files:
 audit_notes:
 - Figure 4 is a vector drawing and is not reproduced.
 duplicate_of: null
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0268-q233
+also_appeared_in: []
 references:
-  - kind: figure
-    label: Figure 4
-    source: Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf
-    page: 304
-
+- kind: figure
+  label: Figure 4
+  source: Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf
+  page: 304
 ---
 
 ## Problem

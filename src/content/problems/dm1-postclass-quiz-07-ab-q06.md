@@ -25,9 +25,8 @@ audit_notes:
 - 'Rubric-only unit: the statement was recovered from the solution PDF, which restates it. No separate problem sheet exists in the archive.'
 - Academic year and term inferred from the printed date (27 November 2026) and the archive filename.
 - The source prints the pigeonhole counts as 4.4.4... = 4^10 and 2.(4^10) + 1, with 10 as a superscript confirmed by the span dump.
-duplicate_of: dm1-postclass-quiz-07-ab-q12
-also_appeared_in:
-- dm1-postclass-quiz-07-ab-q12
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

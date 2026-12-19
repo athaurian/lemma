@@ -21,15 +21,12 @@ source_files:
 - /home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf (p. 632)
 has_diagram: false
 has_illegible: false
-duplicate_of: dm1-notes-rosen-discrete-math-8e-c0622-q37
-also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0622-q37
-- dm1-notes-rosen-discrete-math-8e-c0622-q36
+duplicate_of: null
+also_appeared_in: []
 references:
-  - kind: problem
-    label: Exercise 34
-    id: dm1-notes-rosen-discrete-math-8e-c0622-q34
-
+- kind: problem
+  label: Exercise 34
+  id: dm1-notes-rosen-discrete-math-8e-c0622-q34
 ---
 
 ## Problem

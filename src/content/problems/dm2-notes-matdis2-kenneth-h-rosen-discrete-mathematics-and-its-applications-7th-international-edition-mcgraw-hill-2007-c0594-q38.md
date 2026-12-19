@@ -1,31 +1,34 @@
 ---
-id: "dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594-q38"
-course: "dm2"
-academic_year: "Unknown"
-term: "Unknown"
-assessment_type: "textbook"
-assessment_title: "Rosen, Discrete Mathematics and Its Applications, 7th International Edition - Section 9.1 Relations and Their Properties - Exercises"
-paper_slug: "dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594"
+id: dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594-q38
+course: dm2
+academic_year: Unknown
+term: Unknown
+assessment_type: textbook
+assessment_title: Rosen, Discrete Mathematics and Its Applications, 7th International Edition - Section 9.1 Relations and Their Properties - Exercises
+paper_slug: dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594
 question_number: 38
-question_label: "Exercise 38"
+question_label: Exercise 38
 points: null
-language: "en"
+language: en
 topics:
-  - "relations"
+- relations
 difficulty: 2
-question_format: "open"
-verification: "self-derived"
+question_format: open
+verification: self-derived
 source_files:
-  - "npc-guide/semester-2/MD2/(Materi-Jadwal)/MATDIS2 - Kenneth H. Rosen. Discrete Mathematics and Its Applications, 7th International Edition, McGraw-Hill, 2007.pdf (PDF p. 603 / book p. 582)"
+- npc-guide/semester-2/MD2/(Materi-Jadwal)/MATDIS2 - Kenneth H. Rosen. Discrete Mathematics and Its Applications, 7th International Edition, McGraw-Hill, 2007.pdf (PDF p. 603 / book p. 582)
 rubric_files: []
 has_diagram: false
 has_illegible: false
 references:
-  - kind: example
-    label: "Example 21 (Section 9.1)"
-    source: "npc-guide/semester-2/MD2/(Materi-Jadwal)/MATDIS2 - Kenneth H. Rosen. Discrete Mathematics and Its Applications, 7th International Edition, McGraw-Hill, 2007.pdf"
-    page: 601
-    excerpt: "Let $R$ be the relation on the set of all people such that $(a,b) \\in R$ if person $a$ is a parent of person $b$."
+- kind: example
+  label: Example 21 (Section 9.1)
+  source: npc-guide/semester-2/MD2/(Materi-Jadwal)/MATDIS2 - Kenneth H. Rosen. Discrete Mathematics and Its Applications, 7th International Edition, McGraw-Hill, 2007.pdf
+  page: 601
+  excerpt: Let $R$ be the relation on the set of all people such that $(a,b) \in R$ if person $a$ is a parent of person $b$.
+duplicate_of: null
+also_appeared_in:
+- dm1-notes-rosen-discrete-math-8e-c0622-q40
 ---
 
 ## Problem

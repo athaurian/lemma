@@ -21,11 +21,7 @@ rubric_files:
 audit_notes:
 - The source figure is reproduced as a vector SVG extracted from the source page (region [78,118,188,212] pt).
 duplicate_of: null
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0268-q113
-- calc1-notes-varberg-calculus-c0268-q111
-- calc1-notes-varberg-calculus-c0268-q109
-- calc1-notes-varberg-calculus-c0268-q107
+also_appeared_in: []
 ---
 
 ## Problem

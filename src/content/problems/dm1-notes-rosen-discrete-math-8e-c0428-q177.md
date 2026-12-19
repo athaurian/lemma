@@ -23,15 +23,13 @@ source_files:
 rubric_files: []
 has_diagram: false
 duplicate_of: null
-also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0428-q176
+also_appeared_in: []
 references:
-  - kind: example
-    label: Example 1
-    source: /home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf
-    page: 460
-    excerpt: EXAMPLE 1 The binomial theorem gives the coeﬃcients of the expansion of powers of binomial expressions. A binomial expression is simply the sum of two terms, such as x + y. (The terms can be products of constants and variables, but that does not concern us here.) Example 1 illustrates how the coeﬃcients in a typical expansion can be found and prepares us for the statement of the binomial theorem. The expansion of (x + y)3 can be found using combinatorial reasoning instead of multiplying the three terms out. When (x + y)3 = (x + y)(x + y)(x + y) is expanded, all products of a term in the first sum, a term in the second sum, and a term in the third sum are added.
-
+- kind: example
+  label: Example 1
+  source: /home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf
+  page: 460
+  excerpt: EXAMPLE 1 The binomial theorem gives the coeﬃcients of the expansion of powers of binomial expressions. A binomial expression is simply the sum of two terms, such as x + y. (The terms can be products of constants and variables, but that does not concern us here.) Example 1 illustrates how the coeﬃcients in a typical expansion can be found and prepares us for the statement of the binomial theorem. The expansion of (x + y)3 can be found using combinatorial reasoning instead of multiplying the three terms out. When (x + y)3 = (x + y)(x + y)(x + y) is expanded, all products of a term in the first sum, a term in the second sum, and a term in the third sum are added.
 ---
 
 ## Problem

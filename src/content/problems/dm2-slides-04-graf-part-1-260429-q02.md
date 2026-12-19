@@ -1,28 +1,31 @@
 ---
-id: "dm2-slides-04-graf-part-1-260429-q02"
-course: "dm2"
-academic_year: "Unknown"
-term: "Unknown"
-assessment_type: "slides"
-assessment_title: "Slides Discrete Mathematics 2 - 04 Graf (Part 1)"
-paper_slug: "dm2-slides-04-graf-part-1-260429"
+id: dm2-slides-04-graf-part-1-260429-q02
+course: dm2
+academic_year: Unknown
+term: Unknown
+assessment_type: slides
+assessment_title: Slides Discrete Mathematics 2 - 04 Graf (Part 1)
+paper_slug: dm2-slides-04-graf-part-1-260429
 question_number: 2
-question_label: "Contoh 1"
+question_label: Contoh 1
 points: null
-language: "id"
+language: id
 topics:
-  - "graphs"
+- graphs
 difficulty: 1
-question_format: "open"
-verification: "computed-verified"
-verification_script: "pipeline/verify/dm2-slides-04-graf-part-1-260429-q02.py"
+question_format: open
+verification: computed-verified
+verification_script: pipeline/verify/dm2-slides-04-graf-part-1-260429-q02.py
 source_files:
-  - "npc-guide/semester-2/MD2/(Materi-Jadwal)/Slides/04 - Graf/04 - Graf (Part 1) 260429.pdf (p. 15)"
+- npc-guide/semester-2/MD2/(Materi-Jadwal)/Slides/04 - Graf/04 - Graf (Part 1) 260429.pdf (p. 15)
 rubric_files: []
 has_diagram: false
 has_illegible: false
 audit_notes:
-  - "Lecture slide worked example. The deck prints no academic year, term, or point weights."
+- Lecture slide worked example. The deck prints no academic year, term, or point weights.
+duplicate_of: dm2-slides-04-graf-part-1-q02
+also_appeared_in:
+- dm2-slides-04-graf-part-1-q02
 ---
 
 ## Problem

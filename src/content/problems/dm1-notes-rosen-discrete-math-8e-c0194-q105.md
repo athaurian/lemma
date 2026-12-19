@@ -24,9 +24,7 @@ has_diagram: false
 audit_notes:
 - Matrices are outside the locked dm1 taxonomy, so the closest slug (sets) is used and matrices is proposed.
 duplicate_of: null
-also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0144-q093
-- dm1-notes-rosen-discrete-math-8e-c0144-q092
+also_appeared_in: []
 ---
 
 ## Problem

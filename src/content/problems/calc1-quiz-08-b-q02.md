@@ -31,8 +31,7 @@ audit_notes:
 - The source solution elides the exponent in the sentence e^... > 0. The full exponent is x^2+2x.
 - The source solution evaluates f(-2) as (-2)e^2. The exponent is (-2)^2+2(-2) = 0, so f(-2) = -2, and the printed e^2 is a typo that does not change the sign conclusion.
 duplicate_of: null
-also_appeared_in:
-- calc1-quiz-08-a-q02
+also_appeared_in: []
 ---
 
 ## Problem

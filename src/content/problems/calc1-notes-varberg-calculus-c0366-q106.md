@@ -22,15 +22,13 @@ source_files:
 rubric_files: []
 has_diagram: false
 has_illegible: false
-duplicate_of: calc1-notes-varberg-calculus-c0366-q107
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0366-q107
+duplicate_of: null
+also_appeared_in: []
 references:
-  - kind: figure
-    label: Figure 1
-    source: /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf
-    page: 371
-
+- kind: figure
+  label: Figure 1
+  source: /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf
+  page: 371
 ---
 
 ## Problem

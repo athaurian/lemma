@@ -22,9 +22,8 @@ rubric_files: []
 has_diagram: false
 audit_notes:
 - The unit starts mid-exercise-set on p. 404. The definition of Ackermann's function used by Exercises 50-57 is printed on p. 380, just before this unit, and is reproduced in the Problem section.
-duplicate_of: dm1-notes-rosen-discrete-math-8e-c0404-q04
-also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0404-q04
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

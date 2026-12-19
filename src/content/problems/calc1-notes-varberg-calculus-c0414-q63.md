@@ -1,26 +1,29 @@
 ---
-id: "calc1-notes-varberg-calculus-c0414-q63"
-course: "calc1"
-academic_year: "Unknown"
-term: "Unknown"
-assessment_type: "textbook"
-assessment_title: "Calculus Early Transcendentals (Varberg): Chapter 7 Review Sample Test"
-paper_slug: "calc1-notes-varberg-calculus-c0414-sample-test"
+id: calc1-notes-varberg-calculus-c0414-q63
+course: calc1
+academic_year: Unknown
+term: Unknown
+assessment_type: textbook
+assessment_title: 'Calculus Early Transcendentals (Varberg): Chapter 7 Review Sample Test'
+paper_slug: calc1-notes-varberg-calculus-c0414-sample-test
 question_number: 53
-question_label: "Sample Test Problem 53"
+question_label: Sample Test Problem 53
 points: null
-language: "en"
+language: en
 topics:
-  - "integral-applications"
-  - "integration-techniques"
+- integral-applications
+- integration-techniques
 difficulty: 2
-question_format: "open"
-verification: "computed-verified"
-verification_script: "pipeline/verify/calc1-notes-varberg-calculus-c0414-q63.py"
+question_format: open
+verification: computed-verified
+verification_script: pipeline/verify/calc1-notes-varberg-calculus-c0414-q63.py
 source_files:
-  - "/home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 427)"
+- /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 427)
 rubric_files: []
 has_diagram: false
+duplicate_of: null
+also_appeared_in:
+- calc1-notes-varberg-calculus-c0399-q279
 ---
 
 ## Problem

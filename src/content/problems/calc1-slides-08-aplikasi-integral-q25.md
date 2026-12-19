@@ -30,11 +30,7 @@ audit_notes:
 - The slide prints no academic year or term, so both fields are Unknown.
 duplicate_of: null
 also_appeared_in:
-- calc1-slides-08-aplikasi-integral-q23
-- calc1-slides-08-aplikasi-integral-q22
 - calc1-aplikasi-integral-q13
-- calc1-aplikasi-integral-q11
-- calc1-aplikasi-integral-q10
 ---
 
 ## Problem

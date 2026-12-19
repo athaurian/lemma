@@ -23,11 +23,8 @@ rubric_files: []
 has_diagram: true
 audit_notes:
 - The printed label reads y = c sin(pi x / 2c). The shaded lamina is read as the region between y = x and the curve on 0 <= x <= c, where the two graphs meet.
-duplicate_of: calc1-notes-varberg-calculus-c0414-q03
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0414-q03
-- calc1-notes-varberg-calculus-c0414-q01
-- calc1-notes-varberg-calculus-c0414-q02
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

@@ -25,8 +25,7 @@ has_illegible: false
 audit_notes:
 - The printed expression has no parentheses; the Solution proves the left-to-right reading $(A \cup B) - A$ and notes that the grouped reading $A \cup (B - A)$ also satisfies the claim.
 duplicate_of: null
-also_appeared_in:
-- dm1-worksheet-pembuktian-himpunan-q06
+also_appeared_in: []
 ---
 
 ## Problem

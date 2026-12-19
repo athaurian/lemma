@@ -18,15 +18,13 @@ source_files:
 - Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 304 / book p. 299)
 audit_notes:
 - Figure 5 is a vector drawing and is not reproduced.
-duplicate_of: calc1-notes-varberg-calculus-c0268-q232
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0268-q232
+duplicate_of: null
+also_appeared_in: []
 references:
-  - kind: figure
-    label: Figure 5
-    source: Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf
-    page: 304
-
+- kind: figure
+  label: Figure 5
+  source: Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf
+  page: 304
 ---
 
 ## Problem

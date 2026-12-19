@@ -23,14 +23,7 @@ source_files:
 rubric_files: []
 has_diagram: false
 duplicate_of: null
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0399-q136
-- calc1-notes-varberg-calculus-c0399-q135
-- calc1-notes-varberg-calculus-c0399-q134
-- calc1-notes-varberg-calculus-c0399-q133
-- calc1-notes-varberg-calculus-c0399-q132
-- calc1-notes-varberg-calculus-c0399-q131
-- calc1-notes-varberg-calculus-c0399-q130
+also_appeared_in: []
 ---
 
 ## Problem

@@ -24,9 +24,8 @@ has_illegible: false
 audit_notes:
 - 'Rubric-only unit: the statement was recovered from the paired solution PDF, which restates it. No separate problem sheet exists in the archive.'
 - Academic year and term inferred from the printed date (30 Oktober 2026) and the archive filename.
-duplicate_of: dm1-postclass-quiz-05-q08
-also_appeared_in:
-- dm1-postclass-quiz-05-q08
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

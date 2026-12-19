@@ -27,8 +27,7 @@ audit_notes:
 - Worked example from the slide deck. The solution here was re-derived and checked with SymPy because the slide's final computation is not in the text layer.
 - The slide prints no academic year or term, so both fields are Unknown.
 duplicate_of: null
-also_appeared_in:
-- calc1-slides-08-aplikasi-integral-q04
+also_appeared_in: []
 ---
 
 ## Problem

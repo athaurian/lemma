@@ -22,10 +22,7 @@ rubric_files:
 - /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 817, answers to odd-numbered problems)
 has_diagram: false
 duplicate_of: null
-also_appeared_in:
-- calc1-slides-07-integral-tentu-q14
-- calc1-slides-06-q30
-- calc1-slides-06-q29
+also_appeared_in: []
 ---
 
 ## Problem

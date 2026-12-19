@@ -27,8 +27,7 @@ audit_notes:
 - Academic year and term inferred from the printed date (30 Oktober 2026) and the archive filename.
 - Official solution ends with a truncated '= -' instead of the final value -1.
 duplicate_of: null
-also_appeared_in:
-- dm1-postclass-quiz-05-q03
+also_appeared_in: []
 ---
 
 ## Problem

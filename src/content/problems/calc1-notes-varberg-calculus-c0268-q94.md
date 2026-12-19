@@ -19,11 +19,8 @@ source_files:
 - Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 284 / book p. 279)
 audit_notes:
 - The velocity graph is a vector drawing and is not reproduced.
-duplicate_of: calc1-notes-varberg-calculus-c0268-q95
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0268-q95
-- calc1-notes-varberg-calculus-c0268-q93
-- calc1-notes-varberg-calculus-c0268-q96
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

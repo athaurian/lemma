@@ -26,13 +26,9 @@ audit_notes:
 - The docx contains only screenshots, labeled Hal 32, of slide page 32 of the course deck. The page text was read from the embedded image and cross-checked against the deck in the archive.
 - No rubric or answer key exists for this practice sheet. The answer was checked with SymPy in the verification script.
 - The slide prints no academic year or term, so both fields are Unknown.
-duplicate_of: calc1-slides-08-aplikasi-integral-q25
+duplicate_of: calc1-slides-08-aplikasi-integral-q23
 also_appeared_in:
-- calc1-slides-08-aplikasi-integral-q25
 - calc1-slides-08-aplikasi-integral-q23
-- calc1-slides-08-aplikasi-integral-q22
-- calc1-aplikasi-integral-q13
-- calc1-aplikasi-integral-q10
 ---
 
 ## Problem

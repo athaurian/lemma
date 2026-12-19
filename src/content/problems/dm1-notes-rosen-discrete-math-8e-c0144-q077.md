@@ -20,9 +20,8 @@ source_files:
 rubric_files: []
 has_diagram: false
 has_illegible: false
-duplicate_of: dm1-worksheet-pembuktian-himpunan-q05
-also_appeared_in:
-- dm1-worksheet-pembuktian-himpunan-q05
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

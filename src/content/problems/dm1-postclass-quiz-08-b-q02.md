@@ -25,8 +25,7 @@ audit_notes:
 - 'Rubric-only unit: no problem sheet is in the archive, so the statement was recovered from the solution PDF, which restates it.'
 - Academic year and term inferred from the printed date (Jumat, 7 November 2025).
 duplicate_of: null
-also_appeared_in:
-- dm1-postclass-quiz-08-a-q02
+also_appeared_in: []
 ---
 
 ## Problem

@@ -27,8 +27,7 @@ audit_notes:
 - Academic year and term inferred from the printed date (Jumat, 14 November 2025).
 - The official final induction line prints $k \ge 28$ but the argument needs $k \ge 32$ (rubric_typo_suspected).
 duplicate_of: null
-also_appeared_in:
-- dm1-postclass-quiz-09-ab-q01
+also_appeared_in: []
 ---
 
 ## Problem

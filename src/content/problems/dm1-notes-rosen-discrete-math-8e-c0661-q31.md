@@ -24,14 +24,13 @@ rubric_files: []
 has_diagram: false
 has_illegible: false
 references:
-  - kind: problem
-    id: dm1-notes-rosen-discrete-math-8e-c0661-q12
-  - kind: problem
-    label: Exercise 30
-    id: dm1-notes-rosen-discrete-math-8e-c0661-q30
-duplicate_of: dm1-notes-rosen-discrete-math-8e-c0661-q32
-also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0661-q32
+- kind: problem
+  id: dm1-notes-rosen-discrete-math-8e-c0661-q12
+- kind: problem
+  label: Exercise 30
+  id: dm1-notes-rosen-discrete-math-8e-c0661-q30
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

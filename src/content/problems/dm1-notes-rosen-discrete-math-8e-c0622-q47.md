@@ -1,26 +1,29 @@
 ---
-id: "dm1-notes-rosen-discrete-math-8e-c0622-q47"
-course: "dm1"
-academic_year: "Unknown"
-term: "Unknown"
-assessment_type: "textbook"
-assessment_title: "Rosen, Discrete Mathematics and Its Applications, 8th ed. - Section 9.1 Exercises"
-paper_slug: "dm1-notes-rosen-discrete-math-8e-c0622"
+id: dm1-notes-rosen-discrete-math-8e-c0622-q47
+course: dm1
+academic_year: Unknown
+term: Unknown
+assessment_type: textbook
+assessment_title: Rosen, Discrete Mathematics and Its Applications, 8th ed. - Section 9.1 Exercises
+paper_slug: dm1-notes-rosen-discrete-math-8e-c0622
 question_number: 47
-question_label: "47"
+question_label: '47'
 points: null
-language: "en"
+language: en
 topics:
-  - "counting-rules"
-  - "functions-and-sequences"
+- counting-rules
+- functions-and-sequences
 difficulty: 1
-question_format: "open"
-verification: "computed-verified"
-verification_script: "pipeline/verify/dm1-notes-rosen-discrete-math-8e-c0622-q47.py"
+question_format: open
+verification: computed-verified
+verification_script: pipeline/verify/dm1-notes-rosen-discrete-math-8e-c0622-q47.py
 source_files:
-  - "/home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf (p. 633)"
+- /home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf (p. 633)
 has_diagram: false
 has_illegible: false
+duplicate_of: dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594-q45
+also_appeared_in:
+- dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594-q45
 ---
 
 ## Problem

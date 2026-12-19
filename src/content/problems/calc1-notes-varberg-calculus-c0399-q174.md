@@ -21,16 +21,8 @@ source_files:
 - /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 424)
 rubric_files: []
 has_diagram: false
-duplicate_of: calc1-notes-varberg-calculus-c0399-q177
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0399-q177
-- calc1-notes-varberg-calculus-c0399-q176
-- calc1-notes-varberg-calculus-c0399-q175
-- calc1-notes-varberg-calculus-c0399-q148
-- calc1-notes-varberg-calculus-c0399-q079
-- calc1-notes-varberg-calculus-c0399-q078
-- calc1-notes-varberg-calculus-c0399-q077
-- calc1-notes-varberg-calculus-c0399-q076
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

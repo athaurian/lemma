@@ -27,9 +27,8 @@ audit_notes:
 - Academic year and term inferred from the printed date (6 Nov 2026), which falls in the 2026/2027 odd semester.
 - The square root in the denominator is a drawn radical path, not a text glyph, so it is absent from the plain text layer. The vector path and the rubric's exponent forms x^{3/2}, x^{1/2}, x^{-1/2} both confirm it.
 - Page 9 of the rubric PDF only notes that table formulas may be used without derivation, and its integral table is an embedded image with no text layer. It contains no problem statement or solution.
-duplicate_of: calc1-quiz-05-b-q03
-also_appeared_in:
-- calc1-quiz-05-b-q03
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

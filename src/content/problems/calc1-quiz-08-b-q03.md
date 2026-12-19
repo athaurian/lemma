@@ -28,8 +28,7 @@ audit_notes:
 - Academic year and term inferred from the printed date 21 Nov 2025. The paper prints no academic year.
 - The problem asks for a sketch and the source solution embeds one as a raster image on p. 4. The sketch is not reproduced here because it cannot be visually verified in this run. The sketch requirement stays verbatim in the statement and its rubric points stay in Rubric Notes.
 duplicate_of: null
-also_appeared_in:
-- calc1-quiz-08-a-q03
+also_appeared_in: []
 ---
 
 ## Problem

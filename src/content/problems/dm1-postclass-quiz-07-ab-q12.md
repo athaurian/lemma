@@ -27,8 +27,7 @@ audit_notes:
 - The source prints the pigeonhole counts as 5.5.5... = 5^10 and 1.(5^10) + 1, with 10 as a superscript confirmed by the span dump.
 - The unit-level disclaimer at the end of the solution PDF is transcribed in the Rubric Notes.
 duplicate_of: null
-also_appeared_in:
-- dm1-postclass-quiz-07-ab-q06
+also_appeared_in: []
 ---
 
 ## Problem

@@ -26,9 +26,8 @@ audit_notes:
 - The dispatched rubric file solusi_rubrik_kuis_8_kode_a.pdf covers a different Quiz 8 paper (dated 27 Nov 2026), transcribed separately as q04-q06.
 - Academic year and term inferred from the printed date 21 Nov 2025. The paper prints no academic year.
 - The source solution on page 4 embeds a sketch image of the region that text extraction could not inspect, so no diagram is reproduced and has_diagram is false. The sketch requirement stays verbatim in the statement and its rubric points stay in Rubric Notes.
-duplicate_of: calc1-quiz-08-b-q03
-also_appeared_in:
-- calc1-quiz-08-b-q03
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

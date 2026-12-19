@@ -19,14 +19,12 @@ source_files:
 - /home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf (p. 415)
 rubric_files: []
 has_diagram: false
-duplicate_of: dm1-notes-rosen-discrete-math-8e-c0404-q51
-also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0404-q51
+duplicate_of: null
+also_appeared_in: []
 references:
-  - kind: problem
-    label: Exercise 29
-    id: dm1-notes-rosen-discrete-math-8e-c0404-q47
-
+- kind: problem
+  label: Exercise 29
+  id: dm1-notes-rosen-discrete-math-8e-c0404-q47
 ---
 
 ## Problem

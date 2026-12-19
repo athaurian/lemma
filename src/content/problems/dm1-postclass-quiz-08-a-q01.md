@@ -26,9 +26,8 @@ audit_notes:
 - 'Rubric-only unit: no problem sheet exists in the archive. The statement was recovered from the solution PDF, which restates it at the start of the problem.'
 - Academic year and term inferred from the printed date (Jumat, 7 November 2025).
 - The printed summand is (3n-1) even though the sum index is i. The rubric works with the sequence 2+5+8+...+(3n-1), whose terms are (3i-1). The statement is kept verbatim.
-duplicate_of: dm1-postclass-quiz-08-b-q01
-also_appeared_in:
-- dm1-postclass-quiz-08-b-q01
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

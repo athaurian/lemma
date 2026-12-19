@@ -26,8 +26,7 @@ audit_notes:
 - Academic year and term inferred from the printed date (27 November 2026) and the archive filename.
 - The solution's Venn diagram (M only / both / IK only) is reproduced as a TikZ figure from the numbers printed in the source.
 duplicate_of: null
-also_appeared_in:
-- dm1-postclass-quiz-07-ab-q03
+also_appeared_in: []
 ---
 
 ## Problem

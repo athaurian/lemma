@@ -17,10 +17,8 @@ verification: computed-verified
 verification_script: pipeline/verify/calc1-notes-varberg-calculus-c0268-q245.py
 source_files:
 - Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 305 / book p. 300)
-duplicate_of: calc1-notes-varberg-calculus-c0268-q242
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0268-q242
-- calc1-notes-varberg-calculus-c0268-q243
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

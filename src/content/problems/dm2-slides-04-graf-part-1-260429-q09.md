@@ -1,29 +1,32 @@
 ---
-id: "dm2-slides-04-graf-part-1-260429-q09"
-course: "dm2"
-academic_year: "Unknown"
-term: "Unknown"
-assessment_type: "slides"
-assessment_title: "Slides Discrete Mathematics 2 - 04 Graf (Part 1)"
-paper_slug: "dm2-slides-04-graf-part-1-260429"
+id: dm2-slides-04-graf-part-1-260429-q09
+course: dm2
+academic_year: Unknown
+term: Unknown
+assessment_type: slides
+assessment_title: Slides Discrete Mathematics 2 - 04 Graf (Part 1)
+paper_slug: dm2-slides-04-graf-part-1-260429
 question_number: 9
-question_label: "Latihan"
+question_label: Latihan
 points: null
-language: "id"
+language: id
 topics:
-  - "graphs"
+- graphs
 difficulty: 2
-question_format: "open"
-verification: "computed-verified"
-verification_script: "pipeline/verify/dm2-slides-04-graf-part-1-260429-q09.py"
+question_format: open
+verification: computed-verified
+verification_script: pipeline/verify/dm2-slides-04-graf-part-1-260429-q09.py
 source_files:
-  - "npc-guide/semester-2/MD2/(Materi-Jadwal)/Slides/04 - Graf/04 - Graf (Part 1) 260429.pdf (p. 37)"
+- npc-guide/semester-2/MD2/(Materi-Jadwal)/Slides/04 - Graf/04 - Graf (Part 1) 260429.pdf (p. 37)
 rubric_files: []
 has_diagram: false
 has_illegible: false
 audit_notes:
-  - "Lecture slide exercise without a printed answer. The deck prints no academic year, term, or point weights."
-  - "The deck's loop convention is followed, so the two loops at d add 2 in total to the undirected diagonal."
+- Lecture slide exercise without a printed answer. The deck prints no academic year, term, or point weights.
+- The deck's loop convention is followed, so the two loops at d add 2 in total to the undirected diagonal.
+duplicate_of: dm2-slides-04-graf-part-1-q09
+also_appeared_in:
+- dm2-slides-04-graf-part-1-q09
 ---
 
 ## Problem

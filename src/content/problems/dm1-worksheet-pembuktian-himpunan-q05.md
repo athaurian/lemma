@@ -26,8 +26,7 @@ audit_notes:
 - The source prints a worked solution; the Solution section transcribes it.
 - Page 6 is an image-only screenshot, so the text was read from the OCR layer. Overlines are lost in OCR and were restored from the printed law names.
 duplicate_of: null
-also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0144-q077
+also_appeared_in: []
 ---
 
 ## Problem

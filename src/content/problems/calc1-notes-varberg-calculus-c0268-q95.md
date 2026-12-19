@@ -22,10 +22,7 @@ rubric_files:
 audit_notes:
 - The velocity graph is a vector drawing and is not reproduced.
 duplicate_of: null
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0268-q93
-- calc1-notes-varberg-calculus-c0268-q96
-- calc1-notes-varberg-calculus-c0268-q94
+also_appeared_in: []
 ---
 
 ## Problem

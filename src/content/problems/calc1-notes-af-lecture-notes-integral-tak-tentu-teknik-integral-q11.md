@@ -22,9 +22,7 @@ rubric_files: []
 has_diagram: false
 has_illegible: false
 duplicate_of: null
-also_appeared_in:
-- calc1-notes-af-lecture-notes-integral-tak-tentu-teknik-integral-q08
-- calc1-notes-af-lecture-notes-integral-tak-tentu-teknik-integral-q07
+also_appeared_in: []
 ---
 
 ## Problem

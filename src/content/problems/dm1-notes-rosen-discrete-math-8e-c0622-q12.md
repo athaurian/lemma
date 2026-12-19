@@ -20,12 +20,10 @@ source_files:
 has_diagram: false
 has_illegible: false
 references:
-  - kind: problem
-    id: dm1-notes-rosen-discrete-math-8e-c0622-q04
-duplicate_of: dm1-notes-rosen-discrete-math-8e-c0622-q14
-also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0622-q14
-- dm1-notes-rosen-discrete-math-8e-c0622-q13
+- kind: problem
+  id: dm1-notes-rosen-discrete-math-8e-c0622-q04
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

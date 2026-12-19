@@ -1,31 +1,33 @@
 ---
-id: "dm1-notes-rosen-discrete-math-8e-c0622-q02"
-course: "dm1"
-academic_year: "Unknown"
-term: "Unknown"
-assessment_type: "textbook"
-assessment_title: "Rosen, Discrete Mathematics and Its Applications, 8th ed. - Section 9.1 Exercises"
-paper_slug: "dm1-notes-rosen-discrete-math-8e-c0622"
+id: dm1-notes-rosen-discrete-math-8e-c0622-q02
+course: dm1
+academic_year: Unknown
+term: Unknown
+assessment_type: textbook
+assessment_title: Rosen, Discrete Mathematics and Its Applications, 8th ed. - Section 9.1 Exercises
+paper_slug: dm1-notes-rosen-discrete-math-8e-c0622
 question_number: 2
-question_label: "2"
+question_label: '2'
 points: null
-language: "en"
+language: en
 topics:
-  - "functions-and-sequences"
+- functions-and-sequences
 difficulty: 2
-question_format: "open"
-verification: "computed-verified"
-verification_script: "pipeline/verify/dm1-notes-rosen-discrete-math-8e-c0622-q02.py"
+question_format: open
+verification: computed-verified
+verification_script: pipeline/verify/dm1-notes-rosen-discrete-math-8e-c0622-q02.py
 source_files:
-  - "/home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf (p. 631)"
+- /home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf (p. 631)
 has_diagram: true
 has_illegible: false
 references:
-  - kind: example
-    label: Example 4
-    source: /home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf
-    page: 631
-
+- kind: example
+  label: Example 4
+  source: /home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf
+  page: 631
+duplicate_of: dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594-q02
+also_appeared_in:
+- dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594-q02
 ---
 
 ## Problem

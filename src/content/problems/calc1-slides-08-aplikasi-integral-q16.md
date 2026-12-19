@@ -26,12 +26,8 @@ audit_notes:
 - Exercise from the Latihan slide. No answer key is printed, so the answer was computed and checked with SymPy.
 - The same exercise appears in the assignment document unit calc1-aplikasi-integral. The dedupe pass links the two entries.
 - The slide prints no academic year or term, so both fields are Unknown.
-duplicate_of: calc1-slides-08-aplikasi-integral-q18
+duplicate_of: null
 also_appeared_in:
-- calc1-slides-08-aplikasi-integral-q18
-- calc1-slides-08-aplikasi-integral-q17
-- calc1-aplikasi-integral-q06
-- calc1-aplikasi-integral-q05
 - calc1-aplikasi-integral-q04
 ---
 

@@ -18,11 +18,8 @@ source_files:
 - Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 276 / book p. 271)
 audit_notes:
 - The source figure is reproduced as a vector SVG extracted from the source page (region [204.5,573,304.2,642.2] pt).
-duplicate_of: calc1-notes-varberg-calculus-c0268-q47
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0268-q47
-- calc1-notes-varberg-calculus-c0268-q48
-- calc1-notes-varberg-calculus-c0268-q44
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

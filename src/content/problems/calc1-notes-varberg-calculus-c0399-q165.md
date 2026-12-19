@@ -21,15 +21,13 @@ source_files:
 - /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 419)
 rubric_files: []
 has_diagram: false
-duplicate_of: calc1-notes-varberg-calculus-c0399-q166
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0399-q166
+duplicate_of: null
+also_appeared_in: []
 references:
-  - kind: figure
-    label: Figure 4
-    source: /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf
-    page: 419
-
+- kind: figure
+  label: Figure 4
+  source: /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf
+  page: 419
 ---
 
 ## Problem

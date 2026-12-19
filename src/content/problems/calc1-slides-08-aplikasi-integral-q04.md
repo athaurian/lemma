@@ -25,9 +25,8 @@ has_illegible: false
 audit_notes:
 - Worked example from the slide deck. The slide's solution is a raster image that the text layer does not contain, so the solution here was re-derived and checked with SymPy.
 - The slide prints no academic year or term, so both fields are Unknown.
-duplicate_of: calc1-slides-08-aplikasi-integral-q05
-also_appeared_in:
-- calc1-slides-08-aplikasi-integral-q05
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

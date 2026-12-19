@@ -24,9 +24,8 @@ has_diagram: false
 has_illegible: false
 audit_notes:
 - The printed expression has no parentheses. Read left to right the identity is false (counterexample in the Solution); the Solution also proves the grouped reading $A \cup (B - A) = A \cup B$, which is true.
-duplicate_of: dm1-worksheet-pembuktian-himpunan-q07
-also_appeared_in:
-- dm1-worksheet-pembuktian-himpunan-q07
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

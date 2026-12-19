@@ -28,8 +28,7 @@ audit_notes:
 - Multi-part problem. Parts a and b share one setup and are kept in a single file.
 - The square-root signs in the rubric answer are drawn as vector paths rather than text glyphs. The PDF drawing objects confirm that the printed answer is 3/sqrt(3) arctan(x/sqrt(3)), equal to sqrt(3) arctan(x/sqrt(3)), not 3/3 arctan(x/3).
 duplicate_of: null
-also_appeared_in:
-- calc1-quiz-06-a-q03
+also_appeared_in: []
 ---
 
 ## Problem
