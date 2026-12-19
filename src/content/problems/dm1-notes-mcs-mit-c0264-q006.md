@@ -22,7 +22,7 @@ rubric_files: []
 has_diagram: true
 has_illegible: false
 audit_notes:
-  - "Figure 7.7 is a picture of the tree G. Its structure was recovered from the PDF span coordinates: G has children G1 and a leaf win; G1 has children a leaf win and G1,2; G1,2 has children lose and win. The figure was extracted from the original vector drawing on PDF page 269 as an SVG rather than recreated."
+  - "Figure 7.7 is a picture of the tree G. Its structure was recovered from the PDF span coordinates: G has children G1 and a leaf win, G1 has children a leaf win and G1,2, and G1,2 has children lose and win. The figure was extracted from the original vector drawing on PDF page 269 as an SVG rather than recreated."
 references:
   - kind: figure
     label: Figure 7.7
@@ -49,6 +49,8 @@ Constructor case:
 $$|\langle\text{bintree}, G_1, G_2\rangle| := |G_1| + |G_2| + 1.$$
 
 For example, the size of the binary-2PG $G$ pictured in Figure 7.7 is $7$.
+
+![Binary tree G from Figure 7.7: the root has children G1 and a leaf labelled win, G1 has a leaf labelled win and G1,2, and G1,2 has leaves labelled lose and win](/diagrams/dm1-notes-mcs-mit-c0264-q006-fig1.svg)
 
 (a) Write out (using angle brackets and labels bintree, leaf, etc.) the binary-2PG $G$ pictured in Figure 7.7.
 

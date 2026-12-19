@@ -22,7 +22,9 @@ references:
   - kind: problem
     label: "Exercise 35"
     id: "dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0712-q51"
-has_diagram: true
+audit_notes:
+  - "Figure exercise: the source figure is a raster image that could not be read. No diagram is embedded."
+has_diagram: false
 has_illegible: false
 ---
 
