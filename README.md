@@ -5,23 +5,27 @@
 
 </div>
 
-Hi. This is my math archive for past-paper problems in five university math courses: Calculus 1 and Discrete Mathematics 1 from semester 1, plus Linear Algebra, Calculus 2, and Discrete Mathematics 2 from semester 2. The material is drawn from the SCeLE course archive, the course textbooks, and the MIT _Mathematics for Computer Science_ notes. `pipeline/scope.md` defines what is in scope per course. Calculus 1 and Discrete Mathematics 1 cover post-midterm material, and the three semester 2 courses cover the full semester.
+Hi. This is my math archive.
 
-It's built with Astro and KaTeX, renders in strict black and white with locally bundled Latin Modern fonts, and loads no external assets.
+It contains past-paper problems and typeset solutions for five university courses. Calculus 1 and Discrete Mathematics 1 cover material from after the midterm, while Linear Algebra, Calculus 2, and Discrete Mathematics 2 cover the entire semester. The scope for each course is outlined in "pipeline/scope.md".
 
-## Requirements
-
-- **Bun** for dependency installation, the dev server, and the static build.
-- **Pipeline tools** (Python 3, TeX, Poppler, and OCR) only when adding or re-extracting source material. See `pipeline/SCHEMA.md`.
+- **Sources:** the SCeLE course archive, the course textbooks, and the MIT _Mathematics for Computer Science_ notes.
+- **Stack:** Astro and KaTeX, strictly black and white, locally bundled Latin Modern fonts, no external assets.
+- **Browse:** search and filter by topic, type, status, and verification, with previous and next navigation and keyboard shortcuts.
+- **Papers and topics:** a paper index with per-paper question lists, and a Topics index with study roadmaps.
+- **Progress:** solved and flagged marks plus display preferences are stored in the browser and exportable as JSON.
+- **Verification:** every problem carries a verification badge, and `/audit` collects items flagged for human review.
 
 ## Local development
+
+Requires Bun.
 
 ```bash
 bun install
 bun run dev
 ```
 
-Build and verify the static output, then preview it:
+Build, verify, and preview:
 
 ```bash
 bun run build
@@ -29,12 +33,7 @@ bun pipeline/scripts/verify_dist.mjs
 bun run preview
 ```
 
-## Features
-
-- **Question browser:** search plus topic, type, status, and verification filters, with previous and next navigation and keyboard shortcuts.
-- **Papers and topics:** a paper index with per-paper question lists, and a Topics index that opens study roadmaps for post-midterm topics.
-- **Progress:** solved and flagged marks, display preferences, and roadmap checklist ticks are stored in the browser. Export or import them as JSON from Progress in the header.
-- **Verification:** every problem carries a badge (Rubric verified, Computed check, or Self-derived), and the `/audit` page collects items flagged for human review.
+Python 3, TeX, Poppler, and OCR are only needed to re-extract source material. See `pipeline/SCHEMA.md`.
 
 ## Deployment
 
@@ -42,4 +41,4 @@ Every push to `main` deploys to GitHub Pages at https://athaurian.github.io/lemm
 
 ## Archive extraction
 
-Problems are extracted from source PDFs by the incremental pipeline under `pipeline/`. Sources are read-only, and re-runs resume from the manifest without reprocessing unchanged units. Setup, schema contracts, and validation commands are in `pipeline/SCHEMA.md` for developers and `pipeline/SUBAGENT_PROTOCOL.md` for subagent authors.
+The incremental pipeline under `pipeline/` extracts problems from read-only source PDFs and resumes from the manifest without reprocessing unchanged units. Contracts are in `pipeline/SCHEMA.md`, and subagent rules are in `pipeline/SUBAGENT_PROTOCOL.md`.
