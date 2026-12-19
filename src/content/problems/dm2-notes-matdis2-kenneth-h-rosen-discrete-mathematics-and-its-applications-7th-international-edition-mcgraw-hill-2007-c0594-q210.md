@@ -1,0 +1,48 @@
+---
+id: "dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594-q210"
+course: "dm2"
+academic_year: "Unknown"
+term: "Unknown"
+assessment_type: "textbook"
+assessment_title: "Rosen, Discrete Mathematics and Its Applications, 7th International Edition - Section 9.5 Equivalence Relations - Exercises"
+paper_slug: "dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594"
+question_number: 210
+question_label: "Exercise 48"
+points: null
+language: "en"
+topics:
+  - "relations"
+difficulty: 1
+question_format: "open"
+verification: "self-derived"
+source_files:
+  - "npc-guide/semester-2/MD2/(Materi-Jadwal)/MATDIS2 - Kenneth H. Rosen. Discrete Mathematics and Its Applications, 7th International Edition, McGraw-Hill, 2007.pdf (PDF p. 638 / book p. 617)"
+rubric_files: []
+has_diagram: false
+has_illegible: false
+---
+## Problem
+
+List the ordered pairs in the equivalence relations produced by these partitions of $\{a, b, c, d, e, f, g\}$.
+
+a) $\{a, b\}, \{c, d\}, \{e, f, g\}$
+
+b) $\{a\}, \{b\}, \{c, d\}, \{e, f\}, \{g\}$
+
+c) $\{a, b, c, d\}, \{e, f, g\}$
+
+d) $\{a, c, e, g\}, \{b, d\}, \{f\}$
+
+## Hint
+
+Take the union of $B \times B$ over all blocks $B$ of the partition.
+
+## Solution
+
+a) $(a,a), (a,b), (b,a), (b,b), (c,c), (c,d), (d,c), (d,d), (e,e), (e,f), (e,g), (f,e), (f,f), (f,g), (g,e), (g,f), (g,g)$.
+
+b) $(a,a), (b,b), (c,c), (c,d), (d,c), (d,d), (e,e), (e,f), (f,e), (f,f), (g,g)$.
+
+c) $(a,a), (a,b), (a,c), (a,d), (b,a), (b,b), (b,c), (b,d), (c,a), (c,b), (c,c), (c,d), (d,a), (d,b), (d,c), (d,d), (e,e), (e,f), (e,g), (f,e), (f,f), (f,g), (g,e), (g,f), (g,g)$.
+
+d) $(a,a), (a,c), (a,e), (a,g), (c,a), (c,c), (c,e), (c,g), (e,a), (e,c), (e,e), (e,g), (g,a), (g,c), (g,e), (g,g), (b,b), (b,d), (d,b), (d,d), (f,f)$.
