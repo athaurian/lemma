@@ -142,15 +142,23 @@ hr {
 /* Shared icon + text row. Every label with an icon uses this instead of
    repeating display, centering, and gap.
 
-   An inline-flex box has no text baseline of its own, so the baseline derives
-   from the first flex item. A box that a table cell aligns with
-   `vertical-align: baseline` takes that item's edge instead of the label text,
-   so the table scope below assigns the baseline to the label. Buttons and links
-   own their line boxes and keep this centering. */
+   An inline-flex box has no text baseline of its own, and a centered icon
+   would become its baseline edge. The baseline comes from the label text,
+   so table cells align the label with their row, and the icon centers
+   optically on the text without affecting the box baseline. */
 .icon-label {
   display: inline-flex;
-  align-items: center;
-  gap: var(--space-1);
+  align-items: baseline;
+  gap: 0.35em;
+}
+
+/* Keeps the icon from participating in baseline alignment, so the label
+   text provides the box baseline. */
+/* Optical alignment: a small downward shift from the line box center toward
+   the text's visual center. */
+.icon-label > .icon {
+  align-self: center;
+  transform: translateY(0.06em);
 }
 
 .sr-only {
@@ -397,26 +405,12 @@ hr {
 }
 
 .topic-browser {
-  position: sticky;
-  top: var(--space-6);
-  /* Keeps the scrollable filters clear of the sticky footer. */
-  max-height: calc(100vh - 5rem);
-  overflow: auto;
-  overscroll-behavior: contain;
+  /* Stretches with the results column so the rule runs the full height. */
+  align-self: stretch;
   border-right: 1px solid var(--hair);
   padding-right: var(--space-5);
 }
 
-/* Fades the last rows of the filter column while more content is below. */
-.topic-browser.has-overflow {
-  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
-  mask-image: linear-gradient(to bottom, #000 calc(100% - 2.5rem), transparent);
-}
-
-.topic-browser.has-overflow.is-at-end {
-  -webkit-mask-image: none;
-  mask-image: none;
-}
 
 /* The course switcher names the active course and opens the full course list,
    which grows with each semester. A disclosure menu replaces the pairwise
@@ -611,12 +605,22 @@ hr {
   padding: 0;
 }
 
-.filter-group legend {
+.filter-group legend,
+.filter-group > summary {
   margin: 0 0 var(--space-1);
   padding: 0;
   color: var(--muted);
   font-size: 0.78rem;
   font-weight: 700;
+}
+
+.filter-group > summary {
+  cursor: pointer;
+}
+
+/* A dot marks a collapsed group that still has an active option. */
+.filter-group:not([open]):has(input:checked) > summary::after {
+  content: " •";
 }
 
 .topic-browser-body .check-row {
@@ -625,13 +629,6 @@ hr {
   gap: var(--space-2);
   width: 100%;
   padding: 2px 0;
-}
-
-/* Rows without an icon keep the control at the left edge and widen the
-   gap to the invisible icon slot, so every option label starts in the same
-   text column. */
-.topic-browser-body .check-row:not(:has(.icon)) {
-  gap: calc(1em + 2 * var(--space-2));
 }
 
 .filter-match {
@@ -1410,24 +1407,11 @@ hr {
   white-space: nowrap;
 }
 
-/* The header badge shares a line with the paper meta text, so middle alignment
-   matches the text midpoint. Table cells share a baseline, so the table badge
-   keeps the default baseline alignment. */
 .paper-head .paper-type {
-  vertical-align: middle;
+  /* The badge is followed directly by the meta text with no space in the markup. */
+  margin-right: 0.55em;
 }
 
-/* Table cells share one text baseline with the title, year, and count columns.
-   The icon-first inline-flex box would take its baseline from the icon and push
-   the badge label 1.5 px above the row, so the label takes the baseline and the
-   icon stays centered on the label's line box. */
-.paper-table .icon-label {
-  align-items: baseline;
-}
-
-.paper-table .icon-label > .icon {
-  align-self: center;
-}
 
 .paper-type-cell {
   color: var(--muted);
@@ -1617,11 +1601,13 @@ hr {
 }
 
 .roadmap-entry input {
-  /* Optical offset only: no margin, so the item's top stays flush. The value
-     aligns the control center with the first line's cap center. */
+  /* Optical offset only: no margin, so the item's top stays flush. Centers
+     the control on the first line's cap center: half the line box, plus the
+     cap correction for this font (cap center is about 0.06em below the line
+     box center), minus half the fixed 1rem control. */
   margin: 0;
   position: relative;
-  top: 7px;
+  top: calc(0.5lh + 0.06em - 0.5rem);
   width: 1rem;
   height: 1rem;
   accent-color: #000000;

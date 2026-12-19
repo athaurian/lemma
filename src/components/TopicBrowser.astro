@@ -58,8 +58,8 @@ const { topics, total } = Astro.props;
   <section class="sidebar-section" aria-labelledby="filters-label">
     <h2 class="sidebar-label" id="filters-label">Filters</h2>
 
-    <fieldset class="filter-group">
-      <legend>Type</legend>
+    <details class="filter-group">
+      <summary>Type</summary>
       <label class="check-row icon-label"><input type="checkbox" data-browser-filter-type="uas" /> <GraduationCap class="icon" /> Final</label>
       <label class="check-row icon-label"><input type="checkbox" data-browser-filter-type="uts" /> <ClipboardList class="icon" /> Midterm</label>
       <label class="check-row icon-label"><input type="checkbox" data-browser-filter-type="quiz" /> <CircleQuestionMark class="icon" /> Quiz</label>
@@ -68,7 +68,7 @@ const { topics, total } = Astro.props;
       <label class="check-row icon-label"><input type="checkbox" data-browser-filter-type="notes" /> <NotebookPen class="icon" /> Notes</label>
       <label class="check-row icon-label"><input type="checkbox" data-browser-filter-type="slides" /> <Presentation class="icon" /> Slides</label>
       <label class="check-row icon-label"><input type="checkbox" data-browser-filter-type="other" /> <FileText class="icon" /> Other</label>
-    </fieldset>
+    </details>
 
     <fieldset class="filter-group">
       <legend>Status</legend>
