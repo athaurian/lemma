@@ -14,6 +14,8 @@ export default defineConfig({
   site: "https://athaurian.github.io",
   base: process.env.ASTRO_BASE || "/",
   output: "static",
+  // Caches rendered pages between builds in node_modules/.astro.
+  experimental: { incrementalBuild: true },
   trailingSlash: "ignore",
   markdown: {
     processor: markdownProcessor,

@@ -22,22 +22,47 @@ jobs:
         uses: actions/checkout@v4
       - name: Setup Bun
         uses: oven-sh/setup-bun@v2
+      - name: Bun install cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.bun/install/cache
+          key: bun-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            bun-${{ runner.os }}-
       - name: Install dependencies
         run: bun install --frozen-lockfile
+      - name: Astro incremental cache
+        uses: actions/cache@v4
+        with:
+          path: node_modules/.astro
+          # Astro hashes content and config but not UI components, so the
+          # source hash is part of the key too.
+          key: astro-${{ runner.os }}-${{ hashFiles('bun.lock') }}-${{ hashFiles('astro.config.mjs', 'src/components/**', 'src/layouts/**', 'src/lib/**', 'src/styles/**') }}
+          restore-keys: |
+            astro-${{ runner.os }}-${{ hashFiles('bun.lock') }}-
       - name: Payload cache
         uses: actions/cache@v4
         with:
           path: .cache/payloads
-          key: payloads-v1-${{ github.sha }}
+          key: payloads-v1-${{ hashFiles('src/content/problems/**', 'src/lib/**', 'astro.config.mjs', 'package.json', 'bun.lock') }}
           restore-keys: |
             payloads-v1-
+      - name: Font subsetting tooling cache
+        id: fontenv
+        uses: actions/cache@v4
+        with:
+          path: ${{ runner.temp }}/fontenv
+          key: fontenv-${{ runner.os }}-fonttools-brotli-v1
       - name: Font subsetting tooling
+        if: steps.fontenv.outputs.cache-hit != 'true'
         run: |
           python3 -m venv "$RUNNER_TEMP/fontenv"
           "$RUNNER_TEMP/fontenv/bin/pip" install fonttools brotli
-          echo "$RUNNER_TEMP/fontenv/bin" >> "$GITHUB_PATH"
+      - name: Font tooling on PATH
+        run: echo "$RUNNER_TEMP/fontenv/bin" >> "$GITHUB_PATH"
       - name: Build with the project-page base path
-        run: bun run build
+        # --bun runs Astro under Bun, which builds about 3x faster than Node.
+        run: bun run --bun build
         env:
           ASTRO_BASE: /lemma
       - name: Verify the built output

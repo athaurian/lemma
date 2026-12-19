@@ -19,7 +19,7 @@ Repository guidance for coding agents working on Lemma, a static archive browser
 For setup and the dev server, see `README.md`. The checks agents run:
 
 ```bash
-bun run build && bun pipeline/scripts/verify_dist.mjs
+bun run --bun build && bun pipeline/scripts/verify_dist.mjs
 bunx tsc --noEmit
 bunx @biomejs/biome check <files>
 ```
