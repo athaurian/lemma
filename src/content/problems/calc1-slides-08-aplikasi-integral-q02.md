@@ -26,9 +26,8 @@ audit_notes:
 - The exponent of x is a stacked fraction 2/3. Its two digits sit above the baseline at the same x position with a short rule between them, as read from the span dump.
 - Worked example from the slide deck. The slide's solution is a raster image that the text layer does not contain, so the solution here was re-derived and checked with SymPy.
 - The slide prints no academic year or term, so both fields are Unknown.
-duplicate_of: calc1-slides-08-aplikasi-integral-q03
-also_appeared_in:
-- calc1-slides-08-aplikasi-integral-q03
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

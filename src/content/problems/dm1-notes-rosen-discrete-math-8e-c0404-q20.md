@@ -21,15 +21,13 @@ source_files:
 rubric_files: []
 has_diagram: false
 duplicate_of: null
-also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0404-q19
+also_appeared_in: []
 references:
-  - kind: example
-    label: Example 1
-    source: /home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf
-    page: 405
-    excerpt: 'EXAMPLE 1 Extra Examples An algorithm is called recursive if it solves a problem by reducing it to an instance of the same problem with smaller input. We will describe a variety of diﬀerent recursive algorithms in this section. Give a recursive algorithm for computing n!, where n is a nonnegative integer. Solution: We can build a recursive algorithm that ﬁnds n!, where n is a nonnegative integer, based on the recursive deﬁnition of n!, which speciﬁes that n! = n ⋅ (n − 1)! when n is a positive integer, and that 0! = 1.'
-
+- kind: example
+  label: Example 1
+  source: /home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf
+  page: 405
+  excerpt: 'EXAMPLE 1 Extra Examples An algorithm is called recursive if it solves a problem by reducing it to an instance of the same problem with smaller input. We will describe a variety of diﬀerent recursive algorithms in this section. Give a recursive algorithm for computing n!, where n is a nonnegative integer. Solution: We can build a recursive algorithm that ﬁnds n!, where n is a nonnegative integer, based on the recursive deﬁnition of n!, which speciﬁes that n! = n ⋅ (n − 1)! when n is a positive integer, and that 0! = 1.'
 ---
 
 ## Problem

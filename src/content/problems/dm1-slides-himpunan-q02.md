@@ -23,10 +23,8 @@ has_diagram: false
 has_illegible: false
 audit_notes:
 - Lecture slide example on set equality; the slide asks 'A = B?' and 'B = C?'.
-duplicate_of: dm1-slides-himpunan-q08
-also_appeared_in:
-- dm1-slides-himpunan-q08
-- dm1-slides-himpunan-q06
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

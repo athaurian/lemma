@@ -16,10 +16,8 @@ question_format: open
 verification: self-derived
 source_files:
 - Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 275 / book p. 270)
-duplicate_of: calc1-notes-varberg-calculus-c0268-q31
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0268-q31
-- calc1-notes-varberg-calculus-c0268-q29
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

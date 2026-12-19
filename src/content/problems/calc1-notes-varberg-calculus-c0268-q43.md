@@ -20,9 +20,8 @@ rubric_files:
 - Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 809, answers to odd-numbered problems)
 audit_notes:
 - The source figure is reproduced as a vector SVG extracted from the source page (region [82.8,469,182.7,538.2] pt).
-duplicate_of: calc1-notes-varberg-calculus-c0268-q45
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0268-q45
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

@@ -22,15 +22,8 @@ source_files:
 rubric_files: []
 has_diagram: false
 has_illegible: false
-duplicate_of: calc1-notes-varberg-calculus-c0366-q56
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0366-q56
-- calc1-notes-varberg-calculus-c0366-q55
-- calc1-notes-varberg-calculus-c0366-q52
-- calc1-notes-varberg-calculus-c0366-q51
-- calc1-notes-varberg-calculus-c0366-q50
-- calc1-notes-varberg-calculus-c0366-q48
-- calc1-notes-varberg-calculus-c0366-q47
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

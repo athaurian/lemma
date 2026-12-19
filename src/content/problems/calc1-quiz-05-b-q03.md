@@ -27,8 +27,7 @@ audit_notes:
 - Academic year and term inferred from the printed date (6 Nov 2026), which falls in the 2026/2027 odd semester.
 - The square root in the denominator is drawn as a vector path in the PDF, not text. It was confirmed from the page drawings in the statement, the solution, and the rubric, and from the fractional exponents $x^{3/2}$, $x^{1/2}$, $x^{-1/2}$ in the official solution.
 duplicate_of: null
-also_appeared_in:
-- calc1-quiz-05-a-q03
+also_appeared_in: []
 ---
 
 ## Problem

@@ -27,9 +27,8 @@ audit_notes:
 - 'Rubric-only unit: the statement was recovered from the solution PDF, which restates it. No separate problem sheet exists in the archive.'
 - Academic year and term inferred from the printed date (13 Nov 2026), which falls in the 2026/2027 odd semester.
 - The rubric evaluates the arctan term as -6/3 arctan(x/3), but the denominator x^2+3 needs a = sqrt(3). The correct term is -2 sqrt(3) arctan(x/sqrt(3)).
-duplicate_of: calc1-quiz-06-b-q03
-also_appeared_in:
-- calc1-quiz-06-b-q03
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

@@ -1,31 +1,33 @@
 ---
-id: "dm1-notes-rosen-discrete-math-8e-c0622-q40"
-course: "dm1"
-academic_year: "Unknown"
-term: "Unknown"
-assessment_type: "textbook"
-assessment_title: "Rosen, Discrete Mathematics and Its Applications, 8th ed. - Section 9.1 Exercises"
-paper_slug: "dm1-notes-rosen-discrete-math-8e-c0622"
+id: dm1-notes-rosen-discrete-math-8e-c0622-q40
+course: dm1
+academic_year: Unknown
+term: Unknown
+assessment_type: textbook
+assessment_title: Rosen, Discrete Mathematics and Its Applications, 8th ed. - Section 9.1 Exercises
+paper_slug: dm1-notes-rosen-discrete-math-8e-c0622
 question_number: 40
-question_label: "40"
+question_label: '40'
 points: null
-language: "en"
+language: en
 topics:
-  - "functions-and-sequences"
+- functions-and-sequences
 difficulty: 2
-question_format: "open"
-verification: "self-derived"
+question_format: open
+verification: self-derived
 source_files:
-  - "/home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf (p. 633)"
+- /home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf (p. 633)
 has_diagram: false
 has_illegible: false
 references:
-  - kind: example
-    label: Example 21
-    source: /home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf
-    page: 630
-    excerpt: EXAMPLE 21 Constructing S ◦ R. ◂ Composing the Parent Relation with Itself Let R be the relation on the set of all people such that (a, b) ∈ R if person a is a parent of person b. Then (a, c) ∈ R ◦ R if and only if there is a person b such that (a, b) ∈ R and (b, c) ∈ R, that is, if and only if there is a person b such that a is a parent of b and b is a parent of c. In other words, (a, c) ∈ R ◦ R if and only if a is a ◂ grandparent of c. The powers of a relation R can be recursively deﬁned from the deﬁnition of a composite of two relations.
-
+- kind: example
+  label: Example 21
+  source: /home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf
+  page: 630
+  excerpt: EXAMPLE 21 Constructing S ◦ R. ◂ Composing the Parent Relation with Itself Let R be the relation on the set of all people such that (a, b) ∈ R if person a is a parent of person b. Then (a, c) ∈ R ◦ R if and only if there is a person b such that (a, b) ∈ R and (b, c) ∈ R, that is, if and only if there is a person b such that a is a parent of b and b is a parent of c. In other words, (a, c) ∈ R ◦ R if and only if a is a ◂ grandparent of c. The powers of a relation R can be recursively deﬁned from the deﬁnition of a composite of two relations.
+duplicate_of: dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594-q38
+also_appeared_in:
+- dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594-q38
 ---
 
 ## Problem

@@ -25,8 +25,7 @@ has_diagram: false
 audit_notes:
 - Zero-one matrices are outside the locked dm1 taxonomy, so propositional-logic (Boolean operations) is the closest slug and boolean-matrices is proposed.
 duplicate_of: null
-also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0194-q115
+also_appeared_in: []
 ---
 
 ## Problem

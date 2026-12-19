@@ -27,8 +27,7 @@ audit_notes:
 - Academic year and term inferred from the printed date (Jumat, 14 November 2025).
 - Soal B numbers its two problems 1 and 3, so the second entry keeps the original label B-3.
 duplicate_of: null
-also_appeared_in:
-- dm1-postclass-quiz-09-ab-q02
+also_appeared_in: []
 ---
 
 ## Problem

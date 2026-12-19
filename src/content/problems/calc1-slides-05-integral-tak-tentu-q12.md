@@ -22,8 +22,7 @@ rubric_files: []
 has_diagram: false
 has_illegible: false
 duplicate_of: null
-also_appeared_in:
-- calc1-slides-05-integral-tak-tentu-q11
+also_appeared_in: []
 ---
 
 ## Problem

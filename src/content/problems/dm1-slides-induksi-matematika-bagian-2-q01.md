@@ -24,10 +24,8 @@ has_illegible: false
 audit_notes:
 - The slide deck prints an official worked solution for this example (pages 4-6), so the entry is tagged rubric-verified. No separate rubric document and no point weights exist.
 - Academic year and term are not printed on the slides.
-duplicate_of: dm1-slides-induksi-matematika-bagian-2-q02
-also_appeared_in:
-- dm1-slides-induksi-matematika-bagian-2-q02
-- dm1-slides-induksi-matematika-bagian-1-q01
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

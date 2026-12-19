@@ -24,9 +24,9 @@ source_files:
 rubric_files: []
 has_diagram: false
 has_illegible: false
-duplicate_of: null
+duplicate_of: dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594-q204
 also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0661-q41
+- dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594-q204
 ---
 
 ## Problem

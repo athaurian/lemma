@@ -21,11 +21,8 @@ rubric_files:
 - Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 809, answers to odd-numbered problems)
 audit_notes:
 - The velocity graph is a vector drawing and is not reproduced.
-duplicate_of: calc1-notes-varberg-calculus-c0268-q95
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0268-q95
-- calc1-notes-varberg-calculus-c0268-q96
-- calc1-notes-varberg-calculus-c0268-q94
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

@@ -19,9 +19,8 @@ verification_script: pipeline/verify/dm1-notes-rosen-discrete-math-8e-c0194-q03.
 source_files:
 - /home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf (p. 200)
 has_diagram: false
-duplicate_of: dm1-notes-rosen-discrete-math-8e-c0194-q04
-also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0194-q04
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

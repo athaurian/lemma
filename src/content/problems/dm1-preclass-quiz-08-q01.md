@@ -42,9 +42,8 @@ audit_notes:
 - SCeLE pre-class quiz attempt review, all answers marked correct (grade 100.00/100.00).
 - Moodle multianswer with five BENAR/SALAH sub-answers. choices lists the five statements and correct_choice lists the official verdict for each statement in order.
 - Academic year and term inferred from the printed quiz window (23 to 26 October 2026), the source does not print them.
-duplicate_of: dm1-preclass-quiz-08-q02
-also_appeared_in:
-- dm1-preclass-quiz-08-q02
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

@@ -24,11 +24,8 @@ has_illegible: false
 audit_notes:
 - The book prints the instruction once for the whole set; it is repeated in the statement so the problem stands alone. PDF page 429 is printed page 424.
 - The book prints no answer key for the review problems, so the limit was checked with SymPy.
-duplicate_of: calc1-notes-varberg-calculus-c0428-q22
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0428-q22
-- calc1-notes-varberg-calculus-c0428-q20
-- calc1-notes-varberg-calculus-c0428-q19
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

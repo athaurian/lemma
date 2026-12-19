@@ -22,17 +22,11 @@ source_files:
 rubric_files: []
 has_diagram: false
 duplicate_of: null
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0399-q193
-- calc1-notes-varberg-calculus-c0399-q192
-- calc1-notes-varberg-calculus-c0399-q191
-- calc1-notes-varberg-calculus-c0399-q190
-- calc1-notes-varberg-calculus-c0399-q189
+also_appeared_in: []
 references:
-  - kind: problem
-    label: Problem 16
-    id: calc1-notes-varberg-calculus-c0399-q183
-
+- kind: problem
+  label: Problem 16
+  id: calc1-notes-varberg-calculus-c0399-q183
 ---
 
 ## Problem

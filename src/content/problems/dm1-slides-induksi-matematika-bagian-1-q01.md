@@ -25,10 +25,8 @@ audit_notes:
 - No rubric or answer key exists for this slide deck. The solution is a self-derived induction proof.
 - The deck prints no academic year, term, or point weights, so those fields are Unknown or null.
 - Only this Contoh Soal states a task. The infinite-ladder analogy (p. 4-5, 7), the induction principle (p. 6, 8), and the well-ordering validity proof (p. 9-10) are exposition and were not extracted as problems.
-duplicate_of: dm1-slides-induksi-matematika-bagian-2-q02
-also_appeared_in:
-- dm1-slides-induksi-matematika-bagian-2-q02
-- dm1-slides-induksi-matematika-bagian-2-q01
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

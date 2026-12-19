@@ -25,9 +25,8 @@ audit_notes:
 - 'Rubric-only unit: the statement was recovered from the solution PDF, which restates it. No separate problem sheet exists in the archive.'
 - Academic year and term inferred from the printed date (27 November 2026) and the archive filename.
 - The solution's Venn diagram (M only / both / IK only) is reproduced as a TikZ figure from the numbers printed in the source.
-duplicate_of: dm1-postclass-quiz-07-ab-q09
-also_appeared_in:
-- dm1-postclass-quiz-07-ab-q09
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

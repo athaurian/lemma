@@ -22,11 +22,8 @@ source_files:
 rubric_files: []
 has_diagram: false
 has_illegible: false
-duplicate_of: calc1-notes-varberg-calculus-c0414-q51
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0414-q51
-- calc1-slides-07-integral-tentu-q14
-- calc1-slides-06-q30
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

@@ -22,27 +22,8 @@ source_files:
 rubric_files: []
 has_diagram: false
 has_illegible: false
-duplicate_of: calc1-notes-varberg-calculus-c0329-q20
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0329-q20
-- calc1-notes-varberg-calculus-c0329-q19
-- calc1-notes-varberg-calculus-c0329-q18
-- calc1-notes-varberg-calculus-c0329-q16
-- calc1-notes-varberg-calculus-c0329-q15
-- calc1-notes-varberg-calculus-c0329-q14
-- calc1-notes-varberg-calculus-c0329-q13
-- calc1-notes-varberg-calculus-c0329-q12
-- calc1-notes-varberg-calculus-c0329-q11
-- calc1-notes-varberg-calculus-c0329-q10
-- calc1-notes-varberg-calculus-c0329-q09
-- calc1-notes-varberg-calculus-c0329-q08
-- calc1-notes-varberg-calculus-c0329-q07
-- calc1-notes-varberg-calculus-c0329-q06
-- calc1-notes-varberg-calculus-c0329-q05
-- calc1-notes-varberg-calculus-c0329-q04
-- calc1-notes-varberg-calculus-c0329-q03
-- calc1-notes-varberg-calculus-c0329-q02
-- calc1-notes-varberg-calculus-c0329-q01
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

@@ -22,8 +22,7 @@ rubric_files: []
 has_diagram: false
 has_illegible: false
 duplicate_of: null
-also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0428-q178
+also_appeared_in: []
 ---
 
 ## Problem

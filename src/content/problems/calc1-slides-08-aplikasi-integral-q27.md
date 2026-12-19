@@ -27,11 +27,8 @@ audit_notes:
 - Exercise from the Latihan slide. No answer key is printed, so the answer was computed and checked with SymPy.
 - The phase difference between the two trigonometric arguments is 5, not a multiple of pi/2, so the speed is not constant and the length integral has no elementary closed form. It is evaluated numerically.
 - The slide prints no academic year or term, so both fields are Unknown.
-duplicate_of: calc1-slides-08-aplikasi-integral-q28
-also_appeared_in:
-- calc1-slides-08-aplikasi-integral-q28
-- calc1-aplikasi-integral-q16
-- calc1-aplikasi-integral-q15
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

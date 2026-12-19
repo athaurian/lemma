@@ -24,8 +24,7 @@ has_illegible: false
 audit_notes:
 - The slide's displayed answer omits the chain-rule factor 3x^2. The solution here applies the chain rule.
 duplicate_of: null
-also_appeared_in:
-- calc1-slides-07-integral-tentu-q11
+also_appeared_in: []
 ---
 
 ## Problem

@@ -21,13 +21,11 @@ source_files:
 rubric_files: []
 has_diagram: false
 duplicate_of: null
-also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0404-q39
+also_appeared_in: []
 references:
-  - kind: problem
-    label: Exercise 10
-    id: dm1-notes-rosen-discrete-math-8e-c0404-q28
-
+- kind: problem
+  label: Exercise 10
+  id: dm1-notes-rosen-discrete-math-8e-c0404-q28
 ---
 
 ## Problem

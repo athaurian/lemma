@@ -22,16 +22,14 @@ source_files:
 - /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 425)
 rubric_files: []
 has_diagram: true
-duplicate_of: calc1-notes-varberg-calculus-c0414-q09
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0414-q09
+duplicate_of: null
+also_appeared_in: []
 references:
-  - kind: section
-    label: Section 4.5
-    source: /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf
-    page: 222
-    excerpt: Section 4.5 Graphing Functions Using Calculus Figure 1 f" – 0 – 公2 + 0 0 – 0 217 Thus, the critical points are - 2, 0, and 2; we quickly discover (Figure 1) that f¿1x2 7 0 on 1- q , - 22 and 12, q 2 and that f¿1x2 6 0 on 1- 2, 02 and (0, 2). These facts tell us where f is increasing and where it is decreasing; they also confirm that f1- 22 = 2 is a local maximum value and that f122 = - 2 is a local minimum value. Differentiating again, we get
-
+- kind: section
+  label: Section 4.5
+  source: /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf
+  page: 222
+  excerpt: Section 4.5 Graphing Functions Using Calculus Figure 1 f" – 0 – 公2 + 0 0 – 0 217 Thus, the critical points are - 2, 0, and 2; we quickly discover (Figure 1) that f¿1x2 7 0 on 1- q , - 22 and 12, q 2 and that f¿1x2 6 0 on 1- 2, 02 and (0, 2). These facts tell us where f is increasing and where it is decreasing; they also confirm that f1- 22 = 2 is a local maximum value and that f122 = - 2 is a local minimum value. Differentiating again, we get
 ---
 
 ## Problem

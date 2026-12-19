@@ -20,10 +20,7 @@ source_files:
 - /home/renowned/Library/Kenneth H. Rosen/Discrete Mathematics and Its Applications, 8th Edition (96)/Discrete Mathematics and Its Applications, - Kenneth H. Rosen.pdf (p. 202)
 has_diagram: false
 duplicate_of: null
-also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0194-q41
-- dm1-notes-rosen-discrete-math-8e-c0194-q40
-- dm1-notes-rosen-discrete-math-8e-c0194-q39
+also_appeared_in: []
 ---
 
 ## Problem

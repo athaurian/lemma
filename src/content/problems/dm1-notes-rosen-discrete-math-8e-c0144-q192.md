@@ -20,12 +20,8 @@ source_files:
 rubric_files: []
 has_diagram: false
 has_illegible: false
-duplicate_of: dm1-notes-rosen-discrete-math-8e-c0144-q194
-also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0144-q194
-- dm1-notes-rosen-discrete-math-8e-c0144-q193
-- dm1-notes-rosen-discrete-math-8e-c0144-q191
-- dm1-notes-rosen-discrete-math-8e-c0144-q190
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

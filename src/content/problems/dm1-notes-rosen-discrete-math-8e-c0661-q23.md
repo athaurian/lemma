@@ -25,9 +25,7 @@ has_illegible: false
 audit_notes:
 - Graph reconstructed from the PDF vector drawing commands (vertices, edge strokes, arrowhead orientation), not from the text layer.
 duplicate_of: null
-also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0661-q22
-- dm1-notes-rosen-discrete-math-8e-c0661-q21
+also_appeared_in: []
 ---
 
 ## Problem

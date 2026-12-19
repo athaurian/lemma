@@ -27,9 +27,8 @@ audit_notes:
 - The dispatched rubric file solusi_rubrik_kuis_8_kode_a.pdf covers a different Quiz 8 paper (dated 27 Nov 2026), transcribed separately as q04-q06.
 - Academic year and term inferred from the printed date 21 Nov 2025. The paper prints no academic year.
 - The source solution writes the exponential factor as e^... with the exponent elided. The full exponent is x^2-4x.
-duplicate_of: calc1-quiz-08-b-q02
-also_appeared_in:
-- calc1-quiz-08-b-q02
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

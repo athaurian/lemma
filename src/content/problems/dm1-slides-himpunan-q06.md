@@ -24,10 +24,8 @@ has_illegible: false
 audit_notes:
 - Lecture slide example on set difference; the right-hand sides are blank in the source.
 - The slide also carries a generic Venn diagram illustration with labels U, A, B and no problem data, so it is not reproduced.
-duplicate_of: dm1-slides-himpunan-q08
-also_appeared_in:
-- dm1-slides-himpunan-q08
-- dm1-slides-himpunan-q02
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

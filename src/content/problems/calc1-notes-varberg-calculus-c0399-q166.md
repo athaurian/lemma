@@ -24,14 +24,12 @@ has_diagram: false
 audit_notes:
 - The circuit topology of Figure 5 could not be verified from the text extraction. The component values printed next to the figure were used.
 duplicate_of: null
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0399-q165
+also_appeared_in: []
 references:
-  - kind: figure
-    label: Figure 5
-    source: /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf
-    page: 419
-
+- kind: figure
+  label: Figure 5
+  source: /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf
+  page: 419
 ---
 
 ## Problem

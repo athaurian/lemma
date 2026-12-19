@@ -22,8 +22,7 @@ source_files:
 rubric_files: []
 has_diagram: false
 duplicate_of: null
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0414-q64
+also_appeared_in: []
 ---
 
 ## Problem

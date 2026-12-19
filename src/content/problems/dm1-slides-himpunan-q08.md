@@ -24,9 +24,7 @@ has_illegible: false
 audit_notes:
 - Lecture slide exercise; no answers are printed in the deck.
 duplicate_of: null
-also_appeared_in:
-- dm1-slides-himpunan-q06
-- dm1-slides-himpunan-q02
+also_appeared_in: []
 ---
 
 ## Problem

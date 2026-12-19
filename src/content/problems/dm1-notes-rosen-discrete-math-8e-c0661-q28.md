@@ -23,12 +23,11 @@ rubric_files: []
 has_diagram: false
 has_illegible: false
 references:
-  - kind: problem
-    id: dm1-notes-rosen-discrete-math-8e-c0661-q03
-duplicate_of: null
+- kind: problem
+  id: dm1-notes-rosen-discrete-math-8e-c0661-q03
+duplicate_of: dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594-q190
 also_appeared_in:
-- dm1-notes-rosen-discrete-math-8e-c0661-q27
-- dm1-notes-rosen-discrete-math-8e-c0661-q26
+- dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0594-q190
 ---
 
 ## Problem

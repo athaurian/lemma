@@ -21,10 +21,8 @@ source_files:
 rubric_files:
 - /home/renowned/Library/Dale Varberg/Calculus Early Transcendentals_ Pearson New International Edition (266)/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 817, answers to odd-numbered problems)
 has_diagram: false
-duplicate_of: calc1-notes-varberg-calculus-c0414-q39
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0414-q39
-- calc1-notes-af-lecture-notes-integral-tak-tentu-teknik-integral-q26
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

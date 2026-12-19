@@ -27,8 +27,7 @@ audit_notes:
 - Academic year and term inferred from the printed date (13 Nov 2026), which falls in the 2026/2027 odd semester.
 - The rubric on p. 4 contains an empty bullet with no text after the '3 poin' item for the half-angle identity. It was skipped.
 duplicate_of: null
-also_appeared_in:
-- calc1-quiz-06-a-q02
+also_appeared_in: []
 ---
 
 ## Problem

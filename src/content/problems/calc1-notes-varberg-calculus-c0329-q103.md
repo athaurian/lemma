@@ -22,11 +22,8 @@ source_files:
 rubric_files: []
 has_diagram: false
 has_illegible: false
-duplicate_of: calc1-notes-varberg-calculus-c0329-q105
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0329-q105
-- calc1-notes-varberg-calculus-c0329-q104
-- calc1-notes-varberg-calculus-c0329-q102
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem

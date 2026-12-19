@@ -18,11 +18,8 @@ source_files:
 - Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 284 / book p. 279)
 rubric_files:
 - Library/Dale Varberg/Calculus Early Transcendentals_ Pearson Ne - Dale Varberg.pdf (PDF p. 809, answers to odd-numbered problems)
-duplicate_of: calc1-notes-varberg-calculus-c0268-q85
-also_appeared_in:
-- calc1-notes-varberg-calculus-c0268-q85
-- calc1-notes-varberg-calculus-c0268-q86
-- calc1-notes-varberg-calculus-c0268-q84
+duplicate_of: null
+also_appeared_in: []
 ---
 
 ## Problem
