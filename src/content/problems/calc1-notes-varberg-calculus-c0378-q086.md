@@ -35,4 +35,4 @@ Substitute $u = 4-x^2$.
 
 ## Solution
 
-Let $u = 4-x^2$, so $x^2 = 4-u$ and $du = -2x\,dx$, with $x^3 dx = x^2\cdot x\,dx = (4-u)\left(-\frac{du}{2}\right)$. Then $\frac{1}{2}\int(4-u)u^{1/2}du = \frac{4}{3}u^{3/2} - \frac{1}{5}u^{5/2} + C = \boxed{\frac{4(4-x^2)^{3/2}}{3} - \frac{(4-x^2)^{5/2}}{5} + C}$.
+Let $u = 4-x^2$, so $x^2 = 4-u$ and $du = -2x\,dx$, with $x^3 dx = x^2\cdot x\,dx = (4-u)\left(-\frac{du}{2}\right)$. Then $-\frac{1}{2}\int(4-u)u^{1/2}du = -\frac{4}{3}u^{3/2} + \frac{1}{5}u^{5/2} + C = \boxed{-\frac{4(4-x^2)^{3/2}}{3} + \frac{(4-x^2)^{5/2}}{5} + C}$.

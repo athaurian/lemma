@@ -35,4 +35,4 @@ Substitute $u = 4-z^4$.
 
 ## Solution
 
-Let $u = 4-z^4$, so $z^4 = 4-u$ and $du = -4z^3 dz$, with $z^7 dz = z^4\cdot z^3 dz = (4-u)\left(-\frac{du}{4}\right)$. Then $\frac{1}{4}\int\frac{4-u}{u^2}du = \frac{1}{4}\left(\frac{4}{u} - \ln|u|\right) + C = \boxed{\frac{1}{4-z^4} - \frac{\ln|4-z^4|}{4} + C}$.
+Let $u = 4-z^4$, so $z^4 = 4-u$ and $du = -4z^3 dz$, with $z^7 dz = z^4\cdot z^3 dz = (4-u)\left(-\frac{du}{4}\right)$. Then $-\frac{1}{4}\int\frac{4-u}{u^2}du = -\frac{1}{4}\left(-\frac{4}{u} - \ln|u|\right) + C = \frac{1}{u} + \frac{\ln|u|}{4} + C = \boxed{\frac{1}{4-z^4} + \frac{\ln|4-z^4|}{4} + C}$.
