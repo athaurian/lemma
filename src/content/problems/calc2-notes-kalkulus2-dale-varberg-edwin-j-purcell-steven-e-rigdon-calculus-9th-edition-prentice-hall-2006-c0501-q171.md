@@ -1,0 +1,39 @@
+---
+id: "calc2-notes-kalkulus2-dale-varberg-edwin-j-purcell-steven-e-rigdon-calculus-9th-edition-prentice-hall-2006-c0501-q171"
+course: "calc2"
+academic_year: "Unknown"
+term: "Unknown"
+assessment_type: "textbook"
+assessment_title: "Varberg Calculus 9e - Chapter 9 Infinite Series - Chapter Review - Sample Test Problems"
+paper_slug: "calc2-notes-kalkulus2-dale-varberg-edwin-j-purcell-steven-e-rigdon-calculus-9th-edition-prentice-hall-2006-c0501-review-sample-test"
+question_number: 25
+question_label: "Sample Test 25"
+points: null
+language: "en"
+topics:
+  - "sequences-and-series"
+difficulty: 1
+question_format: "open"
+verification: "self-derived"
+verification_script: null
+source_files:
+  - "npc-guide/semester-2/Kalku2/(Materi-Jadwal)/KALKULUS2 - Dale Varberg, Edwin J. Purcell, Steven E. Rigdon. Calculus, 9th Edition, Prentice Hall, 2006.pdf (p. 515)"
+rubric_files: []
+has_diagram: false
+---
+
+## Problem
+
+In Problems 19-32, indicate whether the given series converges or diverges and give a reason for your conclusion.
+
+$$\sum_{n=1}^{\infty}(-1)^{n+1}\frac{n+1}{10n+12}$$
+
+## Hint
+
+Find the limit of $\frac{n+1}{10n+12}$.
+
+## Solution
+
+The absolute value of the $n$th term is $\frac{n+1}{10n+12}$, and
+$$\lim_{n \to \infty}\frac{n+1}{10n+12} = \frac{1}{10} \ne 0.$$
+The terms of the series do not tend to $0$. By the $n$th term test, the series diverges.

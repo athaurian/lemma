@@ -1,0 +1,44 @@
+---
+id: calc2-notes-kalkulus2-dale-varberg-edwin-j-purcell-steven-e-rigdon-calculus-9th-edition-prentice-hall-2006-c0151-q145
+course: calc2
+academic_year: Unknown
+term: Unknown
+assessment_type: textbook
+assessment_title: Varberg Calculus 9e - Review and Preview Problems (Chapter 2)
+paper_slug: calc2-notes-kalkulus2-dale-varberg-edwin-j-purcell-steven-e-rigdon-calculus-9th-edition-prentice-hall-2006-c0151-rp2
+question_number: 9
+question_label: '9'
+points: null
+language: en
+topics:
+- derivative-and-integral-review
+difficulty: 2
+question_format: open
+verification: computed-verified
+verification_script: pipeline/verify/calc2-notes-kalkulus2-dale-varberg-edwin-j-purcell-steven-e-rigdon-calculus-9th-edition-prentice-hall-2006-c0151-q145.py
+rubric_files: []
+source_files:
+- npc-guide/semester-2/Kalku2/(Materi-Jadwal)/KALKULUS2 - Dale Varberg, Edwin J. Purcell, Steven E. Rigdon. Calculus, 9th Edition, Prentice Hall, 2006.pdf (PDF p. 159 / book p. 150)
+has_diagram: false
+---
+
+## Problem
+
+Find the derivative $f'(x)$ of the given function:
+
+$$f(x) = (x^2-1)\cos 2x$$
+
+## Hint
+
+Use the product rule together with the chain rule for $\cos 2x$.
+
+## Solution
+
+By the product rule,
+
+$$
+f'(x) = \frac{d}{dx}(x^2-1)\cdot \cos 2x + (x^2-1)\cdot \frac{d}{dx}\cos 2x
+= 2x\cos 2x - 2(x^2-1)\sin 2x.
+$$
+
+$$\boxed{f'(x) = 2x\cos 2x - 2(x^2-1)\sin 2x}$$

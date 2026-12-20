@@ -1,0 +1,41 @@
+---
+id: "calc2-notes-kalkulus2-dale-varberg-edwin-j-purcell-steven-e-rigdon-calculus-9th-edition-prentice-hall-2006-c0551-q468"
+course: "calc2"
+academic_year: "Unknown"
+term: "Unknown"
+assessment_type: "textbook"
+assessment_title: "Varberg Calculus 9e - Chapter 11 Geometry in Space and Vectors - Problem Set 11.5"
+paper_slug: "calc2-notes-kalkulus2-dale-varberg-edwin-j-purcell-steven-e-rigdon-calculus-9th-edition-prentice-hall-2006-c0551-ps115"
+question_number: 15
+question_label: "11.5 Exercise 15"
+points: null
+language: "en"
+topics:
+  - "multivariable-functions"
+difficulty: 2
+question_format: "open"
+verification: "self-derived"
+verification_script: null
+source_files:
+  - "npc-guide/semester-2/Kalku2/(Materi-Jadwal)/KALKULUS2 - Dale Varberg, Edwin J. Purcell, Steven E. Rigdon. Calculus, 9th Edition, Prentice Hall, 2006.pdf (p. 596)"
+rubric_files: []
+has_diagram: false
+---
+
+## Problem
+
+15. If $\mathbf{r}(t) = e^{-t}\mathbf{i} - \ln(t^2)\mathbf{j}$, find $D_t[\mathbf{r}(t)\cdot\mathbf{r}'(t)]$.
+
+## Hint
+
+Use $D_t[\mathbf{r}\cdot\mathbf{r}'] = \mathbf{r}'\cdot\mathbf{r}' + \mathbf{r}\cdot\mathbf{r}''$.
+
+## Solution
+
+$\mathbf{r}'(t) = -e^{-t}\mathbf{i} - \frac{2}{t}\mathbf{j}$ and $\mathbf{r}''(t) = e^{-t}\mathbf{i} + \frac{2}{t^2}\mathbf{j}$.
+
+$$\mathbf{r}'\cdot\mathbf{r}' = e^{-2t} + \frac{4}{t^2}, \qquad \mathbf{r}\cdot\mathbf{r}'' = e^{-2t} - \frac{2\ln(t^2)}{t^2}.$$
+
+Adding,
+
+$$D_t[\mathbf{r}\cdot\mathbf{r}'] = 2e^{-2t} + \frac{4}{t^2} - \frac{2\ln(t^2)}{t^2}.$$

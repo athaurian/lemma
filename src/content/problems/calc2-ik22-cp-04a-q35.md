@@ -1,0 +1,45 @@
+---
+id: "calc2-ik22-cp-04a-q35"
+course: "calc2"
+academic_year: "2022/2023"
+term: "Even"
+assessment_type: "worksheet"
+assessment_title: "Class Participation Irisan Kerucut (CP04A)"
+paper_slug: "calc2-ik22-cp-04a"
+question_number: 35
+question_label: "B15"
+points: null
+language: "id"
+topics:
+  - "conic-sections"
+difficulty: 1
+question_format: "open"
+verification: "computed-verified"
+verification_script: "pipeline/verify/calc2-ik22-cp-04a-q35.py"
+source_files:
+  - "previous-years/ik-22/semester-2/Kalkulus 2/Class Participation/CP04A - Irisan Kerucut.pdf (p. 2)"
+rubric_files: []
+has_diagram: false
+---
+
+## Problem
+
+Bagian B
+
+Tentukan persamaan kerucut yang memenuhi parameter-parameter berikut ini.
+
+Hiperbola, focus $(0, -5)$, vertex $(0, -4)$
+
+## Hint
+
+Both points lie on the $y$-axis, so the transverse axis is vertical with $a = 4$ and $c = 5$. Then $b^{2} = c^{2} - a^{2}$.
+
+## Solution
+
+The focus and the vertex lie on the $y$-axis, so the transverse axis is vertical with center at the origin and
+
+$$a = 4, \qquad c = 5, \qquad b^{2} = c^{2} - a^{2} = 25 - 16 = 9.$$
+
+Hence
+
+$$\frac{y^{2}}{16} - \frac{x^{2}}{9} = 1.$$
