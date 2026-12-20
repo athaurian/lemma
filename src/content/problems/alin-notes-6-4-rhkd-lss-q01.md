@@ -1,0 +1,45 @@
+---
+id: "alin-notes-6-4-rhkd-lss-q01"
+course: "alin"
+academic_year: "Unknown"
+term: "Unknown"
+assessment_type: "notes"
+assessment_title: "Aljabar Linear - 6.4 Ruang Hasil Kali Dalam (Kuadrat Terkecil)"
+paper_slug: "alin-notes-6-4-rhkd-lss"
+question_number: 1
+question_label: "Persamaan garis dengan SPL"
+points: null
+language: "id"
+topics:
+  - "linear-systems"
+difficulty: 1
+question_format: "open"
+verification: "computed-verified"
+verification_script: "pipeline/verify/alin-notes-6-4-rhkd-lss-q01.py"
+source_files:
+  - "previous-years/ik-22/semester-2/Aljabar Linear/Materi/6.4 RHKD LSS.pdf (p. 5)"
+rubric_files: []
+has_diagram: false
+audit_notes:
+  - "The slide states the line through (1, 3) and (5, 2) but its worked solution substitutes (1, 5) and (3, 11) and obtains y = 3x + 2. The solution here follows the stated points."
+---
+
+## Problem
+
+Tentukan persamaan garis melalui $(1, 3)$ dan $(5, 2)$.
+
+## Hint
+
+Write the line as $y = ax + b$. Each point gives one linear equation in $a$ and $b$.
+
+## Solution
+
+Substitute the two points into $y = ax + b$:
+
+$$a + b = 3, \qquad 5a + b = 2.$$
+
+Subtracting the first equation from the second gives $4a = -1$, so $a = -\frac{1}{4}$ and $b = 3 - a = \frac{13}{4}$.
+
+$$\boxed{y = -\frac{1}{4}x + \frac{13}{4}}$$
+
+Check: at $x = 5$, $-\frac{5}{4} + \frac{13}{4} = \frac{8}{4} = 2$.

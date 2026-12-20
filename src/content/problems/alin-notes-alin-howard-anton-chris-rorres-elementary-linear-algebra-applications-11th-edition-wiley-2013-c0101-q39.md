@@ -1,0 +1,41 @@
+---
+id: "alin-notes-alin-howard-anton-chris-rorres-elementary-linear-algebra-applications-11th-edition-wiley-2013-c0101-q39"
+course: "alin"
+academic_year: "Unknown"
+term: "Unknown"
+assessment_type: "textbook"
+assessment_title: "Anton, Elementary Linear Algebra: Applications Version, 11th Edition - Exercise Set 1.10 (Leontief Input-Output Models)"
+paper_slug: "alin-anton-11e-es110"
+question_number: 0
+question_label: "TF(b)"
+language: "en"
+topics:
+  - "matrix-algebra"
+  - "linear-systems"
+difficulty: 1
+question_format: "true-false"
+choices:
+  - key: "True"
+    text: "True"
+  - key: "False"
+    text: "False"
+correct_choice: "True"
+verification: "self-derived"
+source_files:
+  - "npc-guide/semester-2/Alin/(Materi-Jadwal)/ALIN - Howard Anton, Chris Rorres. Elementary Linear Algebra Applications, 11th Edition, Wiley, 2013.pdf (p. 115)"
+rubric_files: []
+has_diagram: false
+---
+## Problem
+
+TF. In parts (a)-(e) determine whether the statement is true or false, and justify your answer.
+
+(b) A closed economy is an economy that has no open sectors.
+
+## Hint
+
+Check the definitions of closed and open economies in the text.
+
+## Solution
+
+**True.** By definition, economies with no open sectors are called closed economies, and economies with one or more open sectors are called open economies.
