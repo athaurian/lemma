@@ -1034,8 +1034,22 @@ hr {
 }
 
 :is(.problem-statement, .fold-body, .choice-text) :is(th, td) {
-  border: 1px solid var(--ink);
+  border: 0;
+  border-bottom: 1px solid var(--hair);
   padding: var(--space-1) var(--space-2);
+  text-align: left;
+  /* Baseline alignment keeps mixed text and KaTeX on one line height. */
+  vertical-align: baseline;
+}
+
+/* Column separators only: the table is not enclosed in a border. The rule
+   rides the right edge so every cell keeps the same text offsets. */
+:is(.problem-statement, .fold-body, .choice-text) :is(th, td):not(:last-child) {
+  border-right: 1px solid var(--hair);
+}
+
+:is(.problem-statement, .fold-body, .choice-text) th {
+  border-bottom: 1px solid var(--ink);
 }
 
 .problem-statement blockquote {
@@ -1355,7 +1369,7 @@ hr {
 
 .question-list th,
 .paper-table th {
-  padding: 0 var(--space-1) var(--space-2);
+  padding: 0 var(--space-2) var(--space-2);
   border-bottom: 1px solid var(--ink);
   color: var(--muted);
   font-size: 0.75rem;
@@ -1365,7 +1379,7 @@ hr {
 
 .question-list th + th,
 .paper-table th + th {
-  padding-left: var(--space-3);
+  border-left: 1px solid var(--hair);
 }
 
 .question-list th:last-child,
@@ -1375,7 +1389,7 @@ hr {
 
 .question-summary td,
 .paper-table td {
-  padding: var(--space-2) var(--space-1);
+  padding: var(--space-2);
   border-bottom: 1px solid var(--hair);
   vertical-align: baseline;
 }
@@ -1390,7 +1404,7 @@ hr {
 
 .question-summary td + td,
 .paper-table td + td {
-  padding-left: var(--space-3);
+  border-left: 1px solid var(--hair);
 }
 
 .paper-table .paper-title a {
@@ -1407,9 +1421,18 @@ hr {
   white-space: nowrap;
 }
 
+.paper-head .paper-meta {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
 .paper-head .paper-type {
-  /* The badge is followed directly by the meta text with no space in the markup. */
-  margin-right: 0.55em;
+  /* A vertical rule separates the badge from the metadata text, which follows
+     directly in the markup. The gap above supplies the space on the right. */
+  padding-right: var(--space-2);
+  border-right: 1px solid var(--hair);
 }
 
 
@@ -1720,7 +1743,7 @@ hr {
 }
 
 .shortcut-table th {
-  padding: 0 0 var(--space-1);
+  padding: 0 var(--space-2) var(--space-1);
   border-bottom: 1px solid var(--hair);
   color: var(--muted);
   font-size: 0.75rem;
@@ -1728,12 +1751,16 @@ hr {
 }
 
 .shortcut-table td {
-  padding: var(--space-1) 0;
+  padding: var(--space-1) var(--space-2);
   vertical-align: top;
 }
 
 .shortcut-table td:first-child {
   width: 8ch;
+}
+
+.shortcut-table :is(th, td) + :is(th, td) {
+  border-left: 1px solid var(--hair);
 }
 
 .progress-actions {
@@ -1791,15 +1818,20 @@ hr {
 
 .audit-table th,
 .audit-table td {
-  border: 1px solid var(--hair);
+  border: 0;
+  border-bottom: 1px solid var(--hair);
   padding: var(--space-1) var(--space-2);
   text-align: left;
   vertical-align: top;
   overflow-wrap: anywhere;
 }
 
+.audit-table :is(th, td) + :is(th, td) {
+  border-left: 1px solid var(--hair);
+}
+
 .audit-table th {
-  border-color: var(--ink);
+  border-bottom: 1px solid var(--ink);
   font-weight: 700;
 }
 

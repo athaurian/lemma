@@ -60,13 +60,22 @@ jobs:
           "$RUNNER_TEMP/fontenv/bin/pip" install fonttools brotli
       - name: Font tooling on PATH
         run: echo "$RUNNER_TEMP/fontenv/bin" >> "$GITHUB_PATH"
+      - name: Node compile cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/node-compile
+          # Node validates entries itself, so a coarse key is enough.
+          key: node-compile-${{ runner.os }}-${{ hashFiles('bun.lock') }}
+          restore-keys: |
+            node-compile-${{ runner.os }}-
       - name: Build with the project-page base path
         # --bun is about 3x faster but OOMs on the full corpus (Bun ignores
         # heap flags), so CI uses the Node runtime with an explicit heap.
         run: bun run build
         env:
-          NODE_OPTIONS: --max-old-space-size=8192
-        env:
+          NODE_OPTIONS: --max-old-space-size=8192 --max-semi-space-size=64
+          UV_THREADPOOL_SIZE: 16
+          NODE_COMPILE_CACHE: .cache/node-compile
           ASTRO_BASE: /lemma
       - name: Verify the built output
         run: bun pipeline/scripts/verify_dist.mjs

@@ -6,6 +6,7 @@ import remarkMath from "remark-math";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
+import { SUBSET_PAPERS, SUBSET_PROBLEMS } from "../data/ui-subset";
 import type { Course } from "./courses";
 import { normalizeDisplayMath } from "./display-math";
 import { normalizeLetteredLists } from "./lettered-lists";
@@ -50,12 +51,20 @@ export function languageLabel(v: string): string {
 
 const problemCache = new Map<string, Problem[]>();
 
+// `LEMMA_SUBSET=1` restricts the build to the curated UI corpus in
+// `src/data/ui-subset.ts`. The astro config writes a marker into `dist` so a
+// subset build can never pass as the real site.
+const SUBSET_MODE = typeof process !== "undefined" && process.env.LEMMA_SUBSET === "1";
+
 export async function getProblems(course?: Course): Promise<Problem[]> {
   const key = course ?? "all";
   const cached = problemCache.get(key);
   if (cached) return cached;
   const all = await getCollection("problems");
-  const filtered = course ? all.filter((p) => p.data.course === course) : all;
+  const scoped = SUBSET_MODE
+    ? all.filter((p) => SUBSET_PAPERS.has(p.data.paper_slug) || SUBSET_PROBLEMS.has(p.id))
+    : all;
+  const filtered = course ? scoped.filter((p) => p.data.course === course) : scoped;
   filtered.sort(
     (a, b) =>
       a.data.paper_slug.localeCompare(b.data.paper_slug) ||
