@@ -765,8 +765,8 @@
   "dm2": {
   "number-theory": {
     "week": "Weeks 1-3",
-    "outcome": "Topik ini akan mengulas secara singkat beberapa konsep penting teori bilangan, kajian bilangan bulat dan sifat-sifatnya.",
-    "outcomeEn": "Review the core concepts of number theory, the study of the integers and their properties.",
+    "outcome": "Ketika dihadapkan pada permasalahan aritmetika modular, mahasiswa mampu: a. menjelaskan pentingnya mempelajari algoritma pembagian b. menjelaskan properti dan teorema terkait aritmetika modular c. menjelaskan kaitan aritmetika modular dengan permasalahan dalam bidang ilmu komputer",
+    "outcomeEn": "Given modular arithmetic problems: explain why the division algorithm matters, explain the properties and theorems of modular arithmetic, and explain how modular arithmetic connects to problems in computer science.",
     "prerequisites": [
       "Matematika Diskrit 1 material (proof methods), not a formal prerequisite"
     ],
@@ -855,8 +855,8 @@
   },
   "advanced-counting": {
     "week": "Weeks 4-7",
-    "outcome": "Topik ini akan mempelajari berbagai masalah pencacahan yang dapat dimodelkan dengan menggunakan relasi rekurensi, serta penggunaan fungsi pembangkit untuk menyelesaikan relasi rekursif dan untuk membuktikan permasalahan kombinatorial.",
-    "outcomeEn": "Model counting problems with recurrence relations, and use generating functions to solve recurrences and prove combinatorial results.",
+    "outcome": "Jika diberikan sebuah deskripsi permasalahan terkait teknik berhitung lanjut (khususnya relasi rekurensi), mahasiswa mampu: a. memodelkan permasalahan tersebut ke dalam fungsi rekurensi matematis b. memahami bagaimana sebuah persamaan dapat dikatakan sebagai solusi dari sebuah fungsi rekurensi",
+    "outcomeEn": "Given a problem description in advanced counting (recurrence relations in particular): model the problem as a mathematical recurrence, and understand what makes an equation a solution of a recurrence.",
     "prerequisites": [
       "Matematika Diskrit 1 material (counting rules), not a formal prerequisite"
     ],
@@ -924,8 +924,8 @@
   },
   "relations": {
     "week": "Weeks 8-12",
-    "outcome": "Topik ini akan mempelajari struktur relasi antar elemen yang disebut relasi termasuk terminologi dasar, properti, kelas, dan representasinya.",
-    "outcomeEn": "Study relations between elements: basic terminology, properties, classes, and representations.",
+    "outcome": "Jika diberikan relasi pada sebuah himpunan (relasi dari suatu himpunan ke himpunan itu sendiri), dengan karakteristik tertentu mahasiswa mampu: a. menentukan kelas relasinya; b. membuat penutup relasinya c. membuat relasi ekivalen d. membuat relasi terurut",
+    "outcomeEn": "Given a relation on a set with certain characteristics: determine its class, build its closures, and construct equivalence and order relations.",
     "prerequisites": [
       "Matematika Diskrit 1 material (sets and functions), not a formal prerequisite"
     ],
@@ -1009,8 +1009,8 @@
   },
   "graphs": {
     "week": "Weeks 13-16",
-    "outcome": "Topik ini akan memperkenalkan konsep dasar teori graf dan menyajikan banyak model graf yang berbeda, dan memecahkan berbagai macam masalah menggunakan graf.",
-    "outcomeEn": "Introduce basic graph theory, present many graph models, and solve varied problems with graphs.",
+    "outcome": "Jika diberikan sebuah graf, mahasiswa mampu: a. menyebutkan jenis graf tersebut b. menyebutkan properti graf tersebut, terkait jumlah verteks, jumlah edge, jumlah degree setiap verteks, dan kaitan ketiganya c. menyatakan graf tersebut ke dalam representasi himpunan dan representasi matriks d. mengidentifikasi apakah sebuah graf merupakan graf bipartite atau bukan e. mengidentifikasi apakah ada matching pada suatu graf f. mengidentifikasi sifat keterhubungannya g. mengidentifikasi cut edge atau cut setnya, serta cut vertex atau separating setnya.",
+    "outcomeEn": "Given a graph: name its type and properties (vertex, edge and degree counts and their relationship), express it as sets and matrices, and identify bipartiteness, matching, connectivity, cut edges, and cut vertices.",
     "prerequisites": [
       "relations"
     ],
