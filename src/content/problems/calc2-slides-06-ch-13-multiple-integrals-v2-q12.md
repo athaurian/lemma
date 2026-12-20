@@ -1,0 +1,44 @@
+---
+id: "calc2-slides-06-ch-13-multiple-integrals-v2-q12"
+course: "calc2"
+academic_year: "Unknown"
+term: "Unknown"
+assessment_type: "slides"
+assessment_title: "Slides Calculus 2 - 06-Ch 13 Multiple Integrals"
+paper_slug: "calc2-slides-06-ch-13-multiple-integrals-v2"
+question_number: 12
+question_label: "Example 3 (Section 13.5)"
+points: null
+language: "en"
+topics:
+  - "multiple-integrals"
+difficulty: 2
+question_format: "open"
+verification: "computed-verified"
+verification_script: "pipeline/verify/calc2-slides-06-ch-13-multiple-integrals-v2-q12.py"
+source_files:
+  - "npc-guide/semester-2/Kalku2/(Materi-Jadwal)/Slides/7. Integral Lipat/06-Ch 13 Multiple Integrals-v2.pdf (p. 37)"
+rubric_files: []
+has_diagram: false
+has_illegible: false
+audit_notes:
+  - "The slide deck prints no academic year, term, or point weights, so those fields are Unknown or null."
+---
+
+## Problem
+
+Find the center of mass of a lamina in the shape of a quarter-circle of radius $a$ whose density is proportional to the distance from the center of the circle (Figure 4).
+
+## Hint
+
+Write $\delta(x,y)=k\sqrt{x^2+y^2}$ and use polar coordinates, where the density is $kr$ and $dA=r\,dr\,d\theta$.
+
+## Solution
+
+By hypothesis, $\delta(x,y)=k\sqrt{x^2+y^2}$, where $k$ is a constant. The shape of $S$ suggests the use of polar coordinates.
+$$m = \iint_S k\sqrt{x^2+y^2}\,dA = k\int_0^{\pi/2}\int_0^a rr\,dr\,d\theta = k\int_0^{\pi/2}\frac{a^3}{3}\,d\theta = \frac{k\pi a^3}{6}.$$
+Also,
+$$M_y = \iint_S xk\sqrt{x^2+y^2}\,dA = k\int_0^{\pi/2}\int_0^a (r\cos\theta)r^2\,dr\,d\theta = k\int_0^{\pi/2}\frac{a^4}{4}\cos\theta\,d\theta = \left[\frac{ka^4}{4}\sin\theta\right]_0^{\pi/2} = \frac{ka^4}{4}.$$
+We conclude that
+$$\bar x = \frac{M_y}{m} = \frac{ka^4/4}{k\pi a^3/6} = \frac{3a}{2\pi}.$$
+Because of the symmetry of the lamina, we recognize that $\bar y=\bar x$, so no further calculation is needed.
