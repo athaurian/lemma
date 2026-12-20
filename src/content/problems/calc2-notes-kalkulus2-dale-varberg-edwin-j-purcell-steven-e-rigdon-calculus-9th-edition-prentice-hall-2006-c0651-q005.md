@@ -37,4 +37,4 @@ $|\mathbf{a}|=2$, and both partial derivatives equal $\sqrt{2}/2$ at $\mathbf{p}
 $\nabla f=(e^{x}\sin y,\ e^{x}\cos y)$, so $\nabla f(0,\pi/4)=\left(\dfrac{\sqrt{2}}{2},\dfrac{\sqrt{2}}{2}\right)$. Since $|\mathbf{a}|=2$,
 $$\mathbf{u}=\frac{1}{2}\mathbf{i}+\frac{\sqrt{3}}{2}\mathbf{j},$$
 and
-$$D_{\mathbf{u}}f(0,\pi/4)=\frac{\sqrt{2}}{2}\cdot\frac{1}{2}+\frac{\sqrt{2}}{2}\cdot\frac{\sqrt{3}}{2}=\frac{\sqrt{2}+\sqrt{6}}{4}.$
+$$D_{\mathbf{u}}f(0,\pi/4)=\frac{\sqrt{2}}{2}\cdot\frac{1}{2}+\frac{\sqrt{2}}{2}\cdot\frac{\sqrt{3}}{2}=\frac{\sqrt{2}+\sqrt{6}}{4}.$$

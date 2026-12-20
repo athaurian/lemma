@@ -35,4 +35,4 @@ $\nabla f=(-ye^{-xy},\ -xe^{-xy})$ and $|\mathbf{a}|=2$.
 ## Solution
 
 $\nabla f=(-ye^{-xy},\ -xe^{-xy})$, so at $(1,-1)$ we get $\nabla f=(e,-e)$. With $\mathbf{u}=\dfrac{1}{2}(-\mathbf{i}+\sqrt{3}\mathbf{j})$,
-$$D_{\mathbf{u}}f(1,-1)=e\left(-\frac{1}{2}\right)-e\cdot\frac{\sqrt{3}}{2}=-\frac{e(1+\sqrt{3})}{2}.$
+$$D_{\mathbf{u}}f(1,-1)=e\left(-\frac{1}{2}\right)-e\cdot\frac{\sqrt{3}}{2}=-\frac{e(1+\sqrt{3})}{2}.$$

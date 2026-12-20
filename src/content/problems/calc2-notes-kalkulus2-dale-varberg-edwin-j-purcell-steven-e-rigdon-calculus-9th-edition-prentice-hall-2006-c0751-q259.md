@@ -37,4 +37,4 @@ $r^4 - 4r^2 + 4 = (r^2 - 2)^2$.
 The auxiliary equation is $(r^2 - 2)^2 = 0$, with the double roots $\pm\sqrt{2}$. Hence
 $$y = (C_1 + C_2x)e^{\sqrt{2}x} + (C_3 + C_4x)e^{-\sqrt{2}x},$$
 which can also be written with $\cosh$ and $\sinh$ as
-$$y = (A + Bx)\cosh\sqrt{2}x + (C + Dx)\sinh\sqrt{2}x.$
+$$y = (A + Bx)\cosh\sqrt{2}x + (C + Dx)\sinh\sqrt{2}x.$$

@@ -26,12 +26,12 @@ has_diagram: false
 
 39. Let
 
-$
+$$
 f(t) = \begin{cases}
 0 & \text{if } t < 0 \\
 t^{0.5} & \text{if } t \ge 0
 \end{cases}
-$
+$$
 
 Explain why $f(t)$ cannot be represented by a Maclaurin series. Also show that, if $g(t)$ gives the distance traveled by a car that is stationary for $t < 0$ and moving ahead for $t \ge 0$, $g(t)$ cannot be represented by a Maclaurin series.
 

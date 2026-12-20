@@ -35,7 +35,7 @@ The covering relation is $1 \prec 2$, $1 \prec 5$, $2 \prec 4$, $4 \prec 12$, $4
 
 The seven compatible total orderings are:
 
-$
+$$
 \begin{gathered}
 1, 2, 4, 5, 12, 20 \\
 1, 2, 4, 5, 20, 12 \\
@@ -45,6 +45,6 @@ $
 1, 5, 2, 4, 12, 20 \\
 1, 5, 2, 4, 20, 12
 \end{gathered}
-$
+$$
 
 Each ordering starts with 1, puts 20 after both 4 and 5, and puts 12 after 4.

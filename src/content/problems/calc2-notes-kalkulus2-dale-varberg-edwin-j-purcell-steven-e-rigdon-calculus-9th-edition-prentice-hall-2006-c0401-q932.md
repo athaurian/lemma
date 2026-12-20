@@ -27,12 +27,12 @@ has_illegible: false
 
 A random variable $X$ has a **Weibull distribution** if it has probability density function
 
-$
+$$
 f(x) = \begin{cases}
 \frac{\beta}{\theta}\left(\frac{x}{\theta}\right)^{\beta-1} e^{-(x/\theta)^\beta} & \text{if } x > 0 \\
 0 & \text{if } x \le 0
 \end{cases}
-$
+$$
 
 (a) Show that $\int_{-\infty}^{\infty} f(x)\,dx = 1$. (Assume $\beta > 1$.)
 

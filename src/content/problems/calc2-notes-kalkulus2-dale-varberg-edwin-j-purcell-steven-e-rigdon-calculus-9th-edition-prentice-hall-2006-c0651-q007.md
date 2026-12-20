@@ -35,4 +35,4 @@ $|\mathbf{a}|=3$; compute all three partial derivatives at $\mathbf{p}$.
 ## Solution
 
 $\nabla f=(3x^{2}y,\ x^{3}-2yz^{2},\ -2y^{2}z)$, so $\nabla f(-2,1,3)=(12,-26,-6)$. Since $|\mathbf{a}|=3$, $\mathbf{u}=\frac{1}{3}\mathbf{i}-\frac{2}{3}\mathbf{j}+\frac{2}{3}\mathbf{k}$, hence
-$$D_{\mathbf{u}}f(-2,1,3)=\frac{12+52-12}{3}=\frac{52}{3}.$
+$$D_{\mathbf{u}}f(-2,1,3)=\frac{12+52-12}{3}=\frac{52}{3}.$$

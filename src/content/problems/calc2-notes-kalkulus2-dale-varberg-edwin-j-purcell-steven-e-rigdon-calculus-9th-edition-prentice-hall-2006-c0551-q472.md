@@ -36,4 +36,4 @@ Differentiate componentwise: $\mathbf{v} = \mathbf{r}'$ and $\mathbf{a} = \mathb
 
 $\mathbf{v}(t) = 4\mathbf{i} + 10t\,\mathbf{j} + 2\mathbf{k}$ and $\mathbf{a}(t) = 10\mathbf{j}$. At $t = 1$:
 
-$$\mathbf{v}(1) = 4\mathbf{i} + 10\mathbf{j} + 2\mathbf{k}, \qquad \mathbf{a}(1) = 10\mathbf{j}, \qquad s(1) = \sqrt{16 + 100 + 4} = 2\sqrt{30}.$
+$$\mathbf{v}(1) = 4\mathbf{i} + 10\mathbf{j} + 2\mathbf{k}, \qquad \mathbf{a}(1) = 10\mathbf{j}, \qquad s(1) = \sqrt{16 + 100 + 4} = 2\sqrt{30}.$$

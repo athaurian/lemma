@@ -36,4 +36,4 @@ $\operatorname{div}\mathbf{F} = 2$ and the shell volume is $\pi(4 - 1)\cdot 2$.
 ## Solution
 
 $\operatorname{div}\mathbf{F} = 0 + 0 + 2z = 2z$. The shell has cross-sectional area $\pi(4 - 1) = 3\pi$, so
-$$\iint_{\partial S} = \iiint_S 2z\,dV = 2\left(\int_0^2 z\,dz\right)(3\pi) = 2\cdot 2\cdot 3\pi = \boxed{12\pi}.$
+$$\iint_{\partial S} = \iiint_S 2z\,dV = 2\left(\int_0^2 z\,dz\right)(3\pi) = 2\cdot 2\cdot 3\pi = \boxed{12\pi}.$$

@@ -35,7 +35,7 @@ The Hasse diagram of Example 27 has $A$ and $C$ below $B$, $E$ below $F$, and $B
 
 The covering relation is $A \prec B$, $C \prec B$, $B \prec D$, $D \prec G$, $B \prec F$, $F \prec G$, $E \prec F$. The twelve compatible orders are:
 
-$
+$$
 \begin{gathered}
 A, C, B, D, E, G, F \\
 A, C, B, D, G, E, F \\
@@ -50,4 +50,4 @@ C, E, A, B, D, G, F \\
 E, A, C, B, D, G, F \\
 E, C, A, B, D, G, F
 \end{gathered}
-$
+$$

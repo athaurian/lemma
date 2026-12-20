@@ -38,4 +38,4 @@ Compute $\operatorname{curl}\mathbf{F}$.
 $\operatorname{curl}\mathbf{F} = (-2, -2, -2)$. Take $S$ to be the disk in the plane $z = 1 - x$ over the unit disk. The clockwise orientation viewed from above corresponds to the downward normal $\mathbf{n}\,dS = (-1, 0, -1)\,dx\,dy$ (the upward one is $(1, 0, 1)\,dx\,dy$). Then
 $$(\operatorname{curl}\mathbf{F})\cdot\mathbf{n}\,dS = 2 + 0 + 2 = 4\,dx\,dy,$$
 and the area of the unit disk is $\pi$. Hence
-$$\oint_C \mathbf{F}\cdot\mathbf{T}\,ds = \boxed{4\pi}.$
+$$\oint_C \mathbf{F}\cdot\mathbf{T}\,ds = \boxed{4\pi}.$$

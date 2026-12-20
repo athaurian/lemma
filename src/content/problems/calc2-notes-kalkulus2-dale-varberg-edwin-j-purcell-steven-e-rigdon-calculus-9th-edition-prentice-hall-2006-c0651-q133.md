@@ -24,7 +24,7 @@ has_diagram: false
 
 ## Problem
 
-33. Suppose that in Example 6, the costs were as follows: underwater $400/foot; along the bank $200/foot; and across land $300/foot. What path should be taken to minimize the cost and what is the minimum cost?
+33. Suppose that in Example 6, the costs were as follows: underwater \$400/foot; along the bank \$200/foot; and across land \$300/foot. What path should be taken to minimize the cost and what is the minimum cost?
 
 ## Hint
 

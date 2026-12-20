@@ -37,7 +37,7 @@ Use linearity and the power rule $\int x^r\,dx = x^{r+1}/(r+1) + C$ for $r \neq 
 
 ## Solution
 
-Divide:  = x^3 - x^{-2}$. Applying linearity and the power rule,
+Divide: $f(x) = x^3 - x^{-2}$. Applying linearity and the power rule,
 $$
 F(x) = \frac{x^4}{4} + \frac{1}{x} + C.
 $$

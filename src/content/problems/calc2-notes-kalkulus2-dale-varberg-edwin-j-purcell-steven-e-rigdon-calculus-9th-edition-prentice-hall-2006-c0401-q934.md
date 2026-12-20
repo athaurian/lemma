@@ -27,12 +27,12 @@ has_illegible: false
 
 [CAS] The Pareto probability density function has the form
 
-$
+$$
 f(x) = \begin{cases}
 \frac{CM^k}{x^{k+1}} & \text{if } x \ge M, \\
 0 & \text{if } x < M
 \end{cases}
-$
+$$
 
 where $k$ and $M$ are positive constants.
 

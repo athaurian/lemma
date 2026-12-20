@@ -29,8 +29,7 @@ We can use a computer to approximate $\int_1^{\infty} f(x)\,dx$ by taking $b$ ve
 
 ## Hint
 
-Use the power rule for $p 
-eq 1$ and the logarithm for $p = 1$.
+Use the power rule for $p \neq 1$ and the logarithm for $p = 1$.
 
 ## Solution
 

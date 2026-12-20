@@ -40,4 +40,4 @@ The homogeneous solutions are $u_1 = \cos x$, $u_2 = \sin x$, with $W = 1$. Then
 $$v_1 = -\int \sin x\,\csc x\cot x\,dx = -\int\cot x\,dx = -\ln|\sin x|,$$
 $$v_2 = \int \cos x\,\csc x\cot x\,dx = \int\frac{\cos^2 x}{\sin^2 x}dx = -\cot x - x.$$
 So $y_p = -\cos x\ln|\sin x| - \cos x - x\sin x$. Dropping the homogeneous term $-\cos x$,
-$$y = C_1\cos x + C_2\sin x - \cos x\ln|\sin x| - x\sin x.$
+$$y = C_1\cos x + C_2\sin x - \cos x\ln|\sin x| - x\sin x.$$

@@ -53,7 +53,7 @@ Count walks in a digraph with powers of its adjacency matrix: the answer for len
 ## Solution
 
 Order the vertices $a, b, c, d, e$. The adjacency matrix of the digraph is
-$
+$$
 A = \begin{pmatrix}
 0 & 1 & 0 & 1 & 0 \\
 1 & 0 & 0 & 0 & 1 \\
@@ -61,7 +61,7 @@ A = \begin{pmatrix}
 1 & 0 & 0 & 0 & 0 \\
 0 & 0 & 1 & 1 & 0
 \end{pmatrix}.
-$
+$$
 Successive powers give $(A^n)_{ae}$ for $n = 2, \ldots, 7$ (verified by the script below):
 $$1,\ 0,\ 2,\ 1,\ 5,\ 3.$$
 So the answers are a) $\boxed{1}$, b) $\boxed{0}$, c) $\boxed{2}$, d) $\boxed{1}$, e) $\boxed{5}$, f) $\boxed{3}$.

@@ -62,7 +62,7 @@ so the Cartesian equation is $y^{2} = x^{3}-x^{2}$, that is $y = \pm x\sqrt{x-1}
 
 **(b)** $\frac{dx}{dt} = 2t$ and $\frac{dy}{dt} = 3t^{2}+1$, so
 
-$\frac{dy}{dx} = \frac{dy/dt}{dx/dt} = \frac{3t^{2}+1}{2t}.$$
+$$\frac{dy}{dx} = \frac{dy/dt}{dx/dt} = \frac{3t^{2}+1}{2t}.$$
 
 **(c)** Since $dx = 2t\,dt$,
 

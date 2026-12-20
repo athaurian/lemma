@@ -53,7 +53,7 @@ By Theorem 2, the answer for length $n$ is the $(c, d)$ entry of $A^n$, where $A
 ## Solution
 
 With vertices ordered $a, b, c, d, e, f$, the adjacency matrix is
-$
+$$
 A = \begin{pmatrix}
 0 & 1 & 0 & 1 & 1 & 0 \\
 1 & 0 & 1 & 0 & 1 & 1 \\
@@ -62,7 +62,7 @@ A = \begin{pmatrix}
 1 & 1 & 0 & 1 & 0 & 1 \\
 0 & 1 & 1 & 0 & 1 & 0
 \end{pmatrix}.
-$
+$$
 Theorem 2 then gives the number of paths of length $n$ from $c$ to $d$ as $(A^n)_{cd}$. Computing successive powers (verified by the script below),
 $$(A^2)_{cd} = 0,\ (A^3)_{cd} = 8,\ (A^4)_{cd} = 10,\ (A^5)_{cd} = 73,\ (A^6)_{cd} = 160,\ (A^7)_{cd} = 739.$$
 So the answers are a) $\boxed{0}$, b) $\boxed{8}$, c) $\boxed{10}$, d) $\boxed{73}$, e) $\boxed{160}$, f) $\boxed{739}$.

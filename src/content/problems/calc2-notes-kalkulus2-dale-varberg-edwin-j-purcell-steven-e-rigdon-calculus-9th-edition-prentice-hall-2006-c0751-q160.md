@@ -34,4 +34,4 @@ Use Gauss's Theorem with $\operatorname{div}\mathbf{F} = 2$.
 ## Solution
 
 $\operatorname{div}\mathbf{F} = 1 + 1 + 0 = 2$, so by Gauss's Theorem the flux through the sphere is
-$$\iint 2\,dS = 2\cdot 4\pi = \boxed{8\pi}.$
+$$\iint 2\,dS = 2\cdot 4\pi = \boxed{8\pi}.$$

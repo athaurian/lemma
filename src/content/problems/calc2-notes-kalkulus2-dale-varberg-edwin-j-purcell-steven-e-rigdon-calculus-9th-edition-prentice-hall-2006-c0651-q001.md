@@ -37,4 +37,4 @@ Normalize $\mathbf{a}$ to a unit vector $\mathbf{u}$, then compute $D_{\mathbf{u
 $\nabla f=(2xy,\ x^{2})$, so at $\mathbf{p}=(1,2)$, $\nabla f(\mathbf{p})=(4,1)$. Since $|\mathbf{a}|=\sqrt{3^{2}+4^{2}}=5$,
 $$\mathbf{u}=\frac{\mathbf{a}}{|\mathbf{a}|}=\frac{3}{5}\mathbf{i}-\frac{4}{5}\mathbf{j}.$$
 Thus
-$$D_{\mathbf{u}}f(1,2)=4\cdot\frac{3}{5}+1\cdot\left(-\frac{4}{5}\right)=\frac{8}{5}.$
+$$D_{\mathbf{u}}f(1,2)=4\cdot\frac{3}{5}+1\cdot\left(-\frac{4}{5}\right)=\frac{8}{5}.$$

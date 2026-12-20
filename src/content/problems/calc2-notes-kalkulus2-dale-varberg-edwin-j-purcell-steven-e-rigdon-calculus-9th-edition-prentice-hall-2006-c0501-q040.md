@@ -26,12 +26,12 @@ has_diagram: false
 
 40. Let
 
-$
+$$
 f(x) = \begin{cases}
 e^{-1/x^2} & \text{if } x \neq 0 \\
 0 & \text{if } x = 0
 \end{cases}
-$
+$$
 
 (a) Show that $f'(0) = 0$ by using the definition of the derivative.
 

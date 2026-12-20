@@ -54,7 +54,7 @@ Since $0 \le \frac{3}{2}+\frac{3}{2}\cos\theta \le 3$ for every $\theta$, the ca
 
 $$A = \frac{1}{2}\int_{0}^{2\pi}\left(\frac{3}{2}+\frac{3}{2}\cos\theta\right)^{2}d\theta = \frac{9}{8}\int_{0}^{2\pi}\left(1+2\cos\theta+\cos^{2}\theta\right)d\theta.$$
 
-$\int_{0}^{2\pi} 1\,d\theta = 2\pi, \qquad \int_{0}^{2\pi} 2\cos\theta\,d\theta = 0, \qquad \int_{0}^{2\pi}\cos^{2}\theta\,d\theta = \int_{0}^{2\pi}\frac{1+\cos 2\theta}{2}\,d\theta = \pi,$$
+$$\int_{0}^{2\pi} 1\,d\theta = 2\pi, \qquad \int_{0}^{2\pi} 2\cos\theta\,d\theta = 0, \qquad \int_{0}^{2\pi}\cos^{2}\theta\,d\theta = \int_{0}^{2\pi}\frac{1+\cos 2\theta}{2}\,d\theta = \pi,$$
 
 so
 

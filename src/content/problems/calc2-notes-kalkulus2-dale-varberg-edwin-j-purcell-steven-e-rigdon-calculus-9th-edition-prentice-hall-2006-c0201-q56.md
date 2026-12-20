@@ -37,7 +37,7 @@ Use linearity and the power rule $\int x^r\,dx = x^{r+1}/(r+1) + C$ for $r \neq 
 
 ## Solution
 
-Divide:  = 4x^3 + 3x$. Applying linearity and the power rule,
+Divide: $f(x) = 4x^3 + 3x$. Applying linearity and the power rule,
 $$
 F(x) = x^4 + \frac{3x^2}{2} + C.
 $$

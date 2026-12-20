@@ -36,4 +36,4 @@ Differentiate componentwise: $\mathbf{v} = \mathbf{r}'$ and $\mathbf{a} = \mathb
 
 $\mathbf{v}(t) = \mathbf{i} + 2(t-1)\mathbf{j} + 3(t-3)^2\mathbf{k}$ and $\mathbf{a}(t) = 2\mathbf{j} + 6(t-3)\mathbf{k}$. At $t = 0$:
 
-$$\mathbf{v}(0) = \mathbf{i} - 2\mathbf{j} + 27\mathbf{k}, \qquad \mathbf{a}(0) = 2\mathbf{j} - 18\mathbf{k}, \qquad s(0) = \sqrt{1 + 4 + 729} = \sqrt{734}.$
+$$\mathbf{v}(0) = \mathbf{i} - 2\mathbf{j} + 27\mathbf{k}, \qquad \mathbf{a}(0) = 2\mathbf{j} - 18\mathbf{k}, \qquad s(0) = \sqrt{1 + 4 + 729} = \sqrt{734}.$$

@@ -35,4 +35,4 @@ Evaluate $\nabla f$ at $\mathbf{p}$ and dot it with $(\mathbf{i}-\mathbf{j})/\sq
 ## Solution
 
 $\nabla f=(4x+y,\ x-2y)$, so $\nabla f(3,-2)=(10,7)$. With $\mathbf{u}=\dfrac{1}{\sqrt{2}}(\mathbf{i}-\mathbf{j})$,
-$$D_{\mathbf{u}}f(3,-2)=\frac{10-7}{\sqrt{2}}=\frac{3}{\sqrt{2}}=\frac{3\sqrt{2}}{2}.$
+$$D_{\mathbf{u}}f(3,-2)=\frac{10-7}{\sqrt{2}}=\frac{3}{\sqrt{2}}=\frac{3\sqrt{2}}{2}.$$

@@ -37,7 +37,7 @@ In the digraph of Exercise 2 (shown with Exercise 27), compute $A, A^2, A^3, \ld
 ## Solution
 
 Using the adjacency matrix $A$ of the digraph from Exercise 27,
-$
+$$
 A = \begin{pmatrix}
 0 & 1 & 0 & 1 & 0 \\
 1 & 0 & 0 & 0 & 1 \\
@@ -45,5 +45,5 @@ A = \begin{pmatrix}
 1 & 0 & 0 & 0 & 0 \\
 0 & 0 & 1 & 1 & 0
 \end{pmatrix},
-$
+$$
 we have $(A)_{ac} = 0$, $(A^2)_{ac} = 0$ (no walk of length 2 from $a$ to $c$), and $(A^3)_{ac} > 0$: for instance the walk $a \to b \to e \to c$ has length 3. Hence the shortest path has length $\boxed{3}$.

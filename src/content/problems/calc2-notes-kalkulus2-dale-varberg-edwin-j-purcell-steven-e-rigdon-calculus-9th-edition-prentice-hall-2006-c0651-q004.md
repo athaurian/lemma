@@ -37,4 +37,4 @@ The direction vector has length $\sqrt{5}$, so divide it by $\sqrt{5}$ before do
 $\nabla f=(2x-3y,\ -3x+4y)$, so $\nabla f(-1,2)=(-8,11)$. Since $|\mathbf{a}|=\sqrt{5}$,
 $$\mathbf{u}=\frac{2}{\sqrt{5}}\mathbf{i}-\frac{1}{\sqrt{5}}\mathbf{j},$$
 and
-$$D_{\mathbf{u}}f(-1,2)=\frac{-16-11}{\sqrt{5}}=-\frac{27}{\sqrt{5}}=-\frac{27\sqrt{5}}{5}.$
+$$D_{\mathbf{u}}f(-1,2)=\frac{-16-11}{\sqrt{5}}=-\frac{27}{\sqrt{5}}=-\frac{27\sqrt{5}}{5}.$$

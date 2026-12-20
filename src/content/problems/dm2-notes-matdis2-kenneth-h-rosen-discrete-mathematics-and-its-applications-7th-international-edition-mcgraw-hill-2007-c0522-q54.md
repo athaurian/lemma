@@ -43,10 +43,10 @@ Example 6 gives $p(1) = p(2) = p(4) = p(5) = 0$, $p(3) = 1$, $p(6) = 2$, $p(7) =
 
 With $T(0) = 0$ and $T(j) = \max(w_j + T(p(j)), T(j-1))$:
 
-a) $T(0), \ldots, T(7) = 0, 20, 20, 70, 70, 70, 70, 110, so the maximum is $110$.
+a) $T(0), \ldots, T(7) = 0, 20, 20, 70, 70, 70, 70, 110$, so the maximum is $110$.
 
-b) $T(0), \ldots, T(7) = 0, 100, 100, 110, 110, 110, 140, 140, so the maximum is $140$.
+b) $T(0), \ldots, T(7) = 0, 100, 100, 110, 110, 110, 140, 140$, so the maximum is $140$.
 
-c) $T(0), \ldots, T(7) = 0, 2, 3, 10, 10, 10, 10, 20, so the maximum is $20$.
+c) $T(0), \ldots, T(7) = 0, 2, 3, 10, 10, 10, 10, 20$, so the maximum is $20$.
 
-d) $T(0), \ldots, T(7) = 0, 10, 10, 17, 25, 25, 40, 40, so the maximum is $40$.
+d) $T(0), \ldots, T(7) = 0, 10, 10, 17, 25, 25, 40, 40$, so the maximum is $40$.

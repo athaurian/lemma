@@ -36,4 +36,4 @@ Compute $\operatorname{div}\mathbf{F}$ and the volume of the hemisphere.
 ## Solution
 
 $\operatorname{div}\mathbf{F} = \dfrac{\partial z}{\partial x} + \dfrac{\partial x}{\partial y} + \dfrac{\partial y}{\partial z} = 0$. By Gauss's Theorem,
-$$\iint_{\partial S}\mathbf{F}\cdot\mathbf{n}\,dS = \iiint_S 0\,dV = \boxed{0}.$
+$$\iint_{\partial S}\mathbf{F}\cdot\mathbf{n}\,dS = \iiint_S 0\,dV = \boxed{0}.$$

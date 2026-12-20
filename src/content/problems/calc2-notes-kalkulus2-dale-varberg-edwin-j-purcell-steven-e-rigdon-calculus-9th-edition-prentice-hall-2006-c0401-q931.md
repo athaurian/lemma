@@ -27,12 +27,12 @@ has_illegible: false
 
 A continuous random variable $X$ has a **uniform distribution** if it has a probability density function of the form
 
-$
+$$
 f(x) = \begin{cases}
 \frac{1}{b-a} & \text{if } a < x < b \\
 0 & \text{if } x \le a \text{ or } x \ge b
 \end{cases}
-$
+$$
 
 (a) Show that $\int_{-\infty}^{\infty} f(x)\,dx = 1$.
 

@@ -36,4 +36,4 @@ Differentiate componentwise: $\mathbf{v} = \mathbf{r}'$ and $\mathbf{a} = \mathb
 
 $\mathbf{v}(t) = -\frac{1}{t^2}\mathbf{i} - \frac{2t}{(t^2-1)^2}\mathbf{j} + 4t^3\mathbf{k}$ and $\mathbf{a}(t) = \frac{2}{t^3}\mathbf{i} + \frac{6t^2+2}{(t^2-1)^3}\mathbf{j} + 12t^2\mathbf{k}$. At $t = 2$:
 
-$$\mathbf{v}(2) = -\frac14\mathbf{i} - \frac49\mathbf{j} + 32\mathbf{k}, \qquad \mathbf{a}(2) = \frac14\mathbf{i} + \frac{26}{27}\mathbf{j} + 48\mathbf{k}, \qquad s(2) = \sqrt{\frac{1}{16} + \frac{16}{81} + 1024}.$
+$$\mathbf{v}(2) = -\frac14\mathbf{i} - \frac49\mathbf{j} + 32\mathbf{k}, \qquad \mathbf{a}(2) = \frac14\mathbf{i} + \frac{26}{27}\mathbf{j} + 48\mathbf{k}, \qquad s(2) = \sqrt{\frac{1}{16} + \frac{16}{81} + 1024}.$$

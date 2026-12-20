@@ -37,4 +37,4 @@ $|\mathbf{a}|=2$ and $\nabla f=(2x,2y,2z)$.
 $\nabla f=(2x,2y,2z)$, so $\nabla f(1,-1,2)=(2,-2,4)$. Since $|\mathbf{a}|=\sqrt{2+1+1}=2$,
 $$\mathbf{u}=\frac{\sqrt{2}}{2}\mathbf{i}-\frac{1}{2}\mathbf{j}-\frac{1}{2}\mathbf{k},$$
 and
-$$D_{\mathbf{u}}f(1,-1,2)=\sqrt{2}+1-2=\sqrt{2}-1.$
+$$D_{\mathbf{u}}f(1,-1,2)=\sqrt{2}+1-2=\sqrt{2}-1.$$

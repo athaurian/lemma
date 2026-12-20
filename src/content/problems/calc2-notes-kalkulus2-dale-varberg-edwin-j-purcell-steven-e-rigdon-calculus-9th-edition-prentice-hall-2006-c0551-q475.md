@@ -36,4 +36,4 @@ Differentiate componentwise: $\mathbf{v} = \mathbf{r}'$ and $\mathbf{a} = \mathb
 
 $\mathbf{v}(t) = 3t^2\mathbf{i} + 36t(6t^2-5)^2\mathbf{j} + \mathbf{k}$ and $\mathbf{a}(t) = 6t\,\mathbf{i} + \left[36(6t^2-5)^2 + 864t^2(6t^2-5)\right]\mathbf{j}$. At $t = 1$:
 
-$$\mathbf{v}(1) = 3\mathbf{i} + 36\mathbf{j} + \mathbf{k}, \qquad \mathbf{a}(1) = 6\mathbf{i} + 900\mathbf{j}, \qquad s(1) = \sqrt{9 + 1296 + 1} = \sqrt{1306}.$
+$$\mathbf{v}(1) = 3\mathbf{i} + 36\mathbf{j} + \mathbf{k}, \qquad \mathbf{a}(1) = 6\mathbf{i} + 900\mathbf{j}, \qquad s(1) = \sqrt{9 + 1296 + 1} = \sqrt{1306}.$$

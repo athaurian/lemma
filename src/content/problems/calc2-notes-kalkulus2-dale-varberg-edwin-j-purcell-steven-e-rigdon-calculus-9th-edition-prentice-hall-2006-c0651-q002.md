@@ -35,4 +35,4 @@ Compute the gradient, then dot it with the unit vector in the direction of $\mat
 ## Solution
 
 $\nabla f=\left(\dfrac{y^{2}}{x},\ 2y\ln x\right)$, so $\nabla f(1,4)=(16,0)$. The unit vector is $\mathbf{u}=\dfrac{1}{\sqrt{2}}(\mathbf{i}-\mathbf{j})$, hence
-$$D_{\mathbf{u}}f(1,4)=\frac{16}{\sqrt{2}}-\frac{0}{\sqrt{2}}=8\sqrt{2}.$
+$$D_{\mathbf{u}}f(1,4)=\frac{16}{\sqrt{2}}-\frac{0}{\sqrt{2}}=8\sqrt{2}.$$

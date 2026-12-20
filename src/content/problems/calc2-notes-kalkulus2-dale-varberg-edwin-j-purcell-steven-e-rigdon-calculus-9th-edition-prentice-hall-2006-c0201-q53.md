@@ -37,7 +37,7 @@ Use linearity and the power rule $\int x^r\,dx = x^{r+1}/(r+1) + C$ for $r \neq 
 
 ## Solution
 
-Expand:  = x^5 + 5x^4 - 3x^3 + \sqrt3\,x^2$. Applying linearity and the power rule,
+Expand: $f(x) = x^5 + 5x^4 - 3x^3 + \sqrt3\,x^2$. Applying linearity and the power rule,
 $$
 F(x) = \frac{x^6}{6} + x^5 - \frac{3x^4}{4} + \frac{\sqrt{3}\,x^3}{3} + C.
 $$

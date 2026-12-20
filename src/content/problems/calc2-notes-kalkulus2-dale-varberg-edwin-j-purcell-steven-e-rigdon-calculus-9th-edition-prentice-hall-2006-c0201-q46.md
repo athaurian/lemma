@@ -37,7 +37,7 @@ Use linearity and the power rule $\int x^r\,dx = x^{r+1}/(r+1) + C$ for $r \neq 
 
 ## Solution
 
-Write  = x^{-2/3}$. Applying linearity and the power rule,
+Write $f(x) = x^{-2/3}$. Applying linearity and the power rule,
 $$
 F(x) = 3\sqrt[3]{x} + C.
 $$

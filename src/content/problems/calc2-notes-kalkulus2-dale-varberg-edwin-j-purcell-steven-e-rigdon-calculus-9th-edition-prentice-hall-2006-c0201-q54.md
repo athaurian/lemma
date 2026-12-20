@@ -37,7 +37,7 @@ Use linearity and the power rule $\int x^r\,dx = x^{r+1}/(r+1) + C$ for $r \neq 
 
 ## Solution
 
-Write  = 3x^{-2} - 2x^{-3}$. Applying linearity and the power rule,
+Write $f(x) = 3x^{-2} - 2x^{-3}$. Applying linearity and the power rule,
 $$
 F(x) = -\frac{3}{x} + \frac{1}{x^2} + C.
 $$
