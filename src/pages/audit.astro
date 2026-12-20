@@ -10,11 +10,6 @@ interface AuditProblem {
   note?: string | null;
   markers?: string[];
 }
-interface AuditFile {
-  path: string;
-  reason?: string;
-  course?: string;
-}
 interface AuditUnit {
   unit_id: string;
   status?: string;
@@ -40,7 +35,6 @@ interface AuditData {
   self_derived: AuditProblem[];
   diagram_fallback: AuditProblem[];
   proposed_topics: { id: string; topics: string[] }[];
-  ignored_files: AuditFile[];
   failed_units: AuditUnit[];
   duplicates: AuditDuplicate[];
 }
@@ -182,21 +176,6 @@ function problemList(items: AuditProblem[]) {
         <tbody>
           {audit.failed_units.map((item) => (
             <tr><td class="mono">{item.unit_id}</td><td>{item.status ?? ''}</td><td>{item.notes ?? ''}</td></tr>
-          ))}
-        </tbody>
-      </table>
-    )}
-  </section>
-
-  <section class="audit-section">
-    <h2>Ignored Archive Files</h2>
-    {audit.ignored_files.length === 0 && <p class="audit-empty">None.</p>}
-    {audit.ignored_files.length > 0 && (
-      <table class="audit-table">
-        <thead><tr><th>Path</th><th>Reason</th></tr></thead>
-        <tbody>
-          {audit.ignored_files.map((item) => (
-            <tr><td class="mono">{item.path}</td><td>{item.reason ?? ''}</td></tr>
           ))}
         </tbody>
       </table>
