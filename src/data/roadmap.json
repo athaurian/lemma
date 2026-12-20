@@ -990,7 +990,7 @@
           {
             "id": "equivalence",
             "label": "Recognize equivalence relations and their classes",
-            "detail": "Reflexive, symmetric, and transitive give a partition into classes, with the class of $a$ equal to $[a] = \\\\{x : xRa\\\\}$."
+            "detail": "Reflexive, symmetric, and transitive give a partition into classes, with the class of $a$ equal to $[a] = \\{x : xRa\\}$."
           },
           {
             "id": "partial-order",
@@ -1001,7 +1001,7 @@
       }
     ],
     "pitfalls": [
-      "Reading $S \\\\circ R$ in the wrong order, it applies $R$ first.",
+      "Reading $S \\circ R$ in the wrong order, it applies $R$ first.",
       "Confusing antisymmetry with the negation of symmetry: the identity relation is both symmetric and antisymmetric.",
       "Calling an element greatest when it is only maximal: a greatest element compares with every element, a maximal one is below none.",
       "Forgetting the diagonal when forming a reflexive closure."
@@ -1138,7 +1138,7 @@
           {
             "id": "differentials",
             "label": "Use differentials for linear approximation",
-            "detail": "$dy = f'(x)\\\\,dx$ estimates the change, with error controlled by the second derivative."
+            "detail": "$dy = f'(x)\\,dx$ estimates the change, with error controlled by the second derivative."
           }
         ]
       },
@@ -1148,7 +1148,7 @@
           {
             "id": "properties",
             "label": "Use integral properties and the Mean Value Theorem for integrals",
-            "detail": "Linearity and the interval additivity rule, plus: for continuous $f$ there is a $c$ with $f(c) = \\\\frac{1}{b-a} \\\\int_a^b f$."
+            "detail": "Linearity and the interval additivity rule, plus: for continuous $f$ there is a $c$ with $f(c) = \\frac{1}{b-a} \\int_a^b f$."
           },
           {
             "id": "techniques",
@@ -1207,7 +1207,7 @@
           {
             "id": "infinite-limits",
             "label": "Evaluate integrals over unbounded intervals",
-            "detail": "Replace the unbounded limit with $t$ and take $t \\\\to \\\\infty$ or $t \\\\to -\\\\infty$."
+            "detail": "Replace the unbounded limit with $t$ and take $t \\to \\infty$ or $t \\to -\\infty$."
           },
           {
             "id": "unbounded-integrand",
@@ -1217,14 +1217,14 @@
           {
             "id": "convergence",
             "label": "Decide convergence with comparison tests",
-            "detail": "Compare against $p$-integrals: $\\\\int_1^\\\\infty x^{-p} dx$ and $\\\\int_0^1 x^{-p} dx$ converge exactly for $p > 1$ and $p < 1$ respectively."
+            "detail": "Compare against $p$-integrals: $\\int_1^\\infty x^{-p} dx$ and $\\int_0^1 x^{-p} dx$ converge exactly for $p > 1$ and $p < 1$ respectively."
           }
         ]
       }
     ],
     "pitfalls": [
       "Using l'H\\^opital before checking that the limit is indeterminate.",
-      "Splitting at a singularity and adding the two limits while one diverges: the integral $\\\\int_{-1}^{1} \\\\frac{1}{x} dx$ is not 0.",
+      "Splitting at a singularity and adding the two limits while one diverges: the integral $\\int_{-1}^{1} \\frac{1}{x} dx$ is not 0.",
       "Applying a comparison test without the required nonnegativity on both integrands."
     ]
   },
@@ -1256,17 +1256,17 @@
           {
             "id": "sequence-limits",
             "label": "Find limits of sequences",
-            "detail": "The limit of $\\\\{a_n\\\\}$ decides convergence, and monotone bounded sequences converge."
+            "detail": "The limit of $\\{a_n\\}$ decides convergence, and monotone bounded sequences converge."
           },
           {
             "id": "partial-sums",
             "label": "Use partial sums to define series convergence",
-            "detail": "$\\\\sum a_n$ is the limit of $s_n = a_1 + \\\\cdots + a_n$. The terms must satisfy $a_n \\\\to 0$, which is necessary but not sufficient."
+            "detail": "$\\sum a_n$ is the limit of $s_n = a_1 + \\cdots + a_n$. The terms must satisfy $a_n \\to 0$, which is necessary but not sufficient."
           },
           {
             "id": "geometric-telescoping",
             "label": "Sum geometric and telescoping series",
-            "detail": "Geometric series converge to $\\\\frac{a}{1-r}$ for $|r| < 1$, and telescoping sums collapse to the surviving endpoints."
+            "detail": "Geometric series converge to $\\frac{a}{1-r}$ for $|r| < 1$, and telescoping sums collapse to the surviving endpoints."
           }
         ]
       },
@@ -1276,7 +1276,7 @@
           {
             "id": "integral-p",
             "label": "Apply the integral test and the $p$-series result",
-            "detail": "$\\\\sum n^{-p}$ converges exactly for $p > 1$, matching the improper integral of the same exponent."
+            "detail": "$\\sum n^{-p}$ converges exactly for $p > 1$, matching the improper integral of the same exponent."
           },
           {
             "id": "comparison",
@@ -1311,14 +1311,14 @@
           {
             "id": "taylor",
             "label": "Build Taylor and Maclaurin series with remainder bounds",
-            "detail": "$f(x) = \\\\sum \\\\frac{f^{(n)}(a)}{n!}(x-a)^n + R_n$, with $|R_n|$ bounded by the Lagrange remainder or by the alternating estimate."
+            "detail": "$f(x) = \\sum \\frac{f^{(n)}(a)}{n!}(x-a)^n + R_n$, with $|R_n|$ bounded by the Lagrange remainder or by the alternating estimate."
           }
         ]
       }
     ],
     "pitfalls": [
-      "Concluding convergence from $a_n \\\\to 0$: $\\\\sum 1/n$ diverges although $1/n \\\\to 0$.",
-      "Treating $\\\\sum (-1)^n/n$ like an absolutely convergent series: rearranging a conditionally convergent series changes its sum.",
+      "Concluding convergence from $a_n \\to 0$: $\\sum 1/n$ diverges although $1/n \\to 0$.",
+      "Treating $\\sum (-1)^n/n$ like an absolutely convergent series: rearranging a conditionally convergent series changes its sum.",
       "Forgetting to test the endpoints after the ratio test gives an open interval.",
       "Using the alternating error estimate for a series that is not alternating."
     ]
@@ -1356,12 +1356,12 @@
           {
             "id": "ellipse",
             "label": "Read center, axes, foci, and eccentricity from an ellipse",
-            "detail": "$\\\\frac{(x-h)^2}{a^2} + \\\\frac{(y-k)^2}{b^2} = 1$ has $c^2 = a^2 - b^2$ and eccentricity $c/a$."
+            "detail": "$\\frac{(x-h)^2}{a^2} + \\frac{(y-k)^2}{b^2} = 1$ has $c^2 = a^2 - b^2$ and eccentricity $c/a$."
           },
           {
             "id": "hyperbola",
             "label": "Read asymptotes and foci from a hyperbola",
-            "detail": "$\\\\frac{(x-h)^2}{a^2} - \\\\frac{(y-k)^2}{b^2} = 1$ has asymptotes of slope $\\\\pm b/a$ and $c^2 = a^2 + b^2$."
+            "detail": "$\\frac{(x-h)^2}{a^2} - \\frac{(y-k)^2}{b^2} = 1$ has asymptotes of slope $\\pm b/a$ and $c^2 = a^2 + b^2$."
           }
         ]
       },
@@ -1376,7 +1376,7 @@
           {
             "id": "translate-rotate",
             "label": "Translate and rotate axes to remove terms",
-            "detail": "Completing the square removes linear terms, and the rotation angle satisfies $\\\\cot 2\\\\theta = \\\\frac{A-C}{B}$ and removes the cross term."
+            "detail": "Completing the square removes linear terms, and the rotation angle satisfies $\\cot 2\\theta = \\frac{A-C}{B}$ and removes the cross term."
           }
         ]
       }
@@ -1420,12 +1420,12 @@
           {
             "id": "parametric-derivative",
             "label": "Differentiate parametrically",
-            "detail": "$\\\\frac{dy}{dx} = \\\\frac{dy/dt}{dx/dt}$ where $dx/dt \\\\ne 0$, and the parameter values with $dx/dt = 0$ give vertical tangents."
+            "detail": "$\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$ where $dx/dt \\ne 0$, and the parameter values with $dx/dt = 0$ give vertical tangents."
           },
           {
             "id": "parametric-calculus",
             "label": "Compute arc length and area for parametric curves",
-            "detail": "$L = \\\\int \\\\sqrt{(dx/dt)^2 + (dy/dt)^2}\\\\, dt$."
+            "detail": "$L = \\int \\sqrt{(dx/dt)^2 + (dy/dt)^2}\\, dt$."
           }
         ]
       },
@@ -1435,7 +1435,7 @@
           {
             "id": "convert",
             "label": "Convert between polar and Cartesian coordinates",
-            "detail": "$x = r\\\\cos\\\\theta$, $y = r\\\\sin\\\\theta$, and $r$ may be negative in polar form."
+            "detail": "$x = r\\cos\\theta$, $y = r\\sin\\theta$, and $r$ may be negative in polar form."
           },
           {
             "id": "polar-graph",
@@ -1445,15 +1445,15 @@
           {
             "id": "polar-calculus",
             "label": "Compute slope, area, and arc length in polar form",
-            "detail": "The slope is $\\\\frac{dr/d\\\\theta \\\\sin\\\\theta + r\\\\cos\\\\theta}{dr/d\\\\theta \\\\cos\\\\theta - r\\\\sin\\\\theta}$ and the area is $\\\\frac{1}{2} \\\\int r^2\\\\, d\\\\theta$."
+            "detail": "The slope is $\\frac{dr/d\\theta \\sin\\theta + r\\cos\\theta}{dr/d\\theta \\cos\\theta - r\\sin\\theta}$ and the area is $\\frac{1}{2} \\int r^2\\, d\\theta$."
           }
         ]
       }
     ],
     "pitfalls": [
-      "Computing polar area as $\\\\int r\\\\, d\\\\theta$: the element is $\\\\frac{1}{2} r^2\\\\, d\\\\theta$.",
+      "Computing polar area as $\\int r\\, d\\theta$: the element is $\\frac{1}{2} r^2\\, d\\theta$.",
       "Ignoring that a polar curve may pass through the same point twice, which double counts area.",
-      "Forgetting that $dy/dx$ is undefined where $dx/dt = 0$ even when $dy/dt \\\\ne 0$."
+      "Forgetting that $dy/dx$ is undefined where $dx/dt = 0$ even when $dy/dt \\ne 0$."
     ]
   },
   "multivariable-functions": {
@@ -1499,17 +1499,17 @@
           {
             "id": "partial-gradient",
             "label": "Compute partial derivatives and the gradient",
-            "detail": "The gradient $\\\\nabla f$ points along steepest ascent and is orthogonal to the level curves."
+            "detail": "The gradient $\\nabla f$ points along steepest ascent and is orthogonal to the level curves."
           },
           {
             "id": "chain-rule",
             "label": "Apply the chain rule, implicit differentiation included",
-            "detail": "For $z = f(x, y)$ with $x, y$ functions of $t$, $\\\\frac{dz}{dt} = \\\\frac{\\\\partial f}{\\\\partial x} \\\\frac{dx}{dt} + \\\\frac{\\\\partial f}{\\\\partial y} \\\\frac{dy}{dt}$."
+            "detail": "For $z = f(x, y)$ with $x, y$ functions of $t$, $\\frac{dz}{dt} = \\frac{\\partial f}{\\partial x} \\frac{dx}{dt} + \\frac{\\partial f}{\\partial y} \\frac{dy}{dt}$."
           },
           {
             "id": "directional",
             "label": "Compute directional derivatives",
-            "detail": "$D_{\\\\mathbf{u}} f = \\\\nabla f \\\\cdot \\\\mathbf{u}$ for a unit vector $\\\\mathbf{u}$."
+            "detail": "$D_{\\mathbf{u}} f = \\nabla f \\cdot \\mathbf{u}$ for a unit vector $\\mathbf{u}$."
           },
           {
             "id": "differentiability",
@@ -1534,7 +1534,7 @@
           {
             "id": "lagrange",
             "label": "Use Lagrange multipliers on a constraint",
-            "detail": "Solve $\\\\nabla f = \\\\lambda \\\\nabla g$ together with $g = c$, and compare against boundary points and points where $\\\\nabla g = 0$."
+            "detail": "Solve $\\nabla f = \\lambda \\nabla g$ together with $g = c$, and compare against boundary points and points where $\\nabla g = 0$."
           }
         ]
       }
@@ -1584,12 +1584,12 @@
           {
             "id": "polar",
             "label": "Convert a double integral to polar coordinates",
-            "detail": "$dA = r\\\\, dr\\\\, d\\\\theta$, and the region usually decides the $r$ bounds first."
+            "detail": "$dA = r\\, dr\\, d\\theta$, and the region usually decides the $r$ bounds first."
           },
           {
             "id": "applications",
             "label": "Use double integrals for area, volume, mass, and centroid",
-            "detail": "Area is $\\\\iint_R 1\\\\, dA$, volume integrates $1$ over the region under a surface, and mass integrates a density."
+            "detail": "Area is $\\iint_R 1\\, dA$, volume integrates $1$ over the region under a surface, and mass integrates a density."
           }
         ]
       },
@@ -1604,19 +1604,19 @@
           {
             "id": "cylindrical-spherical",
             "label": "Convert to cylindrical and spherical coordinates",
-            "detail": "Cylindrical uses $dV = r\\\\, dz\\\\, dr\\\\, d\\\\theta$ and spherical uses $dV = \\\\rho^2 \\\\sin\\\\varphi\\\\, d\\\\rho\\\\, d\\\\varphi\\\\, d\\\\theta$."
+            "detail": "Cylindrical uses $dV = r\\, dz\\, dr\\, d\\theta$ and spherical uses $dV = \\rho^2 \\sin\\varphi\\, d\\rho\\, d\\varphi\\, d\\theta$."
           },
           {
             "id": "change-of-variables",
             "label": "Apply a general change of variables",
-            "detail": "$\\\\iint_R f\\\\, dA = \\\\iint_S f \\\\circ T \\\\, |J|\\\\, dA$ with the Jacobian determinant $J = \\\\frac{\\\\partial(x,y)}{\\\\partial(u,v)}$."
+            "detail": "$\\iint_R f\\, dA = \\iint_S f \\circ T \\, |J|\\, dA$ with the Jacobian determinant $J = \\frac{\\partial(x,y)}{\\partial(u,v)}$."
           }
         ]
       }
     ],
     "pitfalls": [
-      "Forgetting the $r$ factor in $dA = r\\\\, dr\\\\, d\\\\theta$.",
-      "Forgetting the $\\\\rho^2 \\\\sin\\\\varphi$ factor in spherical coordinates.",
+      "Forgetting the $r$ factor in $dA = r\\, dr\\, d\\theta$.",
+      "Forgetting the $\\rho^2 \\sin\\varphi$ factor in spherical coordinates.",
       "Integrating a general region with fixed bounds: the inner bounds are functions of the outer variable.",
       "Taking the Jacobian without its absolute value, which flips orientation for a negative determinant."
     ]
@@ -1739,12 +1739,12 @@
           {
             "id": "inverse-2x2",
             "label": "Invert a $2 \\times 2$ matrix with the cofactor formula",
-            "detail": "For $\\\\begin{bmatrix} a & b \\\\\\\\ c & d \\\\end{bmatrix}$ with $ad - bc \\\\ne 0$ the inverse is $\\\\frac{1}{ad-bc}\\\\begin{bmatrix} d & -b \\\\\\\\ -c & a \\\\end{bmatrix}$."
+            "detail": "For $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ with $ad - bc \\ne 0$ the inverse is $\\frac{1}{ad-bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$."
           },
           {
             "id": "inverse-elementary",
             "label": "Invert a square matrix with elementary row operations",
-            "detail": "Row-reduce $[A \\\\mid I]$ to $[I \\\\mid A^{-1}]$, which fails exactly when $A$ is singular."
+            "detail": "Row-reduce $[A \\mid I]$ to $[I \\mid A^{-1}]$, which fails exactly when $A$ is singular."
           },
           {
             "id": "elementary-factorization",
@@ -1799,12 +1799,12 @@
           {
             "id": "expansion",
             "label": "Expand along a row or column",
-            "detail": "$\\\\det A = \\\\sum_j (-1)^{i+j} a_{ij} M_{ij}$, with the sign pattern from the chessboard of $(-1)^{i+j}$."
+            "detail": "$\\det A = \\sum_j (-1)^{i+j} a_{ij} M_{ij}$, with the sign pattern from the chessboard of $(-1)^{i+j}$."
           },
           {
             "id": "combinatorial",
             "label": "Use the combinatorial definition",
-            "detail": "$\\\\det A = \\\\sum_{\\\\sigma} \\\\operatorname{sgn}(\\\\sigma) \\\\prod_i a_{i,\\\\sigma(i)}$ over all permutations, which explains why the determinant is a signed volume."
+            "detail": "$\\det A = \\sum_{\\sigma} \\operatorname{sgn}(\\sigma) \\prod_i a_{i,\\sigma(i)}$ over all permutations, which explains why the determinant is a signed volume."
           },
           {
             "id": "row-operations",
@@ -1819,7 +1819,7 @@
           {
             "id": "properties",
             "label": "Prove determinant properties and relate them to inverses",
-            "detail": "$\\\\det(AB) = \\\\det A \\\\det B$, $\\\\det A^{-1} = 1/\\\\det A$, and $A$ is invertible exactly when $\\\\det A \\\\ne 0$."
+            "detail": "$\\det(AB) = \\det A \\det B$, $\\det A^{-1} = 1/\\det A$, and $A$ is invertible exactly when $\\det A \\ne 0$."
           },
           {
             "id": "singular-detection",
@@ -1834,17 +1834,17 @@
           {
             "id": "cofactor-adjugate",
             "label": "Compute the cofactor matrix and the adjugate",
-            "detail": "The adjugate transposes the cofactor matrix, and $A \\\\operatorname{adj}(A) = \\\\det(A) I$."
+            "detail": "The adjugate transposes the cofactor matrix, and $A \\operatorname{adj}(A) = \\det(A) I$."
           },
           {
             "id": "adjugate-inverse",
             "label": "Invert with the adjugate over the determinant",
-            "detail": "$A^{-1} = \\\\frac{1}{\\\\det A} \\\\operatorname{adj}(A)$ requires $\\\\det A \\\\ne 0$."
+            "detail": "$A^{-1} = \\frac{1}{\\det A} \\operatorname{adj}(A)$ requires $\\det A \\ne 0$."
           },
           {
             "id": "cramer",
             "label": "Solve a nonsingular system with Cramer's rule",
-            "detail": "$x_i = \\\\det(A_i)/\\\\det(A)$, where $A_i$ replaces column $i$ by the right-hand side."
+            "detail": "$x_i = \\det(A_i)/\\det(A)$, where $A_i$ replaces column $i$ by the right-hand side."
           }
         ]
       }
@@ -1896,12 +1896,12 @@
           {
             "id": "dot",
             "label": "Compute dot products from $\\mathbb{R}^2$ to $\\mathbb{R}^n$",
-            "detail": "$\\\\mathbf{u} \\\\cdot \\\\mathbf{v} = \\\\sum u_i v_i$ is positive definite, symmetric, and bilinear."
+            "detail": "$\\mathbf{u} \\cdot \\mathbf{v} = \\sum u_i v_i$ is positive definite, symmetric, and bilinear."
           },
           {
             "id": "length-distance-angle",
             "label": "Compute length, distance, and angle",
-            "detail": "$\\\\|\\\\mathbf{v}\\\\| = \\\\sqrt{\\\\mathbf{v} \\\\cdot \\\\mathbf{v}}$ and $\\\\cos \\\\theta = \\\\frac{\\\\mathbf{u} \\\\cdot \\\\mathbf{v}}{\\\\|\\\\mathbf{u}\\\\|\\\\|\\\\mathbf{v}\\\\|}$."
+            "detail": "$\\|\\mathbf{v}\\| = \\sqrt{\\mathbf{v} \\cdot \\mathbf{v}}$ and $\\cos \\theta = \\frac{\\mathbf{u} \\cdot \\mathbf{v}}{\\|\\mathbf{u}\\|\\|\\mathbf{v}\\|}$."
           },
           {
             "id": "orthogonality",
@@ -1995,7 +1995,7 @@
           {
             "id": "consistency-theorem",
             "label": "Explain the consistency theorem",
-            "detail": "$A\\\\mathbf{x} = \\\\mathbf{b}$ is consistent exactly when $\\\\mathbf{b}$ is a combination of the columns, equivalently when $\\\\mathbf{b}$ lies in the column space."
+            "detail": "$A\\mathbf{x} = \\mathbf{b}$ is consistent exactly when $\\mathbf{b}$ is a combination of the columns, equivalently when $\\mathbf{b}$ lies in the column space."
           }
         ]
       }
@@ -2035,17 +2035,17 @@
           {
             "id": "axioms",
             "label": "Verify the inner product axioms for a candidate function",
-            "detail": "For $f: V \\\\times V \\\\to \\\\mathbb{R}$, check positivity, symmetry, and linearity in each slot."
+            "detail": "For $f: V \\times V \\to \\mathbb{R}$, check positivity, symmetry, and linearity in each slot."
           },
           {
             "id": "construct",
             "label": "Construct examples of inner products",
-            "detail": "The dot product is the model, and weighted forms $\\\\sum w_i u_i v_i$ or integrals on function spaces also qualify."
+            "detail": "The dot product is the model, and weighted forms $\\sum w_i u_i v_i$ or integrals on function spaces also qualify."
           },
           {
             "id": "geometry",
             "label": "Compute length, distance, angle, and orthogonal projection",
-            "detail": "$\\\\operatorname{proj}_{\\\\mathbf{u}} \\\\mathbf{v} = \\\\frac{\\\\mathbf{v} \\\\cdot \\\\mathbf{u}}{\\\\mathbf{u} \\\\cdot \\\\mathbf{u}} \\\\mathbf{u}$."
+            "detail": "$\\operatorname{proj}_{\\mathbf{u}} \\mathbf{v} = \\frac{\\mathbf{v} \\cdot \\mathbf{u}}{\\mathbf{u} \\cdot \\mathbf{u}} \\mathbf{u}$."
           }
         ]
       },
@@ -2060,12 +2060,12 @@
           {
             "id": "complement",
             "label": "Find the orthogonal complement of a subspace",
-            "detail": "$W^\\\\perp$ collects the vectors orthogonal to every element of $W$, and $(W^\\\\perp)^\\\\perp = W$ in finite dimensions."
+            "detail": "$W^\\perp$ collects the vectors orthogonal to every element of $W$, and $(W^\\perp)^\\perp = W$ in finite dimensions."
           },
           {
             "id": "fundamental-theorem",
             "label": "Prove row and null spaces are orthogonal complements",
-            "detail": "$A\\\\mathbf{x} = 0$ is exactly orthogonality of $\\\\mathbf{x}$ to every row, and the rank-nullity theorem completes the dimension count."
+            "detail": "$A\\mathbf{x} = 0$ is exactly orthogonality of $\\mathbf{x}$ to every row, and the rank-nullity theorem completes the dimension count."
           }
         ]
       },
@@ -2075,7 +2075,7 @@
           {
             "id": "derivation",
             "label": "Derive the normal equations",
-            "detail": "Minimize $\\\\|A\\\\mathbf{x} - \\\\mathbf{b}\\\\|^2$ by setting the gradient to zero: $A^T A \\\\mathbf{x} = A^T \\\\mathbf{b}$."
+            "detail": "Minimize $\\|A\\mathbf{x} - \\mathbf{b}\\|^2$ by setting the gradient to zero: $A^T A \\mathbf{x} = A^T \\mathbf{b}$."
           },
           {
             "id": "approximation",
@@ -2126,12 +2126,12 @@
           {
             "id": "characteristic",
             "label": "Solve the characteristic equation",
-            "detail": "$\\\\det(A - \\\\lambda I) = 0$ gives the eigenvalues as roots, with multiplicity equal to the algebraic multiplicity."
+            "detail": "$\\det(A - \\lambda I) = 0$ gives the eigenvalues as roots, with multiplicity equal to the algebraic multiplicity."
           },
           {
             "id": "eigenspace",
             "label": "Find eigenvectors and the eigenspace",
-            "detail": "$E_\\\\lambda = \\\\operatorname{null}(A - \\\\lambda I)$, and eigenvectors must be nonzero."
+            "detail": "$E_\\lambda = \\operatorname{null}(A - \\lambda I)$, and eigenvectors must be nonzero."
           },
           {
             "id": "multiplicities",
@@ -2166,7 +2166,7 @@
           {
             "id": "invertibility",
             "label": "Decide invertibility and determinant from eigenvalues",
-            "detail": "$A$ is invertible exactly when 0 is not an eigenvalue, and $\\\\det A$ is the product of the eigenvalues."
+            "detail": "$A$ is invertible exactly when 0 is not an eigenvalue, and $\\det A$ is the product of the eigenvalues."
           },
           {
             "id": "similarity",
@@ -2212,7 +2212,7 @@
           {
             "id": "linearity",
             "label": "Check additivity and homogeneity",
-            "detail": "$T(\\\\mathbf{u} + \\\\mathbf{v}) = T(\\\\mathbf{u}) + T(\\\\mathbf{v})$ and $T(c\\\\mathbf{u}) = cT(\\\\mathbf{u})$, and one failing example suffices to disprove linearity."
+            "detail": "$T(\\mathbf{u} + \\mathbf{v}) = T(\\mathbf{u}) + T(\\mathbf{v})$ and $T(c\\mathbf{u}) = cT(\\mathbf{u})$, and one failing example suffices to disprove linearity."
           },
           {
             "id": "standard-matrix",
@@ -2237,7 +2237,7 @@
           {
             "id": "rank-nullity",
             "label": "State and use the rank-nullity relation",
-            "detail": "$\\\\operatorname{rank}(T) + \\\\operatorname{nullity}(T) = n$, the dimension of the domain."
+            "detail": "$\\operatorname{rank}(T) + \\operatorname{nullity}(T) = n$, the dimension of the domain."
           },
           {
             "id": "isomorphism",
@@ -2252,7 +2252,7 @@
           {
             "id": "composition",
             "label": "Compose transformations and multiply the matrices in matching order",
-            "detail": "$(T \\\\circ S)(\\\\mathbf{x}) = T(S(\\\\mathbf{x}))$ has matrix $[T][S]$, applying $S$ first."
+            "detail": "$(T \\circ S)(\\mathbf{x}) = T(S(\\mathbf{x}))$ has matrix $[T][S]$, applying $S$ first."
           },
           {
             "id": "operator-eigen",
