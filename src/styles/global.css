@@ -164,23 +164,16 @@ hr {
   stroke-width: 1.8;
 }
 
-/* Shared icon + text row. Every label with an icon uses this instead of
-   repeating display, centering, and gap.
-
-   An inline-flex box has no text baseline of its own, and a centered icon
-   would become its baseline edge. The baseline comes from the label text,
-   so table cells align the label with their row, and the icon centers
-   optically on the text without affecting the box baseline. */
+/* Shared icon + text row. The label text supplies the baseline, so table
+   cells align the label with their row while the icon centers optically. */
 .icon-label {
   display: inline-flex;
   align-items: baseline;
   gap: 0.35em;
 }
 
-/* Keeps the icon from participating in baseline alignment, so the label
-   text provides the box baseline. */
-/* Optical alignment: a small downward shift from the line box center toward
-   the text's visual center. */
+/* The icon stays out of baseline alignment and shifts slightly down from
+   the line box center toward the text's visual center. */
 .icon-label > .icon {
   align-self: center;
   transform: translateY(0.06em);
@@ -437,9 +430,8 @@ hr {
 }
 
 
-/* The course switcher names the active course and opens the full course list,
-   which grows with each semester. A disclosure menu replaces the pairwise
-   links, and the summary keeps the active-course border. */
+/* A disclosure menu replaces the pairwise course links, and the summary
+   keeps the active-course border. */
 .course-menu {
   position: relative;
 }
@@ -519,7 +511,7 @@ hr {
   margin: var(--space-5) 0;
 }
 
-/* Aligns with the question toolbar instead of 1.3rem lower. */
+/* Aligns the first sidebar section with the question toolbar. */
 .topic-browser-body > .sidebar-section:first-child {
   margin-top: 0;
 }
@@ -993,8 +985,7 @@ hr {
   margin: var(--space-2) 0;
 }
 
-/* Single-line icon rows use align-items: center. Multi-line text blocks need
-   the icon aligned to the first line. */
+/* Multi-line warning text aligns the icon to the first line. */
 .audit-warning .icon {
   margin-top: 0.3em;
 }
@@ -1123,17 +1114,14 @@ hr {
   scrollbar-width: thin;
 }
 
-/* KaTeX sizes itself at 1.21em and depends on its own 1.2 line-height.
-   Keep a slight reduction (about 0.94 of KaTeX's default) while preserving
-   the internal line box metrics. */
+/* KaTeX sizes itself at 1.21em with its own 1.2 line-height. Keep a slight
+   reduction without disturbing the internal line box metrics. */
 .katex {
   font-size: 1.14em;
 }
 
-/* The scroll container clips vertical paint, and KaTeX's tall brace pieces can
-   exceed the strut it reserves (measured: 15.4px above the content box for a
-   cases array). Keep enough block padding that the glyphs stay inside the
-   clip. */
+/* The scroll container clips vertical paint, so keep block padding for tall
+   KaTeX pieces such as cases braces that exceed the reserved strut. */
 .katex-display {
   margin: var(--space-4) 0;
   padding: 1em 0 0.35em;
@@ -1359,8 +1347,7 @@ hr {
   flex-direction: column;
   align-items: flex-start;
   gap: var(--space-2);
-  /* The page header or stage above already sets the rhythm, so the top
-     padding only adds a small lead-in. */
+  /* The element above already sets the rhythm, so the top padding is a small lead-in. */
   padding: var(--space-2) 0 var(--space-6);
   color: var(--muted);
   font-style: italic;
@@ -1512,6 +1499,58 @@ hr {
   font-size: 0.75rem;
   text-align: right;
   white-space: nowrap;
+}
+
+.summary-marks {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.summary-marks .icon-button {
+  width: 1.75rem;
+  height: 1.75rem;
+  color: var(--muted);
+  vertical-align: middle;
+}
+
+.summary-marks .icon-button + .icon-button {
+  margin-left: var(--space-1);
+}
+
+.summary-marks .icon-button[data-state="on"] {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+
+.paper-review-bar {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.paper-progress {
+  margin: 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.paper-reviewed-toggle {
+  color: var(--muted);
+  font-size: 0.8rem;
+  border-bottom: 1px solid var(--hair);
+}
+
+.paper-reviewed-toggle[aria-pressed="true"] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+
+.paper-stale {
+  color: var(--muted);
+  font-size: 0.75rem;
 }
 
 .topic-index {
@@ -1839,6 +1878,12 @@ hr {
   border-collapse: collapse;
   margin-bottom: var(--space-6);
   font-size: 0.82rem;
+  /* Fixed layout keeps the column ratio independent of content length. */
+  table-layout: fixed;
+}
+
+.audit-table :is(th, td):first-child:not(:only-child) {
+  width: 40%;
 }
 
 .audit-table th,
@@ -1871,11 +1916,8 @@ hr {
 }
 
 /* ---------- table column sizing ---------- */
-/* Key columns keep their content width and the remaining column absorbs the
-   rest of the table. A 1% width makes auto layout use the column's
-   min-content width, and nowrap makes that width the full unbroken content
-   instead of the longest breakable fragment. */
-.audit-table :is(th, td):not(:last-child),
+/* Key columns keep their content width and the last column absorbs the rest.
+   A 1% width with nowrap makes auto layout use the full unbroken content width. */
 .question-list :is(th, td):nth-child(n + 2),
 .paper-table :is(th, td):nth-child(n + 2) {
   width: 1%;

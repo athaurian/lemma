@@ -15,11 +15,12 @@ interface Props {
   course: Course;
   topics: TopicCount[];
   total: number;
+  years: string[];
   initialId?: string;
   initialTopic?: string;
   urlMode?: 'query' | 'path';
 }
-const { course, topics, total, initialId, initialTopic, urlMode = 'query' } = Astro.props;
+const { course, topics, total, years, initialId, initialTopic, urlMode = 'query' } = Astro.props;
 ---
 
 <div
@@ -32,7 +33,7 @@ const { course, topics, total, initialId, initialTopic, urlMode = 'query' } = As
   data-url-mode={urlMode}
 >
   <aside class="topic-browser" id="topic-browser" aria-label="Filters">
-    <TopicBrowser {topics} {total} />
+    <TopicBrowser {topics} {total} {years} />
   </aside>
 
   <section class="question-panel" aria-label="Question browser">

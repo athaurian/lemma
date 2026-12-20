@@ -4,7 +4,7 @@ import QuestionBrowser from '../../components/QuestionBrowser.astro';
 import taxonomy from '../../../pipeline/taxonomy.json';
 import roadmapData from '../../data/roadmap.json';
 import { COURSE_IDS } from '../../lib/courses';
-import { COURSE_NAMES, getProblems, type Course } from '../../lib/problems';
+import { COURSE_NAMES, distinctYears, getProblems, type Course } from '../../lib/problems';
 
 export function getStaticPaths() {
   return COURSE_IDS.map((course) => ({ params: { course } }));
@@ -13,6 +13,7 @@ export function getStaticPaths() {
 const course = Astro.params.course as Course;
 const problems = await getProblems(course);
 const roadmapSlugs = new Set(Object.keys((roadmapData as Record<string, Record<string, unknown>>)[course] ?? {}));
+const years = distinctYears(problems);
 const topics = taxonomy.courses[course].topics.map((topic) => ({
   slug: topic.slug,
   title: topic.title,
@@ -24,5 +25,5 @@ const topics = taxonomy.courses[course].topics.map((topic) => ({
 
 <Base title={`${COURSE_NAMES[course]} - Questions`} {course} view="questions" wide>
   <h1 class="sr-only">{COURSE_NAMES[course]} question browser</h1>
-  <QuestionBrowser {course} {topics} total={problems.length} />
+  <QuestionBrowser {course} {topics} total={problems.length} {years} />
 </Base>

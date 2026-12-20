@@ -1,4 +1,5 @@
 ---
+import { CircleCheck, Flag } from '@lucide/astro';
 import { assessmentLabel, difficultyLabel, type Problem } from '../lib/problems';
 
 interface Props {
@@ -15,4 +16,8 @@ const year = d.academic_year === 'Unknown' ? 'Year unknown' : d.academic_year;
   <td class="summary-meta">{assessmentLabel(d.assessment_type)}</td>
   <td class="summary-meta">{year}</td>
   <td class="summary-difficulty">{difficultyLabel(d.difficulty)}</td>
+  <td class="summary-marks">
+    <button type="button" class="icon-button" data-paper-mark="solved" data-id={d.id} aria-pressed="false" aria-label="Mark question solved" title="Mark question solved"><CircleCheck class="icon" /></button>
+    <button type="button" class="icon-button" data-paper-mark="flagged" data-id={d.id} aria-pressed="false" aria-label="Flag question" title="Flag question"><Flag class="icon" /></button>
+  </td>
 </tr>

@@ -123,6 +123,13 @@ export function groupPapers(problems: Problem[]): Paper[] {
   );
 }
 
+// Distinct academic years of a course, newest first, with unknown last.
+export function distinctYears(problems: Problem[]): string[] {
+  return [...new Set(problems.map((problem) => problem.data.academic_year))].sort((a, b) =>
+    a === "Unknown" ? 1 : b === "Unknown" ? -1 : b.localeCompare(a),
+  );
+}
+
 export function groupByYearTerm(papers: Paper[]): Map<string, Paper[]> {
   const groups = new Map<string, Paper[]>();
   for (const paper of papers) {
@@ -447,6 +454,10 @@ export interface CourseIndexEntry {
   verification: string;
   duplicate: boolean;
   hasIllegible: boolean;
+  difficulty: number;
+  year: string;
+  rubricTypoSuspected: boolean;
+  diagramFallback: boolean;
   text: string;
 }
 
@@ -462,6 +473,10 @@ export function buildCourseIndex(problems: Problem[]): CourseIndexEntry[] {
       verification: d.verification,
       duplicate: d.duplicate_of !== null,
       hasIllegible: d.has_illegible,
+      difficulty: d.difficulty,
+      year: d.academic_year,
+      rubricTypoSuspected: d.rubric_typo_suspected,
+      diagramFallback: d.diagram_fallback,
       // Statement source, whitespace collapsed, searched with the metadata fields.
       text: splitSections(p.body ?? "")
         .problem.replace(/\s+/g, " ")

@@ -7,9 +7,10 @@
 //
 // The `math_archive_state_v2` entry stores `version`, `progress` (problem id to
 // `solved` or `flagged`), `preferences` (`dedupe`, `types`, `status`,
-// `verification`, and `theme`), and `roadmap` (roadmap item id to ticked). Preference and
-// roadmap fields are additive within version 2, so older exports without them
-// import cleanly and leave stored ticks unchanged. The pre-v2 progress-only
+// `verification`, `theme`, `difficulty`, `years`, and `attention`), `papers`
+// (paper slug to review state), and `roadmap` (roadmap item id to ticked).
+// Preference, paper, and roadmap fields are additive within version 2, so older
+// exports without them import cleanly and leave stored marks unchanged. The pre-v2 progress-only
 // entry `math_archive_progress_v1` is migrated on first load and left in place
 // so saved study marks are never discarded.
 
@@ -19,6 +20,14 @@ export type ProgressMap = Record<string, ProgressStatus>;
 export type StatusFilter = "all" | "unseen" | "solved" | "flagged";
 export type ThemePreference = "light" | "dark";
 export type VerificationFilter = "all" | "verified" | "review";
+export type AttentionMarker = "illegible" | "rubric-typo" | "diagram-fallback" | "unverified";
+
+export const ATTENTION_MARKERS: AttentionMarker[] = [
+  "illegible",
+  "rubric-typo",
+  "diagram-fallback",
+  "unverified",
+];
 
 export interface AppPreferences {
   dedupe: boolean;
@@ -26,19 +35,31 @@ export interface AppPreferences {
   status: StatusFilter;
   verification: VerificationFilter;
   theme: ThemePreference;
+  difficulty: number[];
+  years: string[];
+  attention: AttentionMarker[];
 }
 
 export type RoadmapMap = Record<string, boolean>;
 
+export interface PaperReview {
+  reviewed: boolean;
+  count: number;
+}
+
+export type PaperReviewMap = Record<string, PaperReview>;
+
 export interface AppState {
   progress: ProgressMap;
   preferences: AppPreferences;
+  papers: PaperReviewMap;
   roadmap: RoadmapMap;
 }
 
 export type StateChange =
   | { kind: "progress"; id: string; status: ProgressStatus | null }
   | { kind: "preferences"; preferences: AppPreferences }
+  | { kind: "paper"; slug: string; reviewed: boolean }
   | { kind: "roadmap"; id: string; ticked: boolean };
 
 const STATE_KEY = "math_archive_state_v2";
@@ -52,12 +73,16 @@ export const DEFAULT_PREFERENCES: AppPreferences = {
   status: "all",
   verification: "all",
   theme: "light",
+  difficulty: [],
+  years: [],
+  attention: [],
 };
 
 const TYPE_FILTERS = ["exam", "quiz", "worksheet", "other"];
 const STATUS_FILTERS: StatusFilter[] = ["all", "unseen", "solved", "flagged"];
 const THEMES: ThemePreference[] = ["light", "dark"];
 const VERIFICATION_FILTERS: VerificationFilter[] = ["all", "verified", "review"];
+const DIFFICULTIES = [1, 2, 3];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === "object" && value !== null && !Array.isArray(value);
@@ -74,6 +99,41 @@ export function parseProgress(value: unknown): ProgressMap {
     if (id && isStatus(status)) progress[id] = status;
   }
   return progress;
+}
+
+export function parseDifficulty(value: unknown): number[] {
+  if (!Array.isArray(value)) return [];
+  const selected = new Set<number>();
+  for (const item of value) {
+    if (typeof item === "number" && DIFFICULTIES.includes(item)) selected.add(item);
+  }
+  return [...selected].sort((a, b) => a - b);
+}
+
+export function parseYears(value: unknown): string[] {
+  if (!Array.isArray(value)) return [];
+  return [
+    ...new Set(value.filter((item): item is string => typeof item === "string" && item.length > 0)),
+  ];
+}
+
+export function parseAttention(value: unknown): AttentionMarker[] {
+  if (!Array.isArray(value)) return [];
+  return ATTENTION_MARKERS.filter((marker) => value.includes(marker));
+}
+
+export function parsePapers(value: unknown): PaperReviewMap {
+  if (!isRecord(value)) return {};
+  const papers: PaperReviewMap = {};
+  for (const [slug, review] of Object.entries(value)) {
+    if (!slug || !isRecord(review) || review.reviewed !== true) continue;
+    const count =
+      typeof review.count === "number" && Number.isInteger(review.count) && review.count >= 0
+        ? review.count
+        : 0;
+    papers[slug] = { reviewed: true, count };
+  }
+  return papers;
 }
 
 export function parseRoadmap(value: unknown): RoadmapMap {
@@ -107,6 +167,9 @@ export function parsePreferences(value: unknown): AppPreferences {
     status,
     verification,
     theme,
+    difficulty: parseDifficulty(record.difficulty),
+    years: parseYears(record.years),
+    attention: parseAttention(record.attention),
   };
 }
 
@@ -133,6 +196,7 @@ function loadState(): AppState {
     return {
       progress: parseProgress(stored.progress),
       preferences: parsePreferences(stored.preferences),
+      papers: parsePapers(stored.papers),
       roadmap: parseRoadmap(stored.roadmap),
     };
   }
@@ -141,12 +205,13 @@ function loadState(): AppState {
     const migrated: AppState = {
       progress: parseProgress(legacy),
       preferences: { ...DEFAULT_PREFERENCES },
+      papers: {},
       roadmap: {},
     };
     writeJson(STATE_KEY, { version: STATE_VERSION, ...migrated });
     return migrated;
   }
-  return { progress: {}, preferences: { ...DEFAULT_PREFERENCES }, roadmap: {} };
+  return { progress: {}, preferences: { ...DEFAULT_PREFERENCES }, papers: {}, roadmap: {} };
 }
 
 const state = loadState();
@@ -155,12 +220,14 @@ function storedState(): {
   version: number;
   progress: ProgressMap;
   preferences: AppPreferences;
+  papers: PaperReviewMap;
   roadmap: RoadmapMap;
 } {
   return {
     version: STATE_VERSION,
     progress: state.progress,
     preferences: state.preferences,
+    papers: state.papers,
     roadmap: state.roadmap,
   };
 }
@@ -225,6 +292,19 @@ export function setTick(id: string, ticked: boolean): void {
   announce({ kind: "roadmap", id, ticked });
 }
 
+export function paperReview(slug: string): PaperReview | undefined {
+  return state.papers[slug];
+}
+
+export function setPaperReview(slug: string, reviewed: boolean, count: number): void {
+  if (!slug) return;
+  // Clearing a review deletes the entry, so no stale count remains.
+  if (reviewed) state.papers[slug] = { reviewed: true, count };
+  else delete state.papers[slug];
+  persist();
+  announce({ kind: "paper", slug, reviewed });
+}
+
 export function onStateChange(handler: (change: StateChange) => void): () => void {
   const listener = (event: Event) => {
     handler((event as CustomEvent<StateChange>).detail);
@@ -242,6 +322,7 @@ export function serializeState(): string {
 export interface ImportedState {
   progress: ProgressMap;
   preferences: AppPreferences | undefined;
+  papers: PaperReviewMap | undefined;
   roadmap: RoadmapMap | undefined;
 }
 
@@ -260,12 +341,13 @@ export function parseImportedState(value: unknown): ImportedState | null {
     return {
       progress: parseProgress(value.progress),
       preferences: isRecord(value.preferences) ? parsePreferences(value.preferences) : undefined,
+      papers: isRecord(value.papers) ? parsePapers(value.papers) : undefined,
       roadmap: isRecord(value.roadmap) ? parseRoadmap(value.roadmap) : undefined,
     };
   }
   const progress = parseProgress(value);
   if (!Object.keys(progress).length && Object.keys(value).length) return null;
-  return { progress, preferences: undefined, roadmap: undefined };
+  return { progress, preferences: undefined, papers: undefined, roadmap: undefined };
 }
 
 export function importState(value: unknown): boolean {
@@ -273,10 +355,12 @@ export function importState(value: unknown): boolean {
   if (!imported) return false;
   state.progress = imported.progress;
   if (imported.preferences) state.preferences = imported.preferences;
+  if (imported.papers) state.papers = imported.papers;
   if (imported.roadmap) state.roadmap = imported.roadmap;
   persist();
   announce({ kind: "progress", id: "", status: null });
   if (imported.preferences) announce({ kind: "preferences", preferences: preferences() });
+  if (imported.papers) announce({ kind: "paper", slug: "", reviewed: false });
   if (imported.roadmap) announce({ kind: "roadmap", id: "", ticked: false });
   return true;
 }

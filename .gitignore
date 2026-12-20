@@ -13,6 +13,7 @@ pipeline/*
 pipeline/scripts/*
 !pipeline/scripts/verify_dist.mjs
 !pipeline/scripts/subset_fonts.py
+!pipeline/scripts/stage_subset.ts
 !pipeline/scripts/run_verify.py
 public/*
 !public/diagrams/

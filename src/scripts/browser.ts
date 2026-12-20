@@ -5,6 +5,8 @@ import { fetchJson, prefetchJson, whenIdle } from "../lib/prefetch";
 import type { Course, CourseIndexEntry, ProblemSummaryPayload } from "../lib/problems";
 import { icon } from "./icons";
 import {
+  ATTENTION_MARKERS,
+  type AttentionMarker,
   onStateChange,
   preferences,
   type StatusFilter,
@@ -26,6 +28,9 @@ interface BrowserState {
   types: string[];
   status: StatusFilter;
   verification: VerificationFilter;
+  difficulty: number[];
+  years: string[];
+  attention: AttentionMarker[];
   topicTitles: Map<string, string>;
   current?: ProblemSummaryPayload;
 }
@@ -39,6 +44,7 @@ const TYPE_EXPANSION: Record<string, string[]> = {
 const TYPE_FILTER_KEYS = Object.keys(TYPE_EXPANSION);
 const STATUS_FILTERS: StatusFilter[] = ["all", "unseen", "solved", "flagged"];
 const VERIFICATION_FILTERS: VerificationFilter[] = ["all", "verified", "review"];
+const DIFFICULTIES = [1, 2, 3];
 
 function q<T extends Element>(selector: string, root: ParentNode = document): T | null {
   return root.querySelector(selector) as T | null;
@@ -85,6 +91,9 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     types: [],
     status: "all",
     verification: "all",
+    difficulty: [],
+    years: [],
+    attention: [],
     topicTitles: new Map(
       topicButtons.map((button) => [button.dataset.topic ?? "", button.dataset.topicTitle ?? ""]),
     ),
@@ -113,6 +122,15 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     qa<HTMLInputElement>('input[name="browser-verification-filter"]', root).forEach((input) => {
       input.checked = input.value === state.verification;
     });
+    qa<HTMLInputElement>("[data-browser-filter-difficulty]", root).forEach((input) => {
+      input.checked = state.difficulty.includes(Number(input.value));
+    });
+    qa<HTMLInputElement>("[data-browser-filter-year]", root).forEach((input) => {
+      input.checked = state.years.includes(input.value);
+    });
+    qa<HTMLInputElement>("[data-browser-filter-attention]", root).forEach((input) => {
+      input.checked = state.attention.includes(input.value as AttentionMarker);
+    });
     const roadmapLink = q<HTMLAnchorElement>("#topic-roadmap-link", root);
     if (roadmapLink) {
       const selected = topicButtons.find(
@@ -140,6 +158,12 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     else url.searchParams.delete("status");
     if (state.verification !== "all") url.searchParams.set("verification", state.verification);
     else url.searchParams.delete("verification");
+    if (state.difficulty.length) url.searchParams.set("difficulty", state.difficulty.join(","));
+    else url.searchParams.delete("difficulty");
+    if (state.years.length) url.searchParams.set("year", state.years.join(","));
+    else url.searchParams.delete("year");
+    if (state.attention.length) url.searchParams.set("attention", state.attention.join(","));
+    else url.searchParams.delete("attention");
     if (state.currentId) {
       if (urlMode === "path") {
         url.pathname = `${BASE}/${course}/questions/${state.currentId}`;
@@ -211,6 +235,9 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
       state.types.length > 0 ||
       state.status !== "all" ||
       state.verification !== "all" ||
+      state.difficulty.length > 0 ||
+      state.years.length > 0 ||
+      state.attention.length > 0 ||
       state.topic !== "all" ||
       !state.dedupe
     );
@@ -224,24 +251,54 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     if (match) match.hidden = !filtersActive();
   }
 
+  // Every active filter except topic, so per-topic counts share this set.
+  function matchesNonTopicFilters(
+    entry: CourseIndexEntry,
+    terms: string[],
+    typeSet: Set<string>,
+  ): boolean {
+    if (state.dedupe && entry.duplicate) return false;
+    if (state.types.length && !typeSet.has(entry.type)) return false;
+    if (state.status !== "all" && (statusOf(entry.id) ?? "unseen") !== state.status) return false;
+    if (state.verification !== "all") {
+      const needsReview = entry.hasIllegible || entry.verification === "self-derived";
+      if (state.verification === "review" ? !needsReview : needsReview) return false;
+    }
+    if (state.difficulty.length && !state.difficulty.includes(entry.difficulty)) return false;
+    if (state.years.length && !state.years.includes(entry.year)) return false;
+    if (state.attention.length) {
+      const markers: AttentionMarker[] = [];
+      if (entry.hasIllegible) markers.push("illegible");
+      if (entry.rubricTypoSuspected) markers.push("rubric-typo");
+      if (entry.diagramFallback) markers.push("diagram-fallback");
+      if (entry.verification === "self-derived") markers.push("unverified");
+      if (!state.attention.some((marker) => markers.includes(marker))) return false;
+    }
+    if (terms.length) {
+      const haystack = searchHaystacks.get(entry.id) ?? "";
+      if (!terms.every((term) => haystack.includes(term))) return false;
+    }
+    return true;
+  }
+
+  function updateTopicCounts(pool: CourseIndexEntry[]): void {
+    for (const button of topicButtons) {
+      const topic = button.dataset.topic ?? "all";
+      const count =
+        topic === "all" ? pool.length : pool.filter((entry) => entry.topics.includes(topic)).length;
+      const label = button.querySelector<HTMLElement>(".topic-count");
+      if (label) label.textContent = String(count);
+    }
+  }
+
   function applyFilters(load = true): void {
     const terms = state.query.toLowerCase().split(/\s+/).filter(Boolean);
     const typeSet = new Set(state.types.flatMap((key) => TYPE_EXPANSION[key] ?? []));
-    state.filtered = state.all.filter((entry) => {
-      if (state.topic !== "all" && !entry.topics.includes(state.topic)) return false;
-      if (state.dedupe && entry.duplicate) return false;
-      if (state.types.length && !typeSet.has(entry.type)) return false;
-      if (state.status !== "all" && (statusOf(entry.id) ?? "unseen") !== state.status) return false;
-      if (state.verification !== "all") {
-        const needsReview = entry.hasIllegible || entry.verification === "self-derived";
-        if (state.verification === "review" ? !needsReview : needsReview) return false;
-      }
-      if (terms.length) {
-        const haystack = searchHaystacks.get(entry.id) ?? "";
-        if (!terms.every((term) => haystack.includes(term))) return false;
-      }
-      return true;
-    });
+    const pool = state.all.filter((entry) => matchesNonTopicFilters(entry, terms, typeSet));
+    state.filtered = pool.filter(
+      (entry) => state.topic === "all" || entry.topics.includes(state.topic),
+    );
+    updateTopicCounts(pool);
     populateJump();
     updateMatchLine();
     if (!state.filtered.length) {
@@ -270,7 +327,18 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     state.types = [];
     state.status = "all";
     state.verification = "all";
-    setPreferences({ dedupe: true, types: [], status: "all", verification: "all" });
+    state.difficulty = [];
+    state.years = [];
+    state.attention = [];
+    setPreferences({
+      dedupe: true,
+      types: [],
+      status: "all",
+      verification: "all",
+      difficulty: [],
+      years: [],
+      attention: [],
+    });
     syncControls();
     applyFilters();
     updateUrl();
@@ -289,6 +357,9 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
       state.types = [];
       state.status = "all";
       state.verification = "all";
+      state.difficulty = [];
+      state.years = [];
+      state.attention = [];
       syncControls();
       applyFilters(false);
       entry = state.filtered.find((item) => item.id === id);
@@ -919,6 +990,34 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
         updateUrl();
       });
     });
+    const checkedValues = (selector: string): string[] =>
+      qa<HTMLInputElement>(`${selector}:checked`, root).map((input) => input.value);
+    qa<HTMLInputElement>("[data-browser-filter-difficulty]", root).forEach((input) => {
+      input.addEventListener("change", () => {
+        state.difficulty = checkedValues("[data-browser-filter-difficulty]")
+          .map(Number)
+          .filter((value) => DIFFICULTIES.includes(value));
+        setPreferences({ difficulty: state.difficulty });
+        updateUrl();
+      });
+    });
+    qa<HTMLInputElement>("[data-browser-filter-year]", root).forEach((input) => {
+      input.addEventListener("change", () => {
+        state.years = checkedValues("[data-browser-filter-year]");
+        setPreferences({ years: state.years });
+        updateUrl();
+      });
+    });
+    qa<HTMLInputElement>("[data-browser-filter-attention]", root).forEach((input) => {
+      input.addEventListener("change", () => {
+        state.attention = checkedValues("[data-browser-filter-attention]").filter(
+          (marker): marker is AttentionMarker =>
+            ATTENTION_MARKERS.includes(marker as AttentionMarker),
+        );
+        setPreferences({ attention: state.attention });
+        updateUrl();
+      });
+    });
     searchInput?.addEventListener("input", () => {
       window.clearTimeout(searchTimer);
       searchTimer = window.setTimeout(() => {
@@ -1018,11 +1117,14 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
         if (change.id === state.currentId || change.id === "") syncStatusButtons();
         return;
       }
-      if (change.kind === "roadmap") return;
+      if (change.kind === "roadmap" || change.kind === "paper") return;
       state.dedupe = change.preferences.dedupe;
       state.types = change.preferences.types;
       state.status = change.preferences.status;
       state.verification = change.preferences.verification;
+      state.difficulty = change.preferences.difficulty;
+      state.years = change.preferences.years;
+      state.attention = change.preferences.attention;
       syncControls();
       applyFilters();
     });
@@ -1067,6 +1169,25 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
         VERIFICATION_FILTERS.includes(verificationParam as VerificationFilter)
           ? (verificationParam as VerificationFilter)
           : stored.verification;
+      const difficultyParam = params.get("difficulty");
+      state.difficulty =
+        difficultyParam !== null
+          ? difficultyParam
+              .split(",")
+              .map(Number)
+              .filter((value) => DIFFICULTIES.includes(value))
+          : stored.difficulty;
+      const yearParam = params.get("year");
+      state.years = yearParam !== null ? yearParam.split(",").filter(Boolean) : stored.years;
+      const attentionParam = params.get("attention");
+      state.attention =
+        attentionParam !== null
+          ? attentionParam
+              .split(",")
+              .filter((marker): marker is AttentionMarker =>
+                ATTENTION_MARKERS.includes(marker as AttentionMarker),
+              )
+          : stored.attention;
       syncControls();
       applyFilters(false);
       const initial =

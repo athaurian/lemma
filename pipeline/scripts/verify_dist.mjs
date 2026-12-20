@@ -89,7 +89,7 @@ if (existsSync(coursesDir)) {
     // Budget the gzipped size, which is what the browser downloads.
     // The raw JSON is several times larger as the corpus grows.
     const size = gzipSync(readFileSync(join(coursesDir, name))).length;
-    if (size > 400 * KB) errors.push(`course index over budget: ${name} ${size} gzipped`);
+    if (size > 450 * KB) errors.push(`course index over budget: ${name} ${size} gzipped`);
   }
 }
 

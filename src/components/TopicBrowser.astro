@@ -22,8 +22,9 @@ export interface TopicCount {
 interface Props {
   topics: TopicCount[];
   total: number;
+  years: string[];
 }
-const { topics, total } = Astro.props;
+const { topics, total, years } = Astro.props;
 ---
 
 <div class="topic-browser-body">
@@ -69,6 +70,29 @@ const { topics, total } = Astro.props;
       <label class="check-row icon-label"><input type="checkbox" data-browser-filter-type="slides" /> <Presentation class="icon" /> Slides</label>
       <label class="check-row icon-label"><input type="checkbox" data-browser-filter-type="other" /> <FileText class="icon" /> Other</label>
     </details>
+
+    <fieldset class="filter-group">
+      <legend>Difficulty</legend>
+      <label class="check-row icon-label"><input type="checkbox" data-browser-filter-difficulty value="1" /> Routine</label>
+      <label class="check-row icon-label"><input type="checkbox" data-browser-filter-difficulty value="2" /> Standard</label>
+      <label class="check-row icon-label"><input type="checkbox" data-browser-filter-difficulty value="3" /> Challenging</label>
+    </fieldset>
+
+    <fieldset class="filter-group">
+      <legend>Year</legend>
+      {years.length === 0 && <p class="sidebar-hint">No years recorded.</p>}
+      {years.map((year) => (
+        <label class="check-row icon-label"><input type="checkbox" data-browser-filter-year value={year} /> {year === 'Unknown' ? 'Year unknown' : year}</label>
+      ))}
+    </fieldset>
+
+    <fieldset class="filter-group">
+      <legend>Attention</legend>
+      <label class="check-row icon-label"><input type="checkbox" data-browser-filter-attention value="illegible" /> Illegible source</label>
+      <label class="check-row icon-label"><input type="checkbox" data-browser-filter-attention value="rubric-typo" /> Rubric typo</label>
+      <label class="check-row icon-label"><input type="checkbox" data-browser-filter-attention value="diagram-fallback" /> Diagram fallback</label>
+      <label class="check-row icon-label"><input type="checkbox" data-browser-filter-attention value="unverified" /> Unverified</label>
+    </fieldset>
 
     <fieldset class="filter-group">
       <legend>Status</legend>
