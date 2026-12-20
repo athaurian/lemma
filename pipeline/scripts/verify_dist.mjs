@@ -15,6 +15,7 @@
 //      are unaffected by the base, so existence checks strip it.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join, relative } from "node:path";
+import { gzipSync } from "node:zlib";
 
 const ROOT = process.cwd();
 const DIST = join(ROOT, "dist");
@@ -81,8 +82,10 @@ for (const md of problemFiles) {
 const coursesDir = join(DIST, "data", "courses");
 if (existsSync(coursesDir)) {
   for (const name of readdirSync(coursesDir).filter((n) => n.endsWith(".json"))) {
-    const size = statSync(join(coursesDir, name)).size;
-    if (size > 1000 * KB) errors.push(`course index over budget: ${name} ${size}`);
+    // Budget the gzipped size, which is what the browser downloads.
+    // The raw JSON is several times larger as the corpus grows.
+    const size = gzipSync(readFileSync(join(coursesDir, name))).length;
+    if (size > 400 * KB) errors.push(`course index over budget: ${name} ${size} gzipped`);
   }
 }
 

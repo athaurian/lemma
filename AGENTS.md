@@ -19,9 +19,10 @@ Repository guidance for coding agents working on Lemma, a static archive browser
 For setup and the dev server, see `README.md`. The checks agents run:
 
 ```bash
-bun run --bun build && bun pipeline/scripts/verify_dist.mjs
+NODE_OPTIONS=--max-old-space-size=8192 bun run build && bun pipeline/scripts/verify_dist.mjs
 bunx tsc --noEmit
 bunx @biomejs/biome check <files>
+pipeline/.venv/bin/python pipeline/scripts/run_verify.py   # cached, parallel SymPy checks
 ```
 
 The preview server runs on the Tailscale interface: `bunx astro preview --host 100.74.51.119 --port 4321`.
