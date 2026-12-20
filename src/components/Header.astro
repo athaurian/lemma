@@ -1,5 +1,5 @@
 ---
-import { ChartNoAxesColumn, FileCheck2, Shuffle } from '@lucide/astro';
+import { ChartNoAxesColumn, FileCheck2, Moon, Shuffle, Sun } from '@lucide/astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 ---
 
@@ -11,6 +11,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
       <div class="utility-actions">
         <button type="button" class="icon-label" data-action="random"><Shuffle class="icon" /><span>Random</span></button>
         <button type="button" class="icon-label" data-action="progress"><ChartNoAxesColumn class="icon" /><span>Progress</span></button>
+        <button type="button" class="icon-button theme-toggle" data-action="theme" aria-label="Switch to dark theme" aria-pressed="false">
+          <Moon class="icon theme-icon-light" />
+          <Sun class="icon theme-icon-dark" />
+        </button>
       </div>
     </nav>
   </div>

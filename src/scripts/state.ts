@@ -6,8 +6,8 @@
 // failing the app.
 //
 // The `math_archive_state_v2` entry stores `version`, `progress` (problem id to
-// `solved` or `flagged`), `preferences` (`dedupe`, `types`, `status`, and
-// `verification`), and `roadmap` (roadmap item id to ticked). Preference and
+// `solved` or `flagged`), `preferences` (`dedupe`, `types`, `status`,
+// `verification`, and `theme`), and `roadmap` (roadmap item id to ticked). Preference and
 // roadmap fields are additive within version 2, so older exports without them
 // import cleanly and leave stored ticks unchanged. The pre-v2 progress-only
 // entry `math_archive_progress_v1` is migrated on first load and left in place
@@ -17,6 +17,7 @@ export type ProgressStatus = "solved" | "flagged";
 export type ProgressMap = Record<string, ProgressStatus>;
 
 export type StatusFilter = "all" | "unseen" | "solved" | "flagged";
+export type ThemePreference = "light" | "dark";
 export type VerificationFilter = "all" | "verified" | "review";
 
 export interface AppPreferences {
@@ -24,6 +25,7 @@ export interface AppPreferences {
   types: string[];
   status: StatusFilter;
   verification: VerificationFilter;
+  theme: ThemePreference;
 }
 
 export type RoadmapMap = Record<string, boolean>;
@@ -49,10 +51,12 @@ export const DEFAULT_PREFERENCES: AppPreferences = {
   types: [],
   status: "all",
   verification: "all",
+  theme: "light",
 };
 
 const TYPE_FILTERS = ["exam", "quiz", "worksheet", "other"];
 const STATUS_FILTERS: StatusFilter[] = ["all", "unseen", "solved", "flagged"];
+const THEMES: ThemePreference[] = ["light", "dark"];
 const VERIFICATION_FILTERS: VerificationFilter[] = ["all", "verified", "review"];
 
 function isRecord(value: unknown): value is Record<string, unknown> {
@@ -94,11 +98,15 @@ export function parsePreferences(value: unknown): AppPreferences {
   const verification = VERIFICATION_FILTERS.includes(record.verification as VerificationFilter)
     ? (record.verification as VerificationFilter)
     : DEFAULT_PREFERENCES.verification;
+  const theme = THEMES.includes(record.theme as ThemePreference)
+    ? (record.theme as ThemePreference)
+    : DEFAULT_PREFERENCES.theme;
   return {
     dedupe: typeof record.dedupe === "boolean" ? record.dedupe : DEFAULT_PREFERENCES.dedupe,
     types,
     status,
     verification,
+    theme,
   };
 }
 

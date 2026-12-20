@@ -1,5 +1,5 @@
 import { fetchJson, prefetchJson } from "../lib/prefetch";
-import { clearProgress, importState, serializeState, statusOf } from "./state";
+import { clearProgress, importState, preferences, serializeState, setPreferences, statusOf } from "./state";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -75,7 +75,17 @@ function syncProgressArea(): void {
   if (area) area.value = serializeState();
 }
 
+function syncTheme(): void {
+  document.documentElement.dataset.theme = preferences().theme;
+  const button = q<HTMLButtonElement>('[data-action="theme"]');
+  if (!button) return;
+  const dark = preferences().theme === "dark";
+  button.setAttribute("aria-pressed", String(dark));
+  button.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
+}
+
 function initGlobalActions(): void {
+  syncTheme();
   document.addEventListener("click", (event) => {
     const target = (event.target as HTMLElement).closest("[data-action]") as HTMLElement | null;
     if (!target) return;
@@ -95,6 +105,10 @@ function initGlobalActions(): void {
         break;
       case "progress-close":
         closeOverlays();
+        break;
+      case "theme":
+        setPreferences({ theme: preferences().theme === "dark" ? "light" : "dark" });
+        syncTheme();
         break;
       case "progress-export": {
         const blob = new Blob([serializeState()], { type: "application/json" });

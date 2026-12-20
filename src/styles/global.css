@@ -35,6 +35,7 @@
 }
 
 :root {
+  color-scheme: light;
   --bg: #ffffff;
   --ink: #000000;
   --muted: #333333;
@@ -55,6 +56,30 @@
   --space-7: 2rem;
   --space-8: 3rem;
   --space-9: 4rem;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #000000;
+  --ink: #ffffff;
+  --muted: #cccccc;
+  --hair: #555555;
+}
+
+.theme-icon-dark {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-light {
+  display: none;
+}
+
+[data-theme="dark"] .theme-icon-dark {
+  display: inline;
+}
+
+[data-theme="dark"] .sk {
+  background: #2b2b2b;
 }
 
 * {
@@ -1633,7 +1658,7 @@ hr {
   top: calc(0.5lh + 0.06em - 0.5rem);
   width: 1rem;
   height: 1rem;
-  accent-color: #000000;
+  accent-color: var(--ink);
   cursor: pointer;
 }
 
@@ -1945,6 +1970,15 @@ html[data-mobile-device="true"] main.page {
 }
 
 @media print {
+  :root,
+  [data-theme="dark"] {
+    color-scheme: light;
+    --bg: #ffffff;
+    --ink: #000000;
+    --muted: #333333;
+    --hair: #c9c9c9;
+  }
+
   .no-print {
     display: none !important;
   }

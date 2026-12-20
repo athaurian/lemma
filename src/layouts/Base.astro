@@ -30,6 +30,12 @@ const corpusCount = (await getCollection('problems')).length.toLocaleString('en-
       if (/Android|iPhone|iPad|iPod|Mobi|Windows Phone|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
         document.documentElement.dataset.mobileDevice = 'true';
       }
+      try {
+        var themeState = JSON.parse(localStorage.getItem('math_archive_state_v2'));
+        if (themeState && themeState.preferences && themeState.preferences.theme === 'dark') {
+          document.documentElement.dataset.theme = 'dark';
+        }
+      } catch (error) {}
     </script>
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
     {canonical && <link rel="canonical" href={canonical} />}
