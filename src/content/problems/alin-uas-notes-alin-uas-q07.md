@@ -36,9 +36,8 @@ A nonzero vector $x$ is an eigenvector of $A$ when $Ax = \lambda x$ for a single
 ## Solution
 
 Compute the three products:
-$$A\bar{u} = \begin{bmatrix} 2 & 0 \\ 4 & 1 \end{bmatrix}\begin{bmatrix} 5 \\ 4 \end{bmatrix} = \begin{bmatrix} 10 \\ 24 \end{bmatrix}, \qquad
-A\bar{v} = \begin{bmatrix} 2 \\ 8 \end{bmatrix}, \qquad
-A\bar{w} = \begin{bmatrix} 0 \\ 4 \end{bmatrix}.$$
+$$A\bar{u} = \begin{bmatrix} 2 & 0 \\ 4 & 1 \end{bmatrix}\begin{bmatrix} 5 \\ 4 \end{bmatrix} = \begin{bmatrix} 10 \\ 24 \end{bmatrix}$$
+$$A\bar{v} = \begin{bmatrix} 2 \\ 8 \end{bmatrix}, \qquad A\bar{w} = \begin{bmatrix} 0 \\ 4 \end{bmatrix}$$
 
 - For $\bar{u}$: $A\bar{u} = \lambda\bar{u}$ would need $10 = 5\lambda$ and $24 = 4\lambda$, that is $\lambda = 2$ and $\lambda = 6$ at the same time. Impossible: $\bar{u}$ is not an eigenvector.
 - For $\bar{v}$: $A\bar{v} = \begin{bmatrix} 2 \\ 8 \end{bmatrix} = 2\begin{bmatrix} 1 \\ 4 \end{bmatrix} = 2\bar{v}$. The vector $\bar{v}$ is an eigenvector with eigenvalue $\lambda = 2$.

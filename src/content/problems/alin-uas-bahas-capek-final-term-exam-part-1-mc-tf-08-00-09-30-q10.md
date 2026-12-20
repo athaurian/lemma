@@ -50,7 +50,7 @@ d. $(-1, -1)$
 
 ## Hint
 
-A vector $(x,y)$ orthogonal to $(-1,1)$ satisfies $-x + y = 0$, and a unit vector has length 1.
+Orthogonality to $(-1,1)$ forces the two coordinates to be equal, and a unit vector has length 1.
 
 ## Solution
 

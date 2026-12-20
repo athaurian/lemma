@@ -55,7 +55,7 @@ For any matrix $A$, the row space of $A^{T}$ is the column space of $A$. A symme
 
 ## Solution
 
-For every matrix $A$ the identity $\operatorname{Row}(A^{T}) = \operatorname{Coll}(A)$ holds, and $\operatorname{Row}(A) = \operatorname{Coll}(A)$ holds exactly when $A$ is symmetric. Taking $A = I$ (square and symmetric),
+For every matrix $A$ the identity $\operatorname{Row}(A^{T}) = \operatorname{Coll}(A)$ holds. The identity $\operatorname{Row}(A) = \operatorname{Coll}(A)$ also holds in many cases, for example whenever $A$ is symmetric or invertible. Taking $A = I$ (square and symmetric),
 
 $$\operatorname{Row}(I) = \operatorname{Row}(I^{T}) = \operatorname{Coll}(I) = R^{n},$$
 

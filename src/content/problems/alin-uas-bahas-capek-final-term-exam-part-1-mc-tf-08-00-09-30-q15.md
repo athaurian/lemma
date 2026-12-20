@@ -55,7 +55,7 @@ The normal equation is $A^{T}Ax = A^{T}b$. A unique least squares solution depen
 ## Solution
 
 - a. Correct: independent columns make $A^{T}A$ invertible.
-- b. Incorrect: uniqueness of the least squares solution is equivalent to the columns of $A$ being independent (so that $A^{T}A$ is invertible), not the rows. For example $A = \begin{pmatrix} 1 & 0 \\ 0 & 1 \\ 1 & 0 \end{pmatrix}$ has independent rows but dependent columns, and its normal equation has infinitely many solutions.
+- b. Incorrect: uniqueness of the least squares solution is equivalent to the columns of $A$ being independent (so that $A^{T}A$ is invertible), not the rows. For example $A = \begin{pmatrix} 1 & 0 & 0 \\ 0 & 1 & 0 \end{pmatrix}$ has independent rows but dependent columns (three columns in $R^{2}$), so $A^{T}A$ is a singular $3 \times 3$ matrix and the normal equation has infinitely many solutions.
 - c. Correct: when $Ax = b$ is consistent, its solutions are exactly the minimizers of $|Ax - b|$.
 - d. Correct: $A^{T}b$ always lies in the column space of $A^{T}A$, so the normal equation always has a solution.
 
