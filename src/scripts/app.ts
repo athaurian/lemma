@@ -1,5 +1,12 @@
 import { fetchJson, prefetchJson } from "../lib/prefetch";
-import { clearProgress, importState, preferences, serializeState, setPreferences, statusOf } from "./state";
+import {
+  clearProgress,
+  importState,
+  preferences,
+  serializeState,
+  setPreferences,
+  statusOf,
+} from "./state";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -229,5 +236,3 @@ document.addEventListener(
   },
   { passive: true },
 );
-
-

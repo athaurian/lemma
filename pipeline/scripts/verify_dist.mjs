@@ -20,7 +20,9 @@ import { gzipSync } from "node:zlib";
 const ROOT = process.cwd();
 const DIST = join(ROOT, "dist");
 if (existsSync(join(DIST, ".subset"))) {
-  console.error("dist is a subset build (LEMMA_SUBSET=1), not the full site. Run a full build first.");
+  console.error(
+    "dist is a subset build (LEMMA_SUBSET=1), not the full site. Run a full build first.",
+  );
   process.exit(1);
 }
 const CONTENT = join(ROOT, "src", "content", "problems");

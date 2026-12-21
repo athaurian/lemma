@@ -4,7 +4,9 @@
       "week": "Week 9",
       "outcome": "Jika diberikan suatu fungsi, Mahasiswa dapat menentukan antiturunannya.",
       "outcomeEn": "Given a function, determine its antiderivative.",
-      "prerequisites": ["Derivatives and transcendental functions (pre-midterm material, referenced as background)"],
+      "prerequisites": [
+        "Derivatives and transcendental functions (pre-midterm material, referenced as background)"
+      ],
       "textbooks": [
         {
           "title": "Varberg, Purcell, and Rigdon, Calculus Early Transcendentals",
@@ -760,1519 +762,1486 @@
         "Choosing combinations for a problem where order matters."
       ]
     }
-  }
-,
+  },
   "dm2": {
-  "number-theory": {
-    "week": "Weeks 1-3",
-    "outcome": "Ketika dihadapkan pada permasalahan aritmetika modular, mahasiswa mampu: a. menjelaskan pentingnya mempelajari algoritma pembagian b. menjelaskan properti dan teorema terkait aritmetika modular c. menjelaskan kaitan aritmetika modular dengan permasalahan dalam bidang ilmu komputer.",
-    "outcomeEn": "Given modular arithmetic problems: explain why the division algorithm matters, explain the properties and theorems of modular arithmetic, and explain how modular arithmetic connects to problems in computer science.",
-    "prerequisites": [
-      "Matematika Diskrit 1 material (proof methods), not a formal prerequisite"
-    ],
-    "textbooks": [
-      {
-        "title": "Rosen, Discrete Mathematics and Its Applications, 7th international edition",
-        "detail": "Sections 4.1-4.4: divisibility and modular arithmetic, integer representations and algorithms, primes and greatest common divisors, solving congruences"
-      },
-      {
-        "title": "BRP MD2 (CSGE601011), Semester Genap 2025/2026",
-        "detail": "Section C Sub-CPMK 1-4 and section D topic list, with the weeks 1-3 plan"
-      },
-      {
-        "title": "Course quizzes",
-        "detail": "Pre-class quizzes 1-3 and post-class quizzes 1-3"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Divisibility and modular arithmetic",
-        "items": [
-          {
-            "id": "division-algorithm",
-            "label": "Apply the division algorithm and read quotient and remainder",
-            "detail": "For $a \\in \\mathbb{Z}$ and $d > 0$ there are unique $q, r$ with $a = dq + r$ and $0 \\le r < d$, and $d \\mid a$ exactly when $r = 0$."
-          },
-          {
-            "id": "modular-arithmetic",
-            "label": "Reduce sums, differences, and products modulo $m$",
-            "detail": "$a \\equiv b \\pmod m$ means $m \\mid (a - b)$. Congruences respect $+$, $-$, and $\\times$, so reduce after every step."
-          },
-          {
-            "id": "representation",
-            "label": "Convert integers between bases",
-            "detail": "A base $b$ expansion is $\\sum a_k b^k$ with $0 \\le a_k < b$. Binary, octal, and hexadecimal are the common cases, and the same binary expansion drives modular exponentiation."
-          },
-          {
-            "id": "modular-exponentiation",
-            "label": "Compute $a^n \\bmod m$ by repeated squaring",
-            "detail": "Square and multiply along the binary digits of $n$, reducing at every step. Direct multiplication overflows and is slow for large exponents."
-          }
-        ]
-      },
-      {
-        "heading": "Primes, gcd and lcm",
-        "items": [
-          {
-            "id": "primes",
-            "label": "Test primality and factor an integer into primes",
-            "detail": "Trial division up to $\\sqrt{n}$ decides primality, and the fundamental theorem of arithmetic makes the factorization unique up to order."
-          },
-          {
-            "id": "gcd-lcm",
-            "label": "Compute $\\gcd$ and $\\operatorname{lcm}$ from factorizations and from the Euclidean algorithm",
-            "detail": "$\\gcd$ takes the minimum exponent per prime and $\\operatorname{lcm}$ the maximum, with $\\gcd(a,b) \\operatorname{lcm}(a,b) = ab$ for positive $a, b$."
-          },
-          {
-            "id": "euclidean-algorithm",
-            "label": "Run the Euclidean algorithm, extended form included",
-            "detail": "Repeated $\\gcd(a,b) = \\gcd(b, a \\bmod b)$ ends at 0, with the gcd as the last nonzero remainder. Back-substitution writes $\\gcd(a,b) = sa + tb$."
-          }
-        ]
-      },
-      {
-        "heading": "Linear congruences",
-        "items": [
-          {
-            "id": "linear-congruence",
-            "label": "Solve $ax \\equiv b \\pmod m$",
-            "detail": "A solution exists exactly when $\\gcd(a,m) \\mid b$, and then there are $\\gcd(a,m)$ classes modulo $m$. Invert $a$ only when $\\gcd(a,m) = 1$."
-          },
-          {
-            "id": "systems",
-            "label": "Solve systems of linear congruences",
-            "detail": "Combine congruences pairwise. A pair $x \\equiv a_1 \\pmod{m_1}$ and $x \\equiv a_2 \\pmod{m_2}$ is consistent exactly when $a_1 \\equiv a_2 \\pmod{\\gcd(m_1, m_2)}$."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Cancelling a common factor without adjusting the modulus: $2x \\equiv 4 \\pmod 6$ gives $x \\equiv 2$ or $5 \\pmod 6$, not only $x \\equiv 2$.",
-      "Treating a congruence as an equation: $a \\equiv b \\pmod m$ says $m \\mid (a-b)$, not $a = b$.",
-      "Forgetting the boundary cases $\\gcd(a,0) = |a|$ and $\\operatorname{lcm}(a,0) = 0$.",
-      "Dividing a linear congruence before checking the condition $\\gcd(a,m) \\mid b$."
-    ]
+    "number-theory": {
+      "week": "Weeks 1-3",
+      "outcome": "Ketika dihadapkan pada permasalahan aritmetika modular, mahasiswa mampu: a. menjelaskan pentingnya mempelajari algoritma pembagian b. menjelaskan properti dan teorema terkait aritmetika modular c. menjelaskan kaitan aritmetika modular dengan permasalahan dalam bidang ilmu komputer.",
+      "outcomeEn": "Given modular arithmetic problems: explain why the division algorithm matters, explain the properties and theorems of modular arithmetic, and explain how modular arithmetic connects to problems in computer science.",
+      "prerequisites": ["Matematika Diskrit 1 material (proof methods), not a formal prerequisite"],
+      "textbooks": [
+        {
+          "title": "Rosen, Discrete Mathematics and Its Applications, 7th international edition",
+          "detail": "Sections 4.1-4.4: divisibility and modular arithmetic, integer representations and algorithms, primes and greatest common divisors, solving congruences"
+        },
+        {
+          "title": "BRP MD2 (CSGE601011), Semester Genap 2025/2026",
+          "detail": "Section C Sub-CPMK 1-4 and section D topic list, with the weeks 1-3 plan"
+        },
+        {
+          "title": "Course quizzes",
+          "detail": "Pre-class quizzes 1-3 and post-class quizzes 1-3"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Divisibility and modular arithmetic",
+          "items": [
+            {
+              "id": "division-algorithm",
+              "label": "Apply the division algorithm and read quotient and remainder",
+              "detail": "For $a \\in \\mathbb{Z}$ and $d > 0$ there are unique $q, r$ with $a = dq + r$ and $0 \\le r < d$, and $d \\mid a$ exactly when $r = 0$."
+            },
+            {
+              "id": "modular-arithmetic",
+              "label": "Reduce sums, differences, and products modulo $m$",
+              "detail": "$a \\equiv b \\pmod m$ means $m \\mid (a - b)$. Congruences respect $+$, $-$, and $\\times$, so reduce after every step."
+            },
+            {
+              "id": "representation",
+              "label": "Convert integers between bases",
+              "detail": "A base $b$ expansion is $\\sum a_k b^k$ with $0 \\le a_k < b$. Binary, octal, and hexadecimal are the common cases, and the same binary expansion drives modular exponentiation."
+            },
+            {
+              "id": "modular-exponentiation",
+              "label": "Compute $a^n \\bmod m$ by repeated squaring",
+              "detail": "Square and multiply along the binary digits of $n$, reducing at every step. Direct multiplication overflows and is slow for large exponents."
+            }
+          ]
+        },
+        {
+          "heading": "Primes, gcd and lcm",
+          "items": [
+            {
+              "id": "primes",
+              "label": "Test primality and factor an integer into primes",
+              "detail": "Trial division up to $\\sqrt{n}$ decides primality, and the fundamental theorem of arithmetic makes the factorization unique up to order."
+            },
+            {
+              "id": "gcd-lcm",
+              "label": "Compute $\\gcd$ and $\\operatorname{lcm}$ from factorizations and from the Euclidean algorithm",
+              "detail": "$\\gcd$ takes the minimum exponent per prime and $\\operatorname{lcm}$ the maximum, with $\\gcd(a,b) \\operatorname{lcm}(a,b) = ab$ for positive $a, b$."
+            },
+            {
+              "id": "euclidean-algorithm",
+              "label": "Run the Euclidean algorithm, extended form included",
+              "detail": "Repeated $\\gcd(a,b) = \\gcd(b, a \\bmod b)$ ends at 0, with the gcd as the last nonzero remainder. Back-substitution writes $\\gcd(a,b) = sa + tb$."
+            }
+          ]
+        },
+        {
+          "heading": "Linear congruences",
+          "items": [
+            {
+              "id": "linear-congruence",
+              "label": "Solve $ax \\equiv b \\pmod m$",
+              "detail": "A solution exists exactly when $\\gcd(a,m) \\mid b$, and then there are $\\gcd(a,m)$ classes modulo $m$. Invert $a$ only when $\\gcd(a,m) = 1$."
+            },
+            {
+              "id": "systems",
+              "label": "Solve systems of linear congruences",
+              "detail": "Combine congruences pairwise. A pair $x \\equiv a_1 \\pmod{m_1}$ and $x \\equiv a_2 \\pmod{m_2}$ is consistent exactly when $a_1 \\equiv a_2 \\pmod{\\gcd(m_1, m_2)}$."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Cancelling a common factor without adjusting the modulus: $2x \\equiv 4 \\pmod 6$ gives $x \\equiv 2$ or $5 \\pmod 6$, not only $x \\equiv 2$.",
+        "Treating a congruence as an equation: $a \\equiv b \\pmod m$ says $m \\mid (a-b)$, not $a = b$.",
+        "Forgetting the boundary cases $\\gcd(a,0) = |a|$ and $\\operatorname{lcm}(a,0) = 0$.",
+        "Dividing a linear congruence before checking the condition $\\gcd(a,m) \\mid b$."
+      ]
+    },
+    "advanced-counting": {
+      "week": "Weeks 4-7",
+      "outcome": "Jika diberikan sebuah deskripsi permasalahan terkait teknik berhitung lanjut (khususnya relasi rekurensi), mahasiswa mampu: a. memodelkan permasalahan tersebut ke dalam fungsi rekurensi matematis b. memahami bagaimana sebuah persamaan dapat dikatakan sebagai solusi dari sebuah fungsi rekurensi.",
+      "outcomeEn": "Given a problem description in advanced counting (recurrence relations in particular): model the problem as a mathematical recurrence, and understand what makes an equation a solution of a recurrence.",
+      "prerequisites": [
+        "Matematika Diskrit 1 material (counting rules), not a formal prerequisite"
+      ],
+      "textbooks": [
+        {
+          "title": "Rosen, Discrete Mathematics and Its Applications, 7th international edition",
+          "detail": "Sections 8.1 and 8.4: applications of recurrence relations, and generating functions"
+        },
+        {
+          "title": "BRP MD2 (CSGE601011), Semester Genap 2025/2026",
+          "detail": "Section C Sub-CPMK 5-7 and section D topic list, with the weeks 4-7 plan"
+        },
+        {
+          "title": "Course quizzes",
+          "detail": "Pre-class quizzes 4-6 and post-class quizzes 4-6"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Modeling with recurrences",
+          "items": [
+            {
+              "id": "modeling",
+              "label": "Translate a counting or algorithm description into a recurrence",
+              "detail": "Name the sequence, state the recurrence for $n$ in terms of smaller cases, and fix enough initial conditions to determine it."
+            },
+            {
+              "id": "solution-check",
+              "label": "Verify that a closed form satisfies a recurrence",
+              "detail": "Substitute into the recurrence and the initial conditions, then prove the candidate for all $n$ by induction."
+            }
+          ]
+        },
+        {
+          "heading": "Generating functions",
+          "items": [
+            {
+              "id": "generating-function",
+              "label": "Build the generating function of a sequence",
+              "detail": "$G(x) = \\sum_{n \\ge 0} a_n x^n$. The course table gives the standard pairs, including $\\frac{1}{1-x}$ and $\\frac{1}{(1-x)^k}$."
+            },
+            {
+              "id": "operations",
+              "label": "Use sum, product, shift, and derivative identities",
+              "detail": "Multiplying generating functions convolves coefficients, so $[x^n] G(x) H(x) = \\sum_i g_i h_{n-i}$. Extracting a coefficient from a rational function uses partial fractions."
+            },
+            {
+              "id": "solve-recurrence",
+              "label": "Solve a recurrence with generating functions",
+              "detail": "Multiply by $x^n$ and sum over $n$, solve for $G(x)$, then expand back into coefficients."
+            },
+            {
+              "id": "counting-proofs",
+              "label": "Use generating functions to count and to prove identities",
+              "detail": "Coefficients count weighted selections, for example $[x^k] \\prod_i (1 + x^{w_i})$ counts subsets of total weight $k$."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Dropping initial conditions in the shift identity: $\\sum_{n \\ge 1} a_n x^n = G(x) - a_0$.",
+        "Assuming a recurrence determines a sequence when the initial conditions are too few.",
+        "Forgetting that a product of generating functions pairs coefficient $n$ with every split $i + (n-i)$."
+      ]
+    },
+    "relations": {
+      "week": "Weeks 8-12",
+      "outcome": "Jika diberikan relasi pada sebuah himpunan (relasi dari suatu himpunan ke himpunan itu sendiri), dengan karakteristik tertentu mahasiswa mampu: a. menentukan kelas relasinya; b. membuat penutup relasinya c. membuat relasi ekivalen d. membuat relasi terurut.",
+      "outcomeEn": "Given a relation on a set with certain characteristics: determine its class, build its closures, and construct equivalence and order relations.",
+      "prerequisites": [
+        "Matematika Diskrit 1 material (sets and functions), not a formal prerequisite"
+      ],
+      "textbooks": [
+        {
+          "title": "Rosen, Discrete Mathematics and Its Applications, 7th international edition",
+          "detail": "Sections 9.1-9.6: relation properties, n-ary relations, representations, closures, equivalence relations, partial orderings"
+        },
+        {
+          "title": "BRP MD2 (CSGE601011), Semester Genap 2025/2026",
+          "detail": "Section C Sub-CPMK 8-10 and section D topic list, with the weeks 8-12 plan"
+        },
+        {
+          "title": "Course quizzes",
+          "detail": "Pre-class quizzes 7-9 and post-class quizzes 7-9"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Relations and representations",
+          "items": [
+            {
+              "id": "definition",
+              "label": "Read a relation as a set of pairs or a predicate on $A \\times B$",
+              "detail": "The domain and range come from the pairs, and a function is a relation where every input has exactly one output."
+            },
+            {
+              "id": "representations",
+              "label": "Convert between pair lists, digraphs, and zero-one matrices",
+              "detail": "Rows index the domain and columns the range, and the digraph edge $a \\to b$ marks $M_{ab} = 1$. A symmetric relation has a symmetric matrix."
+            },
+            {
+              "id": "n-ary",
+              "label": "Work with n-ary relations and databases",
+              "detail": "A database relation is a subset of $A_1 \\times \\cdots \\times A_n$, with selection and projection as its basic operations."
+            },
+            {
+              "id": "operations",
+              "label": "Compute union, intersection, composition, and powers",
+              "detail": "$S \\circ R$ applies $R$ then $S$, matching boolean matrix multiplication, and $R^{n+1} = R^n \\circ R$ iterates it."
+            }
+          ]
+        },
+        {
+          "heading": "Properties and closures",
+          "items": [
+            {
+              "id": "properties",
+              "label": "Test reflexivity, symmetry, antisymmetry, and transitivity",
+              "detail": "Each property is a condition on the matrix or digraph. Reflexive means the diagonal is all ones, and symmetric means the matrix equals its transpose."
+            },
+            {
+              "id": "closures",
+              "label": "Build reflexive, symmetric, and transitive closures",
+              "detail": "The transitive closure is the reachability relation, computed by Warshall's algorithm or by combining the powers of $R$ up to $|A|$."
+            }
+          ]
+        },
+        {
+          "heading": "Equivalence and order",
+          "items": [
+            {
+              "id": "equivalence",
+              "label": "Recognize equivalence relations and their classes",
+              "detail": "Reflexive, symmetric, and transitive give a partition into classes, with the class of $a$ equal to $[a] = \\{x : xRa\\}$."
+            },
+            {
+              "id": "partial-order",
+              "label": "Recognize partial orders, draw Hasse diagrams, find extremes",
+              "detail": "Antisymmetry replaces symmetry. A Hasse diagram drops loops and transitively implied edges, and maximal, minimal, greatest, and least elements are distinct notions."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Reading $S \\circ R$ in the wrong order, it applies $R$ first.",
+        "Confusing antisymmetry with the negation of symmetry: the identity relation is both symmetric and antisymmetric.",
+        "Calling an element greatest when it is only maximal: a greatest element compares with every element, a maximal one is below none.",
+        "Forgetting the diagonal when forming a reflexive closure."
+      ]
+    },
+    "graphs": {
+      "week": "Weeks 13-16",
+      "outcome": "Jika diberikan sebuah graf, mahasiswa mampu: a. menyebutkan jenis graf tersebut b. menyebutkan properti graf tersebut, terkait jumlah verteks, jumlah edge, jumlah degree setiap verteks, dan kaitan ketiganya c. menyatakan graf tersebut ke dalam representasi himpunan dan representasi matriks d. mengidentifikasi apakah sebuah graf merupakan graf bipartite atau bukan e. mengidentifikasi apakah ada matching pada suatu graf f. mengidentifikasi sifat keterhubungannya g. mengidentifikasi cut edge atau cut setnya, serta cut vertex atau separating setnya.",
+      "outcomeEn": "Given a graph: name its type and properties (vertex, edge and degree counts and their relationship), express it as sets and matrices, and identify bipartiteness, matching, connectivity, cut edges, and cut vertices.",
+      "prerequisites": ["relations"],
+      "textbooks": [
+        {
+          "title": "Rosen, Discrete Mathematics and Its Applications, 7th international edition",
+          "detail": "Sections 10.1-10.5: graphs and graph models, terminology and special types, representations and isomorphism, connectivity, Euler and Hamilton paths"
+        },
+        {
+          "title": "BRP MD2 (CSGE601011), Semester Genap 2025/2026",
+          "detail": "Section C Sub-CPMK 11-13 and section D topic list, with the weeks 13-16 plan"
+        },
+        {
+          "title": "Course quizzes",
+          "detail": "Pre-class quizzes 10-12 and post-class quizzes 10-12"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Terminology and representations",
+          "items": [
+            {
+              "id": "terminology",
+              "label": "Read degree, adjacency, and the handshaking identity",
+              "detail": "$\\sum_v \\deg(v) = 2|E|$ when loops count twice, so the number of odd-degree vertices is even."
+            },
+            {
+              "id": "types",
+              "label": "Recognize simple, multigraph, directed, complete, and bipartite graphs",
+              "detail": "$K_n$ has $\\binom{n}{2}$ edges and $K_{m,n}$ has $mn$, and a graph is bipartite exactly when it has no odd cycle."
+            },
+            {
+              "id": "representations",
+              "label": "Convert between adjacency lists, adjacency matrices, and incidence matrices",
+              "detail": "The adjacency matrix of a simple undirected graph is symmetric with zero diagonal, and its $k$th power counts walks of length $k$."
+            }
+          ]
+        },
+        {
+          "heading": "Isomorphism, connectivity, and matching",
+          "items": [
+            {
+              "id": "isomorphism",
+              "label": "Prove two graphs isomorphic or not isomorphic",
+              "detail": "An adjacency-preserving bijection proves isomorphism. Degree sequences, vertex and edge counts, and cycle structure are invariants that can refute it."
+            },
+            {
+              "id": "connectivity",
+              "label": "Classify connectivity and find cut vertices and cut edges",
+              "detail": "A connected graph has one component. Removing a cut vertex or cut edge increases the component count."
+            },
+            {
+              "id": "matching",
+              "label": "Find matchings in bipartite graphs",
+              "detail": "Hall's condition: a matching saturating one side exists exactly when $|N(S)| \\ge |S|$ for every subset $S$ of that side."
+            }
+          ]
+        },
+        {
+          "heading": "Paths, circuits, and trees",
+          "items": [
+            {
+              "id": "euler",
+              "label": "Test for Euler paths and circuits",
+              "detail": "A connected graph has an Euler circuit exactly when every vertex has even degree, and an Euler path exactly when it has two odd vertices."
+            },
+            {
+              "id": "hamilton",
+              "label": "Test for Hamilton paths and circuits",
+              "detail": "No simple characterization exists. Use necessary conditions such as connectivity and degree bounds, and Dirac's theorem when every degree is at least $n/2$."
+            },
+            {
+              "id": "spanning-trees",
+              "label": "Construct spanning trees and use them for traversal",
+              "detail": "Every connected graph has a spanning tree, found by BFS or DFS. Removing any edge on a cycle keeps the graph connected."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Counting a loop once in a degree sum, when the handshaking identity counts it twice.",
+        "Concluding isomorphism from a matching degree sequence: the sequence is necessary, not sufficient.",
+        "Confusing an Euler path (every edge once) with a Hamilton path (every vertex once).",
+        "Assuming all even degrees give an Euler circuit while overlooking connectivity."
+      ]
+    }
   },
-  "advanced-counting": {
-    "week": "Weeks 4-7",
-    "outcome": "Jika diberikan sebuah deskripsi permasalahan terkait teknik berhitung lanjut (khususnya relasi rekurensi), mahasiswa mampu: a. memodelkan permasalahan tersebut ke dalam fungsi rekurensi matematis b. memahami bagaimana sebuah persamaan dapat dikatakan sebagai solusi dari sebuah fungsi rekurensi.",
-    "outcomeEn": "Given a problem description in advanced counting (recurrence relations in particular): model the problem as a mathematical recurrence, and understand what makes an equation a solution of a recurrence.",
-    "prerequisites": [
-      "Matematika Diskrit 1 material (counting rules), not a formal prerequisite"
-    ],
-    "textbooks": [
-      {
-        "title": "Rosen, Discrete Mathematics and Its Applications, 7th international edition",
-        "detail": "Sections 8.1 and 8.4: applications of recurrence relations, and generating functions"
-      },
-      {
-        "title": "BRP MD2 (CSGE601011), Semester Genap 2025/2026",
-        "detail": "Section C Sub-CPMK 5-7 and section D topic list, with the weeks 4-7 plan"
-      },
-      {
-        "title": "Course quizzes",
-        "detail": "Pre-class quizzes 4-6 and post-class quizzes 4-6"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Modeling with recurrences",
-        "items": [
-          {
-            "id": "modeling",
-            "label": "Translate a counting or algorithm description into a recurrence",
-            "detail": "Name the sequence, state the recurrence for $n$ in terms of smaller cases, and fix enough initial conditions to determine it."
-          },
-          {
-            "id": "solution-check",
-            "label": "Verify that a closed form satisfies a recurrence",
-            "detail": "Substitute into the recurrence and the initial conditions, then prove the candidate for all $n$ by induction."
-          }
-        ]
-      },
-      {
-        "heading": "Generating functions",
-        "items": [
-          {
-            "id": "generating-function",
-            "label": "Build the generating function of a sequence",
-            "detail": "$G(x) = \\sum_{n \\ge 0} a_n x^n$. The course table gives the standard pairs, including $\\frac{1}{1-x}$ and $\\frac{1}{(1-x)^k}$."
-          },
-          {
-            "id": "operations",
-            "label": "Use sum, product, shift, and derivative identities",
-            "detail": "Multiplying generating functions convolves coefficients, so $[x^n] G(x) H(x) = \\sum_i g_i h_{n-i}$. Extracting a coefficient from a rational function uses partial fractions."
-          },
-          {
-            "id": "solve-recurrence",
-            "label": "Solve a recurrence with generating functions",
-            "detail": "Multiply by $x^n$ and sum over $n$, solve for $G(x)$, then expand back into coefficients."
-          },
-          {
-            "id": "counting-proofs",
-            "label": "Use generating functions to count and to prove identities",
-            "detail": "Coefficients count weighted selections, for example $[x^k] \\prod_i (1 + x^{w_i})$ counts subsets of total weight $k$."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Dropping initial conditions in the shift identity: $\\sum_{n \\ge 1} a_n x^n = G(x) - a_0$.",
-      "Assuming a recurrence determines a sequence when the initial conditions are too few.",
-      "Forgetting that a product of generating functions pairs coefficient $n$ with every split $i + (n-i)$."
-    ]
-  },
-  "relations": {
-    "week": "Weeks 8-12",
-    "outcome": "Jika diberikan relasi pada sebuah himpunan (relasi dari suatu himpunan ke himpunan itu sendiri), dengan karakteristik tertentu mahasiswa mampu: a. menentukan kelas relasinya; b. membuat penutup relasinya c. membuat relasi ekivalen d. membuat relasi terurut.",
-    "outcomeEn": "Given a relation on a set with certain characteristics: determine its class, build its closures, and construct equivalence and order relations.",
-    "prerequisites": [
-      "Matematika Diskrit 1 material (sets and functions), not a formal prerequisite"
-    ],
-    "textbooks": [
-      {
-        "title": "Rosen, Discrete Mathematics and Its Applications, 7th international edition",
-        "detail": "Sections 9.1-9.6: relation properties, n-ary relations, representations, closures, equivalence relations, partial orderings"
-      },
-      {
-        "title": "BRP MD2 (CSGE601011), Semester Genap 2025/2026",
-        "detail": "Section C Sub-CPMK 8-10 and section D topic list, with the weeks 8-12 plan"
-      },
-      {
-        "title": "Course quizzes",
-        "detail": "Pre-class quizzes 7-9 and post-class quizzes 7-9"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Relations and representations",
-        "items": [
-          {
-            "id": "definition",
-            "label": "Read a relation as a set of pairs or a predicate on $A \\times B$",
-            "detail": "The domain and range come from the pairs, and a function is a relation where every input has exactly one output."
-          },
-          {
-            "id": "representations",
-            "label": "Convert between pair lists, digraphs, and zero-one matrices",
-            "detail": "Rows index the domain and columns the range, and the digraph edge $a \\to b$ marks $M_{ab} = 1$. A symmetric relation has a symmetric matrix."
-          },
-          {
-            "id": "n-ary",
-            "label": "Work with n-ary relations and databases",
-            "detail": "A database relation is a subset of $A_1 \\times \\cdots \\times A_n$, with selection and projection as its basic operations."
-          },
-          {
-            "id": "operations",
-            "label": "Compute union, intersection, composition, and powers",
-            "detail": "$S \\circ R$ applies $R$ then $S$, matching boolean matrix multiplication, and $R^{n+1} = R^n \\circ R$ iterates it."
-          }
-        ]
-      },
-      {
-        "heading": "Properties and closures",
-        "items": [
-          {
-            "id": "properties",
-            "label": "Test reflexivity, symmetry, antisymmetry, and transitivity",
-            "detail": "Each property is a condition on the matrix or digraph. Reflexive means the diagonal is all ones, and symmetric means the matrix equals its transpose."
-          },
-          {
-            "id": "closures",
-            "label": "Build reflexive, symmetric, and transitive closures",
-            "detail": "The transitive closure is the reachability relation, computed by Warshall's algorithm or by combining the powers of $R$ up to $|A|$."
-          }
-        ]
-      },
-      {
-        "heading": "Equivalence and order",
-        "items": [
-          {
-            "id": "equivalence",
-            "label": "Recognize equivalence relations and their classes",
-            "detail": "Reflexive, symmetric, and transitive give a partition into classes, with the class of $a$ equal to $[a] = \\{x : xRa\\}$."
-          },
-          {
-            "id": "partial-order",
-            "label": "Recognize partial orders, draw Hasse diagrams, find extremes",
-            "detail": "Antisymmetry replaces symmetry. A Hasse diagram drops loops and transitively implied edges, and maximal, minimal, greatest, and least elements are distinct notions."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Reading $S \\circ R$ in the wrong order, it applies $R$ first.",
-      "Confusing antisymmetry with the negation of symmetry: the identity relation is both symmetric and antisymmetric.",
-      "Calling an element greatest when it is only maximal: a greatest element compares with every element, a maximal one is below none.",
-      "Forgetting the diagonal when forming a reflexive closure."
-    ]
-  },
-  "graphs": {
-    "week": "Weeks 13-16",
-    "outcome": "Jika diberikan sebuah graf, mahasiswa mampu: a. menyebutkan jenis graf tersebut b. menyebutkan properti graf tersebut, terkait jumlah verteks, jumlah edge, jumlah degree setiap verteks, dan kaitan ketiganya c. menyatakan graf tersebut ke dalam representasi himpunan dan representasi matriks d. mengidentifikasi apakah sebuah graf merupakan graf bipartite atau bukan e. mengidentifikasi apakah ada matching pada suatu graf f. mengidentifikasi sifat keterhubungannya g. mengidentifikasi cut edge atau cut setnya, serta cut vertex atau separating setnya.",
-    "outcomeEn": "Given a graph: name its type and properties (vertex, edge and degree counts and their relationship), express it as sets and matrices, and identify bipartiteness, matching, connectivity, cut edges, and cut vertices.",
-    "prerequisites": [
-      "relations"
-    ],
-    "textbooks": [
-      {
-        "title": "Rosen, Discrete Mathematics and Its Applications, 7th international edition",
-        "detail": "Sections 10.1-10.5: graphs and graph models, terminology and special types, representations and isomorphism, connectivity, Euler and Hamilton paths"
-      },
-      {
-        "title": "BRP MD2 (CSGE601011), Semester Genap 2025/2026",
-        "detail": "Section C Sub-CPMK 11-13 and section D topic list, with the weeks 13-16 plan"
-      },
-      {
-        "title": "Course quizzes",
-        "detail": "Pre-class quizzes 10-12 and post-class quizzes 10-12"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Terminology and representations",
-        "items": [
-          {
-            "id": "terminology",
-            "label": "Read degree, adjacency, and the handshaking identity",
-            "detail": "$\\sum_v \\deg(v) = 2|E|$ when loops count twice, so the number of odd-degree vertices is even."
-          },
-          {
-            "id": "types",
-            "label": "Recognize simple, multigraph, directed, complete, and bipartite graphs",
-            "detail": "$K_n$ has $\\binom{n}{2}$ edges and $K_{m,n}$ has $mn$, and a graph is bipartite exactly when it has no odd cycle."
-          },
-          {
-            "id": "representations",
-            "label": "Convert between adjacency lists, adjacency matrices, and incidence matrices",
-            "detail": "The adjacency matrix of a simple undirected graph is symmetric with zero diagonal, and its $k$th power counts walks of length $k$."
-          }
-        ]
-      },
-      {
-        "heading": "Isomorphism, connectivity, and matching",
-        "items": [
-          {
-            "id": "isomorphism",
-            "label": "Prove two graphs isomorphic or not isomorphic",
-            "detail": "An adjacency-preserving bijection proves isomorphism. Degree sequences, vertex and edge counts, and cycle structure are invariants that can refute it."
-          },
-          {
-            "id": "connectivity",
-            "label": "Classify connectivity and find cut vertices and cut edges",
-            "detail": "A connected graph has one component. Removing a cut vertex or cut edge increases the component count."
-          },
-          {
-            "id": "matching",
-            "label": "Find matchings in bipartite graphs",
-            "detail": "Hall's condition: a matching saturating one side exists exactly when $|N(S)| \\ge |S|$ for every subset $S$ of that side."
-          }
-        ]
-      },
-      {
-        "heading": "Paths, circuits, and trees",
-        "items": [
-          {
-            "id": "euler",
-            "label": "Test for Euler paths and circuits",
-            "detail": "A connected graph has an Euler circuit exactly when every vertex has even degree, and an Euler path exactly when it has two odd vertices."
-          },
-          {
-            "id": "hamilton",
-            "label": "Test for Hamilton paths and circuits",
-            "detail": "No simple characterization exists. Use necessary conditions such as connectivity and degree bounds, and Dirac's theorem when every degree is at least $n/2$."
-          },
-          {
-            "id": "spanning-trees",
-            "label": "Construct spanning trees and use them for traversal",
-            "detail": "Every connected graph has a spanning tree, found by BFS or DFS. Removing any edge on a cycle keeps the graph connected."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Counting a loop once in a degree sum, when the handshaking identity counts it twice.",
-      "Concluding isomorphism from a matching degree sequence: the sequence is necessary, not sufficient.",
-      "Confusing an Euler path (every edge once) with a Hamilton path (every vertex once).",
-      "Assuming all even degrees give an Euler circuit while overlooking connectivity."
-    ]
-  }
-}
-,
   "calc2": {
-  "derivative-and-integral-review": {
-    "week": "Week 1",
-    "outcome": "Mahasiswa memahami konsep integral bentuk tak tentu.",
-    "outcomeEn": "Understand the indefinite integral as the inverse of differentiation, and review the derivative and integral rules it relies on.",
-    "prerequisites": [
-      "Kalkulus 1 material (derivatives and integrals), referenced as background"
-    ],
-    "textbooks": [
-      {
-        "title": "Varberg, Purcell, and Rigdon, Calculus, 9th edition",
-        "detail": "Chapters 2-7, the derivative and integral material reviewed in week 1 (chapter numbers from the Early Transcendentals printing)"
-      },
-      {
-        "title": "Silabus Kalkulus 2, Semester Genap 2025/2026",
-        "detail": "Week 1 plan: derivative and integral rules, higher and implicit derivatives, differentials, integral properties, Mean Value Theorem, integration techniques"
-      },
-      {
-        "title": "Course materials",
-        "detail": "Teaching slides and LP decks for the week 1 review"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Differentiation review",
-        "items": [
-          {
-            "id": "rules",
-            "label": "Apply the derivative rules fluently",
-            "detail": "Product, quotient, and chain rule, plus the standard transcendental derivatives."
-          },
-          {
-            "id": "higher-implicit",
-            "label": "Compute higher and implicit derivatives",
-            "detail": "The $n$th derivative iterates the operator, and implicit differentiation differentiates both sides with respect to $x$ and solves for $dy/dx$."
-          },
-          {
-            "id": "differentials",
-            "label": "Use differentials for linear approximation",
-            "detail": "$dy = f'(x)\\,dx$ estimates the change, with error controlled by the second derivative."
-          }
-        ]
-      },
-      {
-        "heading": "Integration review",
-        "items": [
-          {
-            "id": "properties",
-            "label": "Use integral properties and the Mean Value Theorem for integrals",
-            "detail": "Linearity and the interval additivity rule, plus: for continuous $f$ there is a $c$ with $f(c) = \\frac{1}{b-a} \\int_a^b f$."
-          },
-          {
-            "id": "techniques",
-            "label": "Choose among substitution, parts, and partial fractions",
-            "detail": "Match the integrand's structure to the technique, and simplify algebraic fractions before splitting them."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Dropping the constant of integration in an indefinite integral.",
-      "Mismatching the differential in substitution: adjusting by a constant factor is allowed, adjusting a variable is not.",
-      "Applying the Mean Value Theorem for integrals to a discontinuous integrand."
-    ]
+    "derivative-and-integral-review": {
+      "week": "Week 1",
+      "outcome": "Mahasiswa memahami konsep integral bentuk tak tentu.",
+      "outcomeEn": "Understand the indefinite integral as the inverse of differentiation, and review the derivative and integral rules it relies on.",
+      "prerequisites": [
+        "Kalkulus 1 material (derivatives and integrals), referenced as background"
+      ],
+      "textbooks": [
+        {
+          "title": "Varberg, Purcell, and Rigdon, Calculus, 9th edition",
+          "detail": "Chapters 2-7, the derivative and integral material reviewed in week 1 (chapter numbers from the Early Transcendentals printing)"
+        },
+        {
+          "title": "Silabus Kalkulus 2, Semester Genap 2025/2026",
+          "detail": "Week 1 plan: derivative and integral rules, higher and implicit derivatives, differentials, integral properties, Mean Value Theorem, integration techniques"
+        },
+        {
+          "title": "Course materials",
+          "detail": "Teaching slides and LP decks for the week 1 review"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Differentiation review",
+          "items": [
+            {
+              "id": "rules",
+              "label": "Apply the derivative rules fluently",
+              "detail": "Product, quotient, and chain rule, plus the standard transcendental derivatives."
+            },
+            {
+              "id": "higher-implicit",
+              "label": "Compute higher and implicit derivatives",
+              "detail": "The $n$th derivative iterates the operator, and implicit differentiation differentiates both sides with respect to $x$ and solves for $dy/dx$."
+            },
+            {
+              "id": "differentials",
+              "label": "Use differentials for linear approximation",
+              "detail": "$dy = f'(x)\\,dx$ estimates the change, with error controlled by the second derivative."
+            }
+          ]
+        },
+        {
+          "heading": "Integration review",
+          "items": [
+            {
+              "id": "properties",
+              "label": "Use integral properties and the Mean Value Theorem for integrals",
+              "detail": "Linearity and the interval additivity rule, plus: for continuous $f$ there is a $c$ with $f(c) = \\frac{1}{b-a} \\int_a^b f$."
+            },
+            {
+              "id": "techniques",
+              "label": "Choose among substitution, parts, and partial fractions",
+              "detail": "Match the integrand's structure to the technique, and simplify algebraic fractions before splitting them."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Dropping the constant of integration in an indefinite integral.",
+        "Mismatching the differential in substitution: adjusting by a constant factor is allowed, adjusting a variable is not.",
+        "Applying the Mean Value Theorem for integrals to a discontinuous integrand."
+      ]
+    },
+    "indeterminate-forms-and-improper-integrals": {
+      "week": "Weeks 2-3",
+      "outcome": "Mahasiswa mampu menyelesaikan soal yang memuat integral bentuk tak tentu, limit tak-hingga pengintegralan, serta integran tak hingga.",
+      "outcomeEn": "Solve problems with indeterminate forms, infinite limits of integration, and unbounded integrands.",
+      "prerequisites": ["derivative-and-integral-review"],
+      "textbooks": [
+        {
+          "title": "Varberg, Purcell, and Rigdon, Calculus, 9th edition",
+          "detail": "Sections 8.1-8.4 on indeterminate forms and improper integrals (numbers from the Early Transcendentals printing)"
+        },
+        {
+          "title": "Silabus Kalkulus 2, Semester Genap 2025/2026",
+          "detail": "Sub-CPMK 1-4 and the weeks 2-3 plan, quiz 1 on 13 Feb"
+        },
+        {
+          "title": "Course materials",
+          "detail": "Kuis solution sheets, LP decks, and teaching slides on improper integrals"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Indeterminate forms",
+          "items": [
+            {
+              "id": "lhopital",
+              "label": "Apply l'Hôpital to $0/0$ and $\\infty/\\infty$",
+              "detail": "Differentiate numerator and denominator separately, and only after confirming the form is indeterminate."
+            },
+            {
+              "id": "other-forms",
+              "label": "Convert $0 \\cdot \\infty$, $\\infty - \\infty$, $1^\\infty$, $0^0$, and $\\infty^0$",
+              "detail": "Rewrite a product as a quotient, combine a difference over a common denominator, and take the logarithm for exponential forms."
+            }
+          ]
+        },
+        {
+          "heading": "Improper integrals",
+          "items": [
+            {
+              "id": "infinite-limits",
+              "label": "Evaluate integrals over unbounded intervals",
+              "detail": "Replace the unbounded limit with $t$ and take $t \\to \\infty$ or $t \\to -\\infty$."
+            },
+            {
+              "id": "unbounded-integrand",
+              "label": "Evaluate integrals of unbounded integrands",
+              "detail": "Split at the singularity, approach it by a limit from inside the interval, and check each part separately."
+            },
+            {
+              "id": "convergence",
+              "label": "Decide convergence with comparison tests",
+              "detail": "Compare against $p$-integrals: $\\int_1^\\infty x^{-p} dx$ and $\\int_0^1 x^{-p} dx$ converge exactly for $p > 1$ and $p < 1$ respectively."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Using l'Hôpital before checking that the limit is indeterminate.",
+        "Splitting at a singularity and adding the two limits while one diverges: the integral $\\int_{-1}^{1} \\frac{1}{x} dx$ is not 0.",
+        "Applying a comparison test without the required nonnegativity on both integrands."
+      ]
+    },
+    "sequences-and-series": {
+      "week": "Weeks 4-5",
+      "outcome": "Mahasiswa mampu menyelesaikan persoalan yang memuat barisan dan deret tak-hingga, deret positif dengan menggunakan uji integral dan uji-uji lainnya, konvergensi, deret pangkat dan operasinya, serta deret Taylor dan Maclaurin serta aproksimasi Taylor terhadap fungsi.",
+      "outcomeEn": "Solve problems on sequences and infinite series, positive-series tests, convergence, power series and their operations, and Taylor and Maclaurin series with Taylor approximation.",
+      "prerequisites": ["derivative-and-integral-review"],
+      "textbooks": [
+        {
+          "title": "Varberg, Purcell, and Rigdon, Calculus, 9th edition",
+          "detail": "Sections 9.1-9.9 on sequences, series tests, power series, and Taylor approximation (numbers from the Early Transcendentals printing)"
+        },
+        {
+          "title": "Silabus Kalkulus 2, Semester Genap 2025/2026",
+          "detail": "Sub-CPMK 5-10 and the weeks 4-5 plan, quiz 2 on 27 Feb and quiz 3 on 6 Mar"
+        },
+        {
+          "title": "Course materials",
+          "detail": "Kuis solution sheets, LP decks, and teaching slides on sequences and series"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Sequences and series basics",
+          "items": [
+            {
+              "id": "sequence-limits",
+              "label": "Find limits of sequences",
+              "detail": "The limit of $\\{a_n\\}$ decides convergence, and monotone bounded sequences converge."
+            },
+            {
+              "id": "partial-sums",
+              "label": "Use partial sums to define series convergence",
+              "detail": "$\\sum a_n$ is the limit of $s_n = a_1 + \\cdots + a_n$. The terms must satisfy $a_n \\to 0$, which is necessary but not sufficient."
+            },
+            {
+              "id": "geometric-telescoping",
+              "label": "Sum geometric and telescoping series",
+              "detail": "Geometric series converge to $\\frac{a}{1-r}$ for $|r| < 1$, and telescoping sums collapse to the surviving endpoints."
+            }
+          ]
+        },
+        {
+          "heading": "Positive-series tests",
+          "items": [
+            {
+              "id": "integral-p",
+              "label": "Apply the integral test and the $p$-series result",
+              "detail": "$\\sum n^{-p}$ converges exactly for $p > 1$, matching the improper integral of the same exponent."
+            },
+            {
+              "id": "comparison",
+              "label": "Apply direct and limit comparison",
+              "detail": "Bound term by term against a known series, or compare $a_n/b_n$ to a positive finite limit."
+            },
+            {
+              "id": "ratio-root",
+              "label": "Apply the ratio and root tests",
+              "detail": "Both tests settle the series when the limit is below 1 or above 1, and say nothing at exactly 1."
+            },
+            {
+              "id": "alternating",
+              "label": "Apply the alternating series test and bound its error",
+              "detail": "Decreasing terms tending to 0 give convergence, with error at most the next term."
+            }
+          ]
+        },
+        {
+          "heading": "Power series and Taylor",
+          "items": [
+            {
+              "id": "radius",
+              "label": "Find radius and interval of convergence",
+              "detail": "Use the ratio or root test on $|a_n x^n|$ for the radius, then test both endpoints separately."
+            },
+            {
+              "id": "operations",
+              "label": "Differentiate and integrate power series",
+              "detail": "Term by term inside the open interval, with endpoint behavior possibly changing after the operation."
+            },
+            {
+              "id": "taylor",
+              "label": "Build Taylor and Maclaurin series with remainder bounds",
+              "detail": "$f(x) = \\sum \\frac{f^{(n)}(a)}{n!}(x-a)^n + R_n$, with $|R_n|$ bounded by the Lagrange remainder or by the alternating estimate."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Concluding convergence from $a_n \\to 0$: $\\sum 1/n$ diverges although $1/n \\to 0$.",
+        "Treating $\\sum (-1)^n/n$ like an absolutely convergent series: rearranging a conditionally convergent series changes its sum.",
+        "Forgetting to test the endpoints after the ratio test gives an open interval.",
+        "Using the alternating error estimate for a series that is not alternating."
+      ]
+    },
+    "conic-sections": {
+      "week": "Weeks 6-7",
+      "outcome": "Mahasiswa mampu menyelesaiakan persoalan yang memuat parabola, elips, hiperbola, translasi rotasi sumbu, serta pernyataan parametrik kurva dalam bidang.",
+      "outcomeEn": "Solve problems on parabolas, ellipses, hyperbolas, axis translation and rotation, and parametric statements of plane curves.",
+      "prerequisites": ["Algebra background (completing the square), referenced as background"],
+      "textbooks": [
+        {
+          "title": "Varberg, Purcell, and Rigdon, Calculus, 9th edition",
+          "detail": "Sections 10.1-10.3 on conics, translation, and rotation (numbers from the Early Transcendentals printing)"
+        },
+        {
+          "title": "Silabus Kalkulus 2, Semester Genap 2025/2026",
+          "detail": "Sub-CPMK 11-14 and the weeks 6-7 plan, quiz 4 on 13 Mar"
+        },
+        {
+          "title": "Course materials",
+          "detail": "Teaching slides on conics, translation, and rotation"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Standard forms",
+          "items": [
+            {
+              "id": "parabola",
+              "label": "Read vertex, focus, and directrix from a parabola",
+              "detail": "$y^2 = 4px$ opens along the $x$-axis with focus $(p,0)$ and directrix $x = -p$."
+            },
+            {
+              "id": "ellipse",
+              "label": "Read center, axes, foci, and eccentricity from an ellipse",
+              "detail": "$\\frac{(x-h)^2}{a^2} + \\frac{(y-k)^2}{b^2} = 1$ has $c^2 = a^2 - b^2$ and eccentricity $c/a$."
+            },
+            {
+              "id": "hyperbola",
+              "label": "Read asymptotes and foci from a hyperbola",
+              "detail": "$\\frac{(x-h)^2}{a^2} - \\frac{(y-k)^2}{b^2} = 1$ has asymptotes of slope $\\pm b/a$ and $c^2 = a^2 + b^2$."
+            }
+          ]
+        },
+        {
+          "heading": "General second-degree equations",
+          "items": [
+            {
+              "id": "classify",
+              "label": "Classify a general second-degree equation",
+              "detail": "$Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$ is discriminated by $B^2 - 4AC$ into ellipse, parabola, or hyperbola, with degenerate cases to check."
+            },
+            {
+              "id": "translate-rotate",
+              "label": "Translate and rotate axes to remove terms",
+              "detail": "Completing the square removes linear terms, and the rotation angle satisfies $\\cot 2\\theta = \\frac{A-C}{B}$ and removes the cross term."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Swapping the horizontal and vertical standard forms: the axis follows the squared variable.",
+        "Completing the square without balancing the constant on the other side.",
+        "Assuming a general second-degree equation has a nondegenerate conic graph: the discriminant test needs a check for degenerate cases."
+      ]
+    },
+    "parametric-and-polar-curves": {
+      "week": "Weeks 8-11",
+      "outcome": "Mahasiswa mampu menyelesaikan persoalan yang memuat representasi parametrik kurva pada bidang, sistem koordinat polar, grafik persamaan polar, serta kalkulus pada koordinat polar.",
+      "outcomeEn": "Solve problems on parametric representation of plane curves, polar coordinates, polar graphs, and calculus in polar coordinates.",
+      "prerequisites": ["conic-sections"],
+      "textbooks": [
+        {
+          "title": "Varberg, Purcell, and Rigdon, Calculus, 9th edition",
+          "detail": "Sections 10.4-10.7 on parametric curves, polar coordinates, and polar calculus (numbers from the Early Transcendentals printing)"
+        },
+        {
+          "title": "Silabus Kalkulus 2, Semester Genap 2025/2026",
+          "detail": "Sub-CPMK 13-16 and the weeks 8-9 and 11 plan, quiz 5 on 17 Apr"
+        },
+        {
+          "title": "Course materials",
+          "detail": "Teaching slides on parametric curves and polar coordinates"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Parametric curves",
+          "items": [
+            {
+              "id": "eliminate",
+              "label": "Convert between parametric and Cartesian forms",
+              "detail": "Eliminate the parameter, or keep it when the curve is not a function, and record the parameter interval."
+            },
+            {
+              "id": "parametric-derivative",
+              "label": "Differentiate parametrically",
+              "detail": "$\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$ where $dx/dt \\ne 0$, and the parameter values with $dx/dt = 0$ give vertical tangents."
+            },
+            {
+              "id": "parametric-calculus",
+              "label": "Compute arc length and area for parametric curves",
+              "detail": "$L = \\int \\sqrt{(dx/dt)^2 + (dy/dt)^2}\\, dt$."
+            }
+          ]
+        },
+        {
+          "heading": "Polar coordinates",
+          "items": [
+            {
+              "id": "convert",
+              "label": "Convert between polar and Cartesian coordinates",
+              "detail": "$x = r\\cos\\theta$, $y = r\\sin\\theta$, and $r$ may be negative in polar form."
+            },
+            {
+              "id": "polar-graph",
+              "label": "Sketch polar equations",
+              "detail": "Use symmetry, period, and a table of key angles, and note where the curve is traced more than once."
+            },
+            {
+              "id": "polar-calculus",
+              "label": "Compute slope, area, and arc length in polar form",
+              "detail": "The slope is $\\frac{dr/d\\theta \\sin\\theta + r\\cos\\theta}{dr/d\\theta \\cos\\theta - r\\sin\\theta}$ and the area is $\\frac{1}{2} \\int r^2\\, d\\theta$."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Computing polar area as $\\int r\\, d\\theta$: the element is $\\frac{1}{2} r^2\\, d\\theta$.",
+        "Ignoring that a polar curve may pass through the same point twice, which double counts area.",
+        "Forgetting that $dy/dx$ is undefined where $dx/dt = 0$ even when $dy/dt \\ne 0$."
+      ]
+    },
+    "multivariable-functions": {
+      "week": "Weeks 12-14",
+      "outcome": "Mahasiswa mampu menyelesaikan persoalan yang memuat turunan untuk fungsi dua variable atau lebih.",
+      "outcomeEn": "Solve problems on derivatives of functions of two or more variables.",
+      "prerequisites": ["parametric-and-polar-curves"],
+      "textbooks": [
+        {
+          "title": "Varberg, Purcell, and Rigdon, Calculus, 9th edition",
+          "detail": "Sections 12.1-12.9 on functions of several variables, partial and directional derivatives, chain rule, tangent planes, optimization, and Lagrange multipliers (numbers from the Early Transcendentals printing)"
+        },
+        {
+          "title": "Silabus Kalkulus 2, Semester Genap 2025/2026",
+          "detail": "Sub-CPMK 17-20 and the weeks 12-14 plan, quiz 6 on 24 Apr"
+        },
+        {
+          "title": "Course materials",
+          "detail": "Kuis solution sheets, LP decks, and teaching slides on multivariable calculus"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Limits and continuity",
+          "items": [
+            {
+              "id": "domain-level",
+              "label": "Find the domain and level curves",
+              "detail": "The domain is the set where the expression is defined, and level curves visualize the surface."
+            },
+            {
+              "id": "multivariable-limit",
+              "label": "Decide multivariable limits",
+              "detail": "One path with a different limit disproves existence, while squeeze or polar bounds prove it."
+            }
+          ]
+        },
+        {
+          "heading": "Differentiation",
+          "items": [
+            {
+              "id": "partial-gradient",
+              "label": "Compute partial derivatives and the gradient",
+              "detail": "The gradient $\\nabla f$ points along steepest ascent and is orthogonal to the level curves."
+            },
+            {
+              "id": "chain-rule",
+              "label": "Apply the chain rule, implicit differentiation included",
+              "detail": "For $z = f(x, y)$ with $x, y$ functions of $t$, $\\frac{dz}{dt} = \\frac{\\partial f}{\\partial x} \\frac{dx}{dt} + \\frac{\\partial f}{\\partial y} \\frac{dy}{dt}$."
+            },
+            {
+              "id": "directional",
+              "label": "Compute directional derivatives",
+              "detail": "$D_{\\mathbf{u}} f = \\nabla f \\cdot \\mathbf{u}$ for a unit vector $\\mathbf{u}$."
+            },
+            {
+              "id": "differentiability",
+              "label": "Check differentiability",
+              "detail": "Continuous partial derivatives are sufficient but not necessary, and differentiability implies continuity."
+            }
+          ]
+        },
+        {
+          "heading": "Optimization",
+          "items": [
+            {
+              "id": "tangent-plane",
+              "label": "Write the tangent plane and linear approximation",
+              "detail": "$z = f(a,b) + f_x(a,b)(x-a) + f_y(a,b)(y-b)$."
+            },
+            {
+              "id": "critical-points",
+              "label": "Classify critical points",
+              "detail": "Use $D = f_{xx} f_{yy} - f_{xy}^2$: a positive $D$ with $f_{xx} > 0$ is a minimum, with $f_{xx} < 0$ a maximum, a negative $D$ is a saddle, and $D = 0$ is inconclusive."
+            },
+            {
+              "id": "lagrange",
+              "label": "Use Lagrange multipliers on a constraint",
+              "detail": "Solve $\\nabla f = \\lambda \\nabla g$ together with $g = c$, and compare against boundary points and points where $\\nabla g = 0$."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Assuming that continuous partial derivatives follow from the partials existing: they do not, and differentiability can fail at the origin.",
+        "Claiming a limit exists after testing only two paths: refuting needs one path, proving needs an argument.",
+        "Stopping at $D = 0$ in the second-derivative test instead of switching method.",
+        "Missing boundary and singular-constraint cases in a Lagrange multiplier problem."
+      ]
+    },
+    "multiple-integrals": {
+      "week": "Weeks 14-16",
+      "outcome": "Mahasiswa mampu menyelesaikan persoalan yang memuat integral lipat.",
+      "outcomeEn": "Solve problems involving multiple integrals.",
+      "prerequisites": ["multivariable-functions"],
+      "textbooks": [
+        {
+          "title": "Varberg, Purcell, and Rigdon, Calculus, 9th edition",
+          "detail": "Sections 13.1-13.9 on double and triple integrals and change of variables (numbers from the Early Transcendentals printing)"
+        },
+        {
+          "title": "Silabus Kalkulus 2, Semester Genap 2025/2026",
+          "detail": "Sub-CPMK 21-22 and the weeks 14-16 plan, quiz 7 on 8 May and quiz 8 on 22 May"
+        },
+        {
+          "title": "Course materials",
+          "detail": "Kuis solution sheets, LP decks, and teaching slides on multiple integrals"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Double integrals",
+          "items": [
+            {
+              "id": "rectangles",
+              "label": "Iterate over rectangles",
+              "detail": "Fubini swaps the order freely on a rectangle, and separable integrands factor into two single integrals."
+            },
+            {
+              "id": "general-regions",
+              "label": "Set bounds over general regions",
+              "detail": "A type I region has $y$ between functions of $x$, a type II region has $x$ between functions of $y$, and the order follows the region."
+            },
+            {
+              "id": "polar",
+              "label": "Convert a double integral to polar coordinates",
+              "detail": "$dA = r\\, dr\\, d\\theta$, and the region usually decides the $r$ bounds first."
+            },
+            {
+              "id": "applications",
+              "label": "Use double integrals for area, volume, mass, and centroid",
+              "detail": "Area is $\\iint_R 1\\, dA$, volume integrates $1$ over the region under a surface, and mass integrates a density."
+            }
+          ]
+        },
+        {
+          "heading": "Triple integrals",
+          "items": [
+            {
+              "id": "cartesian",
+              "label": "Set bounds in Cartesian coordinates",
+              "detail": "Project the solid onto a coordinate plane and integrate the remaining variable between surfaces."
+            },
+            {
+              "id": "cylindrical-spherical",
+              "label": "Convert to cylindrical and spherical coordinates",
+              "detail": "Cylindrical uses $dV = r\\, dz\\, dr\\, d\\theta$ and spherical uses $dV = \\rho^2 \\sin\\varphi\\, d\\rho\\, d\\varphi\\, d\\theta$."
+            },
+            {
+              "id": "change-of-variables",
+              "label": "Apply a general change of variables",
+              "detail": "$\\iint_R f\\, dA = \\iint_S f \\circ T \\, |J|\\, dA$ with the Jacobian determinant $J = \\frac{\\partial(x,y)}{\\partial(u,v)}$."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Forgetting the $r$ factor in $dA = r\\, dr\\, d\\theta$.",
+        "Forgetting the $\\rho^2 \\sin\\varphi$ factor in spherical coordinates.",
+        "Integrating a general region with fixed bounds: the inner bounds are functions of the outer variable.",
+        "Taking the Jacobian without its absolute value, which flips orientation for a negative determinant."
+      ]
+    }
   },
-  "indeterminate-forms-and-improper-integrals": {
-    "week": "Weeks 2-3",
-    "outcome": "Mahasiswa mampu menyelesaikan soal yang memuat integral bentuk tak tentu, limit tak-hingga pengintegralan, serta integran tak hingga.",
-    "outcomeEn": "Solve problems with indeterminate forms, infinite limits of integration, and unbounded integrands.",
-    "prerequisites": [
-      "derivative-and-integral-review"
-    ],
-    "textbooks": [
-      {
-        "title": "Varberg, Purcell, and Rigdon, Calculus, 9th edition",
-        "detail": "Sections 8.1-8.4 on indeterminate forms and improper integrals (numbers from the Early Transcendentals printing)"
-      },
-      {
-        "title": "Silabus Kalkulus 2, Semester Genap 2025/2026",
-        "detail": "Sub-CPMK 1-4 and the weeks 2-3 plan, quiz 1 on 13 Feb"
-      },
-      {
-        "title": "Course materials",
-        "detail": "Kuis solution sheets, LP decks, and teaching slides on improper integrals"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Indeterminate forms",
-        "items": [
-          {
-            "id": "lhopital",
-            "label": "Apply l'Hôpital to $0/0$ and $\\infty/\\infty$",
-            "detail": "Differentiate numerator and denominator separately, and only after confirming the form is indeterminate."
-          },
-          {
-            "id": "other-forms",
-            "label": "Convert $0 \\cdot \\infty$, $\\infty - \\infty$, $1^\\infty$, $0^0$, and $\\infty^0$",
-            "detail": "Rewrite a product as a quotient, combine a difference over a common denominator, and take the logarithm for exponential forms."
-          }
-        ]
-      },
-      {
-        "heading": "Improper integrals",
-        "items": [
-          {
-            "id": "infinite-limits",
-            "label": "Evaluate integrals over unbounded intervals",
-            "detail": "Replace the unbounded limit with $t$ and take $t \\to \\infty$ or $t \\to -\\infty$."
-          },
-          {
-            "id": "unbounded-integrand",
-            "label": "Evaluate integrals of unbounded integrands",
-            "detail": "Split at the singularity, approach it by a limit from inside the interval, and check each part separately."
-          },
-          {
-            "id": "convergence",
-            "label": "Decide convergence with comparison tests",
-            "detail": "Compare against $p$-integrals: $\\int_1^\\infty x^{-p} dx$ and $\\int_0^1 x^{-p} dx$ converge exactly for $p > 1$ and $p < 1$ respectively."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Using l'Hôpital before checking that the limit is indeterminate.",
-      "Splitting at a singularity and adding the two limits while one diverges: the integral $\\int_{-1}^{1} \\frac{1}{x} dx$ is not 0.",
-      "Applying a comparison test without the required nonnegativity on both integrands."
-    ]
-  },
-  "sequences-and-series": {
-    "week": "Weeks 4-5",
-    "outcome": "Mahasiswa mampu menyelesaikan persoalan yang memuat barisan dan deret tak-hingga, deret positif dengan menggunakan uji integral dan uji-uji lainnya, konvergensi, deret pangkat dan operasinya, serta deret Taylor dan Maclaurin serta aproksimasi Taylor terhadap fungsi.",
-    "outcomeEn": "Solve problems on sequences and infinite series, positive-series tests, convergence, power series and their operations, and Taylor and Maclaurin series with Taylor approximation.",
-    "prerequisites": [
-      "derivative-and-integral-review"
-    ],
-    "textbooks": [
-      {
-        "title": "Varberg, Purcell, and Rigdon, Calculus, 9th edition",
-        "detail": "Sections 9.1-9.9 on sequences, series tests, power series, and Taylor approximation (numbers from the Early Transcendentals printing)"
-      },
-      {
-        "title": "Silabus Kalkulus 2, Semester Genap 2025/2026",
-        "detail": "Sub-CPMK 5-10 and the weeks 4-5 plan, quiz 2 on 27 Feb and quiz 3 on 6 Mar"
-      },
-      {
-        "title": "Course materials",
-        "detail": "Kuis solution sheets, LP decks, and teaching slides on sequences and series"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Sequences and series basics",
-        "items": [
-          {
-            "id": "sequence-limits",
-            "label": "Find limits of sequences",
-            "detail": "The limit of $\\{a_n\\}$ decides convergence, and monotone bounded sequences converge."
-          },
-          {
-            "id": "partial-sums",
-            "label": "Use partial sums to define series convergence",
-            "detail": "$\\sum a_n$ is the limit of $s_n = a_1 + \\cdots + a_n$. The terms must satisfy $a_n \\to 0$, which is necessary but not sufficient."
-          },
-          {
-            "id": "geometric-telescoping",
-            "label": "Sum geometric and telescoping series",
-            "detail": "Geometric series converge to $\\frac{a}{1-r}$ for $|r| < 1$, and telescoping sums collapse to the surviving endpoints."
-          }
-        ]
-      },
-      {
-        "heading": "Positive-series tests",
-        "items": [
-          {
-            "id": "integral-p",
-            "label": "Apply the integral test and the $p$-series result",
-            "detail": "$\\sum n^{-p}$ converges exactly for $p > 1$, matching the improper integral of the same exponent."
-          },
-          {
-            "id": "comparison",
-            "label": "Apply direct and limit comparison",
-            "detail": "Bound term by term against a known series, or compare $a_n/b_n$ to a positive finite limit."
-          },
-          {
-            "id": "ratio-root",
-            "label": "Apply the ratio and root tests",
-            "detail": "Both tests settle the series when the limit is below 1 or above 1, and say nothing at exactly 1."
-          },
-          {
-            "id": "alternating",
-            "label": "Apply the alternating series test and bound its error",
-            "detail": "Decreasing terms tending to 0 give convergence, with error at most the next term."
-          }
-        ]
-      },
-      {
-        "heading": "Power series and Taylor",
-        "items": [
-          {
-            "id": "radius",
-            "label": "Find radius and interval of convergence",
-            "detail": "Use the ratio or root test on $|a_n x^n|$ for the radius, then test both endpoints separately."
-          },
-          {
-            "id": "operations",
-            "label": "Differentiate and integrate power series",
-            "detail": "Term by term inside the open interval, with endpoint behavior possibly changing after the operation."
-          },
-          {
-            "id": "taylor",
-            "label": "Build Taylor and Maclaurin series with remainder bounds",
-            "detail": "$f(x) = \\sum \\frac{f^{(n)}(a)}{n!}(x-a)^n + R_n$, with $|R_n|$ bounded by the Lagrange remainder or by the alternating estimate."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Concluding convergence from $a_n \\to 0$: $\\sum 1/n$ diverges although $1/n \\to 0$.",
-      "Treating $\\sum (-1)^n/n$ like an absolutely convergent series: rearranging a conditionally convergent series changes its sum.",
-      "Forgetting to test the endpoints after the ratio test gives an open interval.",
-      "Using the alternating error estimate for a series that is not alternating."
-    ]
-  },
-  "conic-sections": {
-    "week": "Weeks 6-7",
-    "outcome": "Mahasiswa mampu menyelesaiakan persoalan yang memuat parabola, elips, hiperbola, translasi rotasi sumbu, serta pernyataan parametrik kurva dalam bidang.",
-    "outcomeEn": "Solve problems on parabolas, ellipses, hyperbolas, axis translation and rotation, and parametric statements of plane curves.",
-    "prerequisites": [
-      "Algebra background (completing the square), referenced as background"
-    ],
-    "textbooks": [
-      {
-        "title": "Varberg, Purcell, and Rigdon, Calculus, 9th edition",
-        "detail": "Sections 10.1-10.3 on conics, translation, and rotation (numbers from the Early Transcendentals printing)"
-      },
-      {
-        "title": "Silabus Kalkulus 2, Semester Genap 2025/2026",
-        "detail": "Sub-CPMK 11-14 and the weeks 6-7 plan, quiz 4 on 13 Mar"
-      },
-      {
-        "title": "Course materials",
-        "detail": "Teaching slides on conics, translation, and rotation"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Standard forms",
-        "items": [
-          {
-            "id": "parabola",
-            "label": "Read vertex, focus, and directrix from a parabola",
-            "detail": "$y^2 = 4px$ opens along the $x$-axis with focus $(p,0)$ and directrix $x = -p$."
-          },
-          {
-            "id": "ellipse",
-            "label": "Read center, axes, foci, and eccentricity from an ellipse",
-            "detail": "$\\frac{(x-h)^2}{a^2} + \\frac{(y-k)^2}{b^2} = 1$ has $c^2 = a^2 - b^2$ and eccentricity $c/a$."
-          },
-          {
-            "id": "hyperbola",
-            "label": "Read asymptotes and foci from a hyperbola",
-            "detail": "$\\frac{(x-h)^2}{a^2} - \\frac{(y-k)^2}{b^2} = 1$ has asymptotes of slope $\\pm b/a$ and $c^2 = a^2 + b^2$."
-          }
-        ]
-      },
-      {
-        "heading": "General second-degree equations",
-        "items": [
-          {
-            "id": "classify",
-            "label": "Classify a general second-degree equation",
-            "detail": "$Ax^2 + Bxy + Cy^2 + Dx + Ey + F = 0$ is discriminated by $B^2 - 4AC$ into ellipse, parabola, or hyperbola, with degenerate cases to check."
-          },
-          {
-            "id": "translate-rotate",
-            "label": "Translate and rotate axes to remove terms",
-            "detail": "Completing the square removes linear terms, and the rotation angle satisfies $\\cot 2\\theta = \\frac{A-C}{B}$ and removes the cross term."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Swapping the horizontal and vertical standard forms: the axis follows the squared variable.",
-      "Completing the square without balancing the constant on the other side.",
-      "Assuming a general second-degree equation has a nondegenerate conic graph: the discriminant test needs a check for degenerate cases."
-    ]
-  },
-  "parametric-and-polar-curves": {
-    "week": "Weeks 8-11",
-    "outcome": "Mahasiswa mampu menyelesaikan persoalan yang memuat representasi parametrik kurva pada bidang, sistem koordinat polar, grafik persamaan polar, serta kalkulus pada koordinat polar.",
-    "outcomeEn": "Solve problems on parametric representation of plane curves, polar coordinates, polar graphs, and calculus in polar coordinates.",
-    "prerequisites": [
-      "conic-sections"
-    ],
-    "textbooks": [
-      {
-        "title": "Varberg, Purcell, and Rigdon, Calculus, 9th edition",
-        "detail": "Sections 10.4-10.7 on parametric curves, polar coordinates, and polar calculus (numbers from the Early Transcendentals printing)"
-      },
-      {
-        "title": "Silabus Kalkulus 2, Semester Genap 2025/2026",
-        "detail": "Sub-CPMK 13-16 and the weeks 8-9 and 11 plan, quiz 5 on 17 Apr"
-      },
-      {
-        "title": "Course materials",
-        "detail": "Teaching slides on parametric curves and polar coordinates"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Parametric curves",
-        "items": [
-          {
-            "id": "eliminate",
-            "label": "Convert between parametric and Cartesian forms",
-            "detail": "Eliminate the parameter, or keep it when the curve is not a function, and record the parameter interval."
-          },
-          {
-            "id": "parametric-derivative",
-            "label": "Differentiate parametrically",
-            "detail": "$\\frac{dy}{dx} = \\frac{dy/dt}{dx/dt}$ where $dx/dt \\ne 0$, and the parameter values with $dx/dt = 0$ give vertical tangents."
-          },
-          {
-            "id": "parametric-calculus",
-            "label": "Compute arc length and area for parametric curves",
-            "detail": "$L = \\int \\sqrt{(dx/dt)^2 + (dy/dt)^2}\\, dt$."
-          }
-        ]
-      },
-      {
-        "heading": "Polar coordinates",
-        "items": [
-          {
-            "id": "convert",
-            "label": "Convert between polar and Cartesian coordinates",
-            "detail": "$x = r\\cos\\theta$, $y = r\\sin\\theta$, and $r$ may be negative in polar form."
-          },
-          {
-            "id": "polar-graph",
-            "label": "Sketch polar equations",
-            "detail": "Use symmetry, period, and a table of key angles, and note where the curve is traced more than once."
-          },
-          {
-            "id": "polar-calculus",
-            "label": "Compute slope, area, and arc length in polar form",
-            "detail": "The slope is $\\frac{dr/d\\theta \\sin\\theta + r\\cos\\theta}{dr/d\\theta \\cos\\theta - r\\sin\\theta}$ and the area is $\\frac{1}{2} \\int r^2\\, d\\theta$."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Computing polar area as $\\int r\\, d\\theta$: the element is $\\frac{1}{2} r^2\\, d\\theta$.",
-      "Ignoring that a polar curve may pass through the same point twice, which double counts area.",
-      "Forgetting that $dy/dx$ is undefined where $dx/dt = 0$ even when $dy/dt \\ne 0$."
-    ]
-  },
-  "multivariable-functions": {
-    "week": "Weeks 12-14",
-    "outcome": "Mahasiswa mampu menyelesaikan persoalan yang memuat turunan untuk fungsi dua variable atau lebih.",
-    "outcomeEn": "Solve problems on derivatives of functions of two or more variables.",
-    "prerequisites": [
-      "parametric-and-polar-curves"
-    ],
-    "textbooks": [
-      {
-        "title": "Varberg, Purcell, and Rigdon, Calculus, 9th edition",
-        "detail": "Sections 12.1-12.9 on functions of several variables, partial and directional derivatives, chain rule, tangent planes, optimization, and Lagrange multipliers (numbers from the Early Transcendentals printing)"
-      },
-      {
-        "title": "Silabus Kalkulus 2, Semester Genap 2025/2026",
-        "detail": "Sub-CPMK 17-20 and the weeks 12-14 plan, quiz 6 on 24 Apr"
-      },
-      {
-        "title": "Course materials",
-        "detail": "Kuis solution sheets, LP decks, and teaching slides on multivariable calculus"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Limits and continuity",
-        "items": [
-          {
-            "id": "domain-level",
-            "label": "Find the domain and level curves",
-            "detail": "The domain is the set where the expression is defined, and level curves visualize the surface."
-          },
-          {
-            "id": "multivariable-limit",
-            "label": "Decide multivariable limits",
-            "detail": "One path with a different limit disproves existence, while squeeze or polar bounds prove it."
-          }
-        ]
-      },
-      {
-        "heading": "Differentiation",
-        "items": [
-          {
-            "id": "partial-gradient",
-            "label": "Compute partial derivatives and the gradient",
-            "detail": "The gradient $\\nabla f$ points along steepest ascent and is orthogonal to the level curves."
-          },
-          {
-            "id": "chain-rule",
-            "label": "Apply the chain rule, implicit differentiation included",
-            "detail": "For $z = f(x, y)$ with $x, y$ functions of $t$, $\\frac{dz}{dt} = \\frac{\\partial f}{\\partial x} \\frac{dx}{dt} + \\frac{\\partial f}{\\partial y} \\frac{dy}{dt}$."
-          },
-          {
-            "id": "directional",
-            "label": "Compute directional derivatives",
-            "detail": "$D_{\\mathbf{u}} f = \\nabla f \\cdot \\mathbf{u}$ for a unit vector $\\mathbf{u}$."
-          },
-          {
-            "id": "differentiability",
-            "label": "Check differentiability",
-            "detail": "Continuous partial derivatives are sufficient but not necessary, and differentiability implies continuity."
-          }
-        ]
-      },
-      {
-        "heading": "Optimization",
-        "items": [
-          {
-            "id": "tangent-plane",
-            "label": "Write the tangent plane and linear approximation",
-            "detail": "$z = f(a,b) + f_x(a,b)(x-a) + f_y(a,b)(y-b)$."
-          },
-          {
-            "id": "critical-points",
-            "label": "Classify critical points",
-            "detail": "Use $D = f_{xx} f_{yy} - f_{xy}^2$: a positive $D$ with $f_{xx} > 0$ is a minimum, with $f_{xx} < 0$ a maximum, a negative $D$ is a saddle, and $D = 0$ is inconclusive."
-          },
-          {
-            "id": "lagrange",
-            "label": "Use Lagrange multipliers on a constraint",
-            "detail": "Solve $\\nabla f = \\lambda \\nabla g$ together with $g = c$, and compare against boundary points and points where $\\nabla g = 0$."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Assuming that continuous partial derivatives follow from the partials existing: they do not, and differentiability can fail at the origin.",
-      "Claiming a limit exists after testing only two paths: refuting needs one path, proving needs an argument.",
-      "Stopping at $D = 0$ in the second-derivative test instead of switching method.",
-      "Missing boundary and singular-constraint cases in a Lagrange multiplier problem."
-    ]
-  },
-  "multiple-integrals": {
-    "week": "Weeks 14-16",
-    "outcome": "Mahasiswa mampu menyelesaikan persoalan yang memuat integral lipat.",
-    "outcomeEn": "Solve problems involving multiple integrals.",
-    "prerequisites": [
-      "multivariable-functions"
-    ],
-    "textbooks": [
-      {
-        "title": "Varberg, Purcell, and Rigdon, Calculus, 9th edition",
-        "detail": "Sections 13.1-13.9 on double and triple integrals and change of variables (numbers from the Early Transcendentals printing)"
-      },
-      {
-        "title": "Silabus Kalkulus 2, Semester Genap 2025/2026",
-        "detail": "Sub-CPMK 21-22 and the weeks 14-16 plan, quiz 7 on 8 May and quiz 8 on 22 May"
-      },
-      {
-        "title": "Course materials",
-        "detail": "Kuis solution sheets, LP decks, and teaching slides on multiple integrals"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Double integrals",
-        "items": [
-          {
-            "id": "rectangles",
-            "label": "Iterate over rectangles",
-            "detail": "Fubini swaps the order freely on a rectangle, and separable integrands factor into two single integrals."
-          },
-          {
-            "id": "general-regions",
-            "label": "Set bounds over general regions",
-            "detail": "A type I region has $y$ between functions of $x$, a type II region has $x$ between functions of $y$, and the order follows the region."
-          },
-          {
-            "id": "polar",
-            "label": "Convert a double integral to polar coordinates",
-            "detail": "$dA = r\\, dr\\, d\\theta$, and the region usually decides the $r$ bounds first."
-          },
-          {
-            "id": "applications",
-            "label": "Use double integrals for area, volume, mass, and centroid",
-            "detail": "Area is $\\iint_R 1\\, dA$, volume integrates $1$ over the region under a surface, and mass integrates a density."
-          }
-        ]
-      },
-      {
-        "heading": "Triple integrals",
-        "items": [
-          {
-            "id": "cartesian",
-            "label": "Set bounds in Cartesian coordinates",
-            "detail": "Project the solid onto a coordinate plane and integrate the remaining variable between surfaces."
-          },
-          {
-            "id": "cylindrical-spherical",
-            "label": "Convert to cylindrical and spherical coordinates",
-            "detail": "Cylindrical uses $dV = r\\, dz\\, dr\\, d\\theta$ and spherical uses $dV = \\rho^2 \\sin\\varphi\\, d\\rho\\, d\\varphi\\, d\\theta$."
-          },
-          {
-            "id": "change-of-variables",
-            "label": "Apply a general change of variables",
-            "detail": "$\\iint_R f\\, dA = \\iint_S f \\circ T \\, |J|\\, dA$ with the Jacobian determinant $J = \\frac{\\partial(x,y)}{\\partial(u,v)}$."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Forgetting the $r$ factor in $dA = r\\, dr\\, d\\theta$.",
-      "Forgetting the $\\rho^2 \\sin\\varphi$ factor in spherical coordinates.",
-      "Integrating a general region with fixed bounds: the inner bounds are functions of the outer variable.",
-      "Taking the Jacobian without its absolute value, which flips orientation for a negative determinant."
-    ]
-  }
-}
-,
   "alin": {
-  "linear-systems": {
-    "week": "Weeks 1-2",
-    "outcome": "Mahasiswa mampu menetukan konsistensinya; dan menyelesaikan dengan metode eliminasi-substitusi, geometris.",
-    "outcomeEn": "Decide consistency of a linear system and solve it by elimination-substitution or geometrically.",
-    "prerequisites": [],
-    "textbooks": [
-      {
-        "title": "Anton and Rorres, Elementary Linear Algebra: Applications Version, 11th edition",
-        "detail": "Chapter 1: systems of linear equations and matrices"
-      },
-      {
-        "title": "BRP Aljabar Linear (CSGE602012), Semester Genap 2025/2026",
-        "detail": "CPMK 1 and Sub-CPMK 1.1-1.3"
-      },
-      {
-        "title": "Course materials",
-        "detail": "LK1 Pengenalan Sistem Persamaan Linear, teaching slides, and quizzes"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Geometric and elimination views",
-        "items": [
-          {
-            "id": "consistency",
-            "label": "Decide consistency from the coefficient and augmented matrices",
-            "detail": "Compare the ranks of the coefficient matrix and the augmented matrix, and read an inconsistency from a row of the form $(0 \\cdots 0 \\mid c)$ with $c \\ne 0$."
-          },
-          {
-            "id": "substitution",
-            "label": "Solve by elimination and back-substitution",
-            "detail": "Forward elimination triangle-izes the system, and back-substitution peels off one unknown at a time."
-          },
-          {
-            "id": "geometric",
-            "label": "Interpret the solution set geometrically",
-            "detail": "Two lines give one point, a line, or none, and planes in $\\mathbb{R}^3$ give a point, a line, a plane, or none."
-          }
-        ]
-      },
-      {
-        "heading": "Gauss-Jordan",
-        "items": [
-          {
-            "id": "rref",
-            "label": "Reduce an augmented matrix to reduced row echelon form",
-            "detail": "Pivots move left to right, each pivot column is cleared above and below, and the operations on the augmented row stay legal row operations."
-          },
-          {
-            "id": "solution-set",
-            "label": "Read the solution set from the reduced form",
-            "detail": "Pivot variables are determined and free variables parametrize the solutions."
-          },
-          {
-            "id": "method-choice",
-            "label": "Choose the most effective solving method and justify it",
-            "detail": "Gauss-Jordan suits small dense systems and many right-hand sides, while elimination with substitution can be quicker by hand."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Reading a row $(0 \\cdots 0 \\mid c)$ with $c \\ne 0$ as an extra solution: it makes the system inconsistent.",
-      "Forgetting free variables when the system has infinitely many solutions.",
-      "Applying row operations to the coefficient matrix only while solving the system."
-    ]
-  },
-  "matrix-algebra": {
-    "week": "Weeks 2-3",
-    "outcome": "Mahasiswa mampu melakukan operasi-operasi aritmetika (jumlahan dan perkalian dengan skalar).",
-    "outcomeEn": "Carry out matrix arithmetic, addition and scalar multiplication, and invert square matrices with elementary row operations.",
-    "prerequisites": [
-      "linear-systems"
-    ],
-    "textbooks": [
-      {
-        "title": "Anton and Rorres, Elementary Linear Algebra: Applications Version, 11th edition",
-        "detail": "Chapter 2: matrix arithmetic and inverses"
-      },
-      {
-        "title": "BRP Aljabar Linear (CSGE602012), Semester Genap 2025/2026",
-        "detail": "Sub-CPMK 1.4-1.5"
-      },
-      {
-        "title": "Course materials",
-        "detail": "LK2 Operasi Aritmetika Matriks, teaching slides, and quizzes"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Matrix arithmetic",
-        "items": [
-          {
-            "id": "operations",
-            "label": "Add matrices and multiply by scalars",
-            "detail": "Entries combine position by position, and only matrices of the same size can be added."
-          },
-          {
-            "id": "multiplication",
-            "label": "Multiply matrices",
-            "detail": "$(AB)_{ij}$ is the dot product of row $i$ of $A$ with column $j$ of $B$, so the inner dimensions must match."
-          },
-          {
-            "id": "properties",
-            "label": "Explain the algebra of matrix operations",
-            "detail": "Associativity and distributivity hold, commutativity and cancellation fail in general, and $AB = 0$ does not force $A = 0$ or $B = 0$."
-          }
-        ]
-      },
-      {
-        "heading": "Inverses",
-        "items": [
-          {
-            "id": "inverse-2x2",
-            "label": "Invert a $2 \\times 2$ matrix with the cofactor formula",
-            "detail": "For $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ with $ad - bc \\ne 0$ the inverse is $\\frac{1}{ad-bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$."
-          },
-          {
-            "id": "inverse-elementary",
-            "label": "Invert a square matrix with elementary row operations",
-            "detail": "Row-reduce $[A \\mid I]$ to $[I \\mid A^{-1}]$, which fails exactly when $A$ is singular."
-          },
-          {
-            "id": "elementary-factorization",
-            "label": "Write an invertible matrix as a product of elementary matrices",
-            "detail": "Each row operation is an elementary matrix times the current matrix, so reversing the reduction factors $A$."
-          },
-          {
-            "id": "inverse-solve",
-            "label": "Solve $AX = B$ with the inverse",
-            "detail": "When $A$ is invertible, $X = A^{-1}B$ solves the system for every right-hand side."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Assuming $AB = BA$: matrix multiplication is not commutative.",
-      "Assuming $AB = 0$ implies $A = 0$ or $B = 0$.",
-      "Cancelling a matrix that is not invertible.",
-      "Dropping the $\\frac{1}{ad-bc}$ factor in the $2 \\times 2$ inverse."
-    ]
-  },
-  "determinants": {
-    "week": "Weeks 3-4",
-    "outcome": "Mahasiswa dapat menghitung determinan matriks persegi dengan menggunakan Aturan Sarrus, ekspansi baris/ kolom, dan menggunakan kombinatorial.",
-    "outcomeEn": "Compute the determinant of a square matrix by Sarrus' rule, row or column expansion, and the combinatorial sum.",
-    "prerequisites": [
-      "matrix-algebra"
-    ],
-    "textbooks": [
-      {
-        "title": "Anton and Rorres, Elementary Linear Algebra: Applications Version, 11th edition",
-        "detail": "Chapter 3: determinants"
-      },
-      {
-        "title": "BRP Aljabar Linear (CSGE602012), Semester Genap 2025/2026",
-        "detail": "Sub-CPMK 1.6-1.8 and 6.1"
-      },
-      {
-        "title": "Course materials",
-        "detail": "LK3 Determinan, teaching slides, and quizzes"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Computing determinants",
-        "items": [
-          {
-            "id": "sarrus",
-            "label": "Apply Sarrus' rule to a $3 \\times 3$ matrix",
-            "detail": "Three diagonal products minus three anti-diagonal products, valid only for $3 \\times 3$."
-          },
-          {
-            "id": "expansion",
-            "label": "Expand along a row or column",
-            "detail": "$\\det A = \\sum_j (-1)^{i+j} a_{ij} M_{ij}$, with the sign pattern from the chessboard of $(-1)^{i+j}$."
-          },
-          {
-            "id": "combinatorial",
-            "label": "Use the combinatorial definition",
-            "detail": "$\\det A = \\sum_{\\sigma} \\operatorname{sgn}(\\sigma) \\prod_i a_{i,\\sigma(i)}$ over all permutations, which explains why the determinant is a signed volume."
-          },
-          {
-            "id": "row-operations",
-            "label": "Use row operations while tracking sign and scale",
-            "detail": "Row swaps flip the sign, row scaling multiplies the determinant, and adding a multiple of a row leaves it unchanged, so reduce to a triangular matrix."
-          }
-        ]
-      },
-      {
-        "heading": "Properties",
-        "items": [
-          {
-            "id": "properties",
-            "label": "Prove determinant properties and relate them to inverses",
-            "detail": "$\\det(AB) = \\det A \\det B$, $\\det A^{-1} = 1/\\det A$, and $A$ is invertible exactly when $\\det A \\ne 0$."
-          },
-          {
-            "id": "singular-detection",
-            "label": "Detect singularity from the determinant",
-            "detail": "Equal rows or columns, a zero row, or proportional rows force the determinant to zero."
-          }
-        ]
-      },
-      {
-        "heading": "Cramer's rule",
-        "items": [
-          {
-            "id": "cofactor-adjugate",
-            "label": "Compute the cofactor matrix and the adjugate",
-            "detail": "The adjugate transposes the cofactor matrix, and $A \\operatorname{adj}(A) = \\det(A) I$."
-          },
-          {
-            "id": "adjugate-inverse",
-            "label": "Invert with the adjugate over the determinant",
-            "detail": "$A^{-1} = \\frac{1}{\\det A} \\operatorname{adj}(A)$ requires $\\det A \\ne 0$."
-          },
-          {
-            "id": "cramer",
-            "label": "Solve a nonsingular system with Cramer's rule",
-            "detail": "$x_i = \\det(A_i)/\\det(A)$, where $A_i$ replaces column $i$ by the right-hand side."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Applying Sarrus' rule to a $4 \\times 4$ matrix: it is only valid for $3 \\times 3$.",
-      "Swapping rows without flipping the sign, or scaling a row without tracking the factor.",
-      "Using Cramer's rule when the coefficient matrix is singular."
-    ]
-  },
-  "vectors-in-plane-and-space": {
-    "week": "Weeks 4-5",
-    "outcome": "Mahasiswa mampu melakukan operasi-operasi jumlahan, perkalian dengan skalar, perkalian titik vektor pada bidang dan ruang (ruang vektor Euclid $R^{2}$ dan $R^{3}$) baik secara aljabar maupun geometris.",
-    "outcomeEn": "Carry out vector addition, scalar multiplication, and dot products in the plane and in space, algebraically and geometrically.",
-    "prerequisites": [],
-    "textbooks": [
-      {
-        "title": "Anton and Rorres, Elementary Linear Algebra: Applications Version, 11th edition",
-        "detail": "Chapter 4: Euclidean vector spaces"
-      },
-      {
-        "title": "BRP Aljabar Linear (CSGE602012), Semester Genap 2025/2026",
-        "detail": "Sub-CPMK 2.1-2.2"
-      },
-      {
-        "title": "Course materials",
-        "detail": "LK4 Aljabar Vektor pada Bidang dan Ruang dan Ruang Euclid, teaching slides, and quizzes"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Vector algebra",
-        "items": [
-          {
-            "id": "operations",
-            "label": "Add, scale, and draw vectors in $\\mathbb{R}^2$, $\\mathbb{R}^3$, and $\\mathbb{R}^n$",
-            "detail": "The parallelogram law adds geometrically, and componentwise operations extend the same rules to $n$ dimensions."
-          },
-          {
-            "id": "axioms",
-            "label": "Verify the vector space axioms for Euclidean spaces",
-            "detail": "The zero vector, negatives, commutativity, and distributivity all hold componentwise in $\\mathbb{R}^n$."
-          }
-        ]
-      },
-      {
-        "heading": "Dot product geometry",
-        "items": [
-          {
-            "id": "dot",
-            "label": "Compute dot products from $\\mathbb{R}^2$ to $\\mathbb{R}^n$",
-            "detail": "$\\mathbf{u} \\cdot \\mathbf{v} = \\sum u_i v_i$ is positive definite, symmetric, and bilinear."
-          },
-          {
-            "id": "length-distance-angle",
-            "label": "Compute length, distance, and angle",
-            "detail": "$\\|\\mathbf{v}\\| = \\sqrt{\\mathbf{v} \\cdot \\mathbf{v}}$ and $\\cos \\theta = \\frac{\\mathbf{u} \\cdot \\mathbf{v}}{\\|\\mathbf{u}\\|\\|\\mathbf{v}\\|}$."
-          },
-          {
-            "id": "orthogonality",
-            "label": "Test orthogonality and compare $\\mathbb{R}$, $\\mathbb{R}^2$, and $\\mathbb{R}^n$",
-            "detail": "Vectors are orthogonal when their dot product is zero, which separates perpendicular from merely obtuse angles."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Confusing the zero vector with the scalar zero.",
-      "Reading a negative dot product as perpendicular: it means an obtuse angle.",
-      "Assuming a cross product exists in $\\mathbb{R}^n$: it is special to $\\mathbb{R}^3$."
-    ]
-  },
-  "vector-spaces": {
-    "week": "Weeks 5-7, 9",
-    "outcome": "Mahasiswa mampu mengonstruksi basis ruang vektor berdimensi hingga dan menentukan dimensinya.",
-    "outcomeEn": "Construct a basis of a finite-dimensional vector space and determine its dimension.",
-    "prerequisites": [
-      "vectors-in-plane-and-space"
-    ],
-    "textbooks": [
-      {
-        "title": "Anton and Rorres, Elementary Linear Algebra: Applications Version, 11th edition",
-        "detail": "Chapter 5: general vector spaces"
-      },
-      {
-        "title": "BRP Aljabar Linear (CSGE602012), Semester Genap 2025/2026",
-        "detail": "Sub-CPMK 2.3-2.7 and 6.2, the FGD topic with 30% of the learning activity"
-      },
-      {
-        "title": "Course materials",
-        "detail": "LK5 Pengertian Ruang Vektor Umum, LK6 Subruang dan Dependensi Linear, and the FGD trigger"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Spaces and subspaces",
-        "items": [
-          {
-            "id": "definition",
-            "label": "Recognize a vector space from its axioms and give examples",
-            "detail": "Closure under addition and scalar multiplication plus the eight axioms, with polynomial spaces and matrix spaces as the standard examples."
-          },
-          {
-            "id": "subspace-test",
-            "label": "Test a subset for being a subspace",
-            "detail": "Check the zero vector first, then closure under addition and scalar multiplication."
-          },
-          {
-            "id": "span",
-            "label": "Construct $\\operatorname{span}(S)$ as a subspace",
-            "detail": "The span is the smallest subspace containing $S$, and it equals the column space of a matrix whose columns are the vectors."
-          }
-        ]
-      },
-      {
-        "heading": "Independence, basis, dimension",
-        "items": [
-          {
-            "id": "dependence",
-            "label": "Decide linear dependence",
-            "detail": "A set is dependent exactly when some nonzero combination is zero, equivalently when the homogeneous system has a free variable."
-          },
-          {
-            "id": "basis",
-            "label": "Find a basis and the dimension",
-            "detail": "A basis is spanning and independent, and all bases of a finite-dimensional space share the same size."
-          },
-          {
-            "id": "plus-minus",
-            "label": "Use the Plus-Minus Theorem to build bases",
-            "detail": "Removing a dependent vector keeps spanning, and adding an independent vector keeps independence."
-          }
-        ]
-      },
-      {
-        "heading": "Fundamental subspaces",
-        "items": [
-          {
-            "id": "row-col-null",
-            "label": "Find the row, column, and null spaces with bases and dimensions",
-            "detail": "Row space basis comes from the nonzero rref rows, column space basis from pivot columns of the original matrix, and null space from the homogeneous solutions."
-          },
-          {
-            "id": "row-ops-effect",
-            "label": "Explain how elementary operations affect each space",
-            "detail": "Row operations preserve the row space and the null space but change the column space."
-          },
-          {
-            "id": "consistency-theorem",
-            "label": "Explain the consistency theorem",
-            "detail": "$A\\mathbf{x} = \\mathbf{b}$ is consistent exactly when $\\mathbf{b}$ is a combination of the columns, equivalently when $\\mathbf{b}$ lies in the column space."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Testing a subset for subspace without checking the zero vector first.",
-      "Assuming row operations preserve the column space: they do not.",
-      "Confusing a spanning set with a basis: the set must also be independent.",
-      "Using rank-nullity without matching the dimensions: rank plus nullity equals the number of columns."
-    ]
-  },
-  "inner-product-spaces": {
-    "week": "Weeks 9-10",
-    "outcome": "Mahasiswa mampu mengonstruksi hasil kali dalam.",
-    "outcomeEn": "Construct inner products, compute lengths, distances, angles, and orthogonal complements, and derive the least squares approximation.",
-    "prerequisites": [
-      "vector-spaces"
-    ],
-    "textbooks": [
-      {
-        "title": "Anton and Rorres, Elementary Linear Algebra: Applications Version, 11th edition",
-        "detail": "Chapter 6: inner product spaces"
-      },
-      {
-        "title": "BRP Aljabar Linear (CSGE602012), Semester Genap 2025/2026",
-        "detail": "Sub-CPMK 3.1-3.5 and 6.3"
-      },
-      {
-        "title": "Course materials",
-        "detail": "LK6 Ruang Hasil Kali Dalam, concept map, and quizzes"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Inner products",
-        "items": [
-          {
-            "id": "axioms",
-            "label": "Verify the inner product axioms for a candidate function",
-            "detail": "For $f: V \\times V \\to \\mathbb{R}$, check positivity, symmetry, and linearity in each slot."
-          },
-          {
-            "id": "construct",
-            "label": "Construct examples of inner products",
-            "detail": "The dot product is the model, and weighted forms $\\sum w_i u_i v_i$ or integrals on function spaces also qualify."
-          },
-          {
-            "id": "geometry",
-            "label": "Compute length, distance, angle, and orthogonal projection",
-            "detail": "$\\operatorname{proj}_{\\mathbf{u}} \\mathbf{v} = \\frac{\\mathbf{v} \\cdot \\mathbf{u}}{\\mathbf{u} \\cdot \\mathbf{u}} \\mathbf{u}$."
-          }
-        ]
-      },
-      {
-        "heading": "Orthogonality",
-        "items": [
-          {
-            "id": "sets",
-            "label": "Decide orthogonality and independence of sets",
-            "detail": "An orthogonal set of nonzero vectors is independent, while an orthogonal set may contain the zero vector."
-          },
-          {
-            "id": "complement",
-            "label": "Find the orthogonal complement of a subspace",
-            "detail": "$W^\\perp$ collects the vectors orthogonal to every element of $W$, and $(W^\\perp)^\\perp = W$ in finite dimensions."
-          },
-          {
-            "id": "fundamental-theorem",
-            "label": "Prove row and null spaces are orthogonal complements",
-            "detail": "$A\\mathbf{x} = 0$ is exactly orthogonality of $\\mathbf{x}$ to every row, and the rank-nullity theorem completes the dimension count."
-          }
-        ]
-      },
-      {
-        "heading": "Least squares",
-        "items": [
-          {
-            "id": "derivation",
-            "label": "Derive the normal equations",
-            "detail": "Minimize $\\|A\\mathbf{x} - \\mathbf{b}\\|^2$ by setting the gradient to zero: $A^T A \\mathbf{x} = A^T \\mathbf{b}$."
-          },
-          {
-            "id": "approximation",
-            "label": "Compute the least squares solution of an inconsistent system",
-            "detail": "Solve the normal equations, and note they are always consistent, with a unique solution when the columns are independent."
-          },
-          {
-            "id": "curve-fitting",
-            "label": "Apply least squares to curve fitting",
-            "detail": "Set up the design matrix from the model and data, then solve the normal equations for the coefficients."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Assuming every inner product is the dot product: any form satisfying the axioms qualifies.",
-      "Skipping the positivity check when verifying a candidate inner product.",
-      "Confusing orthogonal with orthonormal sets.",
-      "Fitting more parameters than data points without noticing the coefficients are not unique."
-    ]
-  },
-  "eigenvalues-and-eigenvectors": {
-    "week": "Weeks 11-12",
-    "outcome": "Mahasiswa mampu menentukan nilai eigen, dan ruang eigen yang bersesuaian.",
-    "outcomeEn": "Find eigenvalues and their eigenspaces, decide diagonalizability, and build eigenvector bases.",
-    "prerequisites": [
-      "determinants",
-      "vector-spaces"
-    ],
-    "textbooks": [
-      {
-        "title": "Anton and Rorres, Elementary Linear Algebra: Applications Version, 11th edition",
-        "detail": "Chapter 7: eigenvalues and eigenvectors"
-      },
-      {
-        "title": "BRP Aljabar Linear (CSGE602012), Semester Genap 2025/2026",
-        "detail": "Sub-CPMK 4.1-4.4 and 6.4"
-      },
-      {
-        "title": "Course materials",
-        "detail": "LK7 Nilai dan Vektor Eigen, teaching slides, and quizzes"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Computing eigensystems",
-        "items": [
-          {
-            "id": "characteristic",
-            "label": "Solve the characteristic equation",
-            "detail": "$\\det(A - \\lambda I) = 0$ gives the eigenvalues as roots, with multiplicity equal to the algebraic multiplicity."
-          },
-          {
-            "id": "eigenspace",
-            "label": "Find eigenvectors and the eigenspace",
-            "detail": "$E_\\lambda = \\operatorname{null}(A - \\lambda I)$, and eigenvectors must be nonzero."
-          },
-          {
-            "id": "multiplicities",
-            "label": "Compute algebraic and geometric multiplicities",
-            "detail": "The algebraic multiplicity is the root multiplicity of the characteristic polynomial and the geometric one is the eigenspace dimension, always smaller or equal."
-          }
-        ]
-      },
-      {
-        "heading": "Diagonalization",
-        "items": [
-          {
-            "id": "criterion",
-            "label": "Decide diagonalizability from the multiplicities",
-            "detail": "A matrix is diagonalizable exactly when every eigenvalue has geometric multiplicity equal to algebraic multiplicity, equivalently when there are $n$ independent eigenvectors."
-          },
-          {
-            "id": "diagonalize",
-            "label": "Build $P$ and $D$ with $P^{-1}AP = D$",
-            "detail": "Columns of $P$ are eigenvectors and $D$ holds the matching eigenvalues on the diagonal."
-          },
-          {
-            "id": "basis",
-            "label": "Construct a basis of $\\mathbb{R}^n$ from eigenvectors",
-            "detail": "Collect bases of each eigenspace and count the total against $n$."
-          }
-        ]
-      },
-      {
-        "heading": "Eigenvalue consequences",
-        "items": [
-          {
-            "id": "invertibility",
-            "label": "Decide invertibility and determinant from eigenvalues",
-            "detail": "$A$ is invertible exactly when 0 is not an eigenvalue, and $\\det A$ is the product of the eigenvalues."
-          },
-          {
-            "id": "similarity",
-            "label": "Explain similarity invariants",
-            "detail": "Similar matrices share determinant, trace, rank, and characteristic polynomial, and the two main eigen problems are equivalent in the sense of CPMK 4."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Assuming repeated eigenvalues prevent diagonalization: only geometric below algebraic multiplicity does.",
-      "Using the wrong sign when forming $A - \\lambda I$ for the eigenspace.",
-      "Treating the zero vector as an eigenvector.",
-      "Writing $A = PDP^{-1}$ but substituting $D^{-1}$ elsewhere."
-    ]
-  },
-  "linear-transformations": {
-    "week": "Weeks 13-14",
-    "outcome": "Mahasiswa mampu mengidentifikasi transformasi linear umum dan isomorfisma.",
-    "outcomeEn": "Identify linear transformations and isomorphisms, find standard matrices, rank, nullity, and eigenvalues, and interpret them geometrically.",
-    "prerequisites": [
-      "matrix-algebra",
-      "eigenvalues-and-eigenvectors"
-    ],
-    "textbooks": [
-      {
-        "title": "Anton and Rorres, Elementary Linear Algebra: Applications Version, 11th edition",
-        "detail": "Chapters 4 and 8: Euclidean vector spaces, and linear transformations"
-      },
-      {
-        "title": "BRP Aljabar Linear (CSGE602012), Semester Genap 2025/2026",
-        "detail": "Sub-CPMK 5.1-5.7 and 6.5"
-      },
-      {
-        "title": "Course materials",
-        "detail": "LK8 Transformasi Linear, teaching slides, and quizzes"
-      }
-    ],
-    "groups": [
-      {
-        "heading": "Definition and matrices",
-        "items": [
-          {
-            "id": "linearity",
-            "label": "Check additivity and homogeneity",
-            "detail": "$T(\\mathbf{u} + \\mathbf{v}) = T(\\mathbf{u}) + T(\\mathbf{v})$ and $T(c\\mathbf{u}) = cT(\\mathbf{u})$, and one failing example suffices to disprove linearity."
-          },
-          {
-            "id": "standard-matrix",
-            "label": "Find the standard matrix of a linear transformation",
-            "detail": "The columns are $T(\\mathbf{e}_j)$ for the standard basis vectors."
-          },
-          {
-            "id": "geometry",
-            "label": "Interpret transformations geometrically",
-            "detail": "Rotation, reflection, projection, shear, and dilation are read from the matrix's action on the unit square."
-          }
-        ]
-      },
-      {
-        "heading": "Range, kernel, rank, nullity",
-        "items": [
-          {
-            "id": "kernel-range",
-            "label": "Compute the kernel and range",
-            "detail": "Kernel equals the null space of the standard matrix and range equals its column space."
-          },
-          {
-            "id": "rank-nullity",
-            "label": "State and use the rank-nullity relation",
-            "detail": "$\\operatorname{rank}(T) + \\operatorname{nullity}(T) = n$, the dimension of the domain."
-          },
-          {
-            "id": "isomorphism",
-            "label": "Recognize isomorphisms",
-            "detail": "A linear map is an isomorphism exactly when its kernel is trivial and its range is the whole codomain, equivalently when the standard matrix is invertible."
-          }
-        ]
-      },
-      {
-        "heading": "Composition and operators",
-        "items": [
-          {
-            "id": "composition",
-            "label": "Compose transformations and multiply the matrices in matching order",
-            "detail": "$(T \\circ S)(\\mathbf{x}) = T(S(\\mathbf{x}))$ has matrix $[T][S]$, applying $S$ first."
-          },
-          {
-            "id": "operator-eigen",
-            "label": "Find eigenvalues and eigenspaces of an operator and interpret them",
-            "detail": "The operator's matrix in a basis gives its eigenvalues, and eigenvectors are the directions the operator fixes or flips."
-          },
-          {
-            "id": "determinant",
-            "label": "Compute the determinant of a transformation",
-            "detail": "The determinant of the standard matrix measures the area or volume scaling factor, with a sign for orientation."
-          }
-        ]
-      }
-    ],
-    "pitfalls": [
-      "Testing linearity with a single scalar: additivity and homogeneity must both hold.",
-      "Reversing composition: $T \\circ S$ applies $S$ first, and its matrix is $[T][S]$.",
-      "Assuming a linear map with full range is injective: rank-nullity couples the two.",
-      "Forgetting that rank-nullity counts the domain dimension, not the codomain."
-    ]
+    "linear-systems": {
+      "week": "Weeks 1-2",
+      "outcome": "Mahasiswa mampu menetukan konsistensinya; dan menyelesaikan dengan metode eliminasi-substitusi, geometris.",
+      "outcomeEn": "Decide consistency of a linear system and solve it by elimination-substitution or geometrically.",
+      "prerequisites": [],
+      "textbooks": [
+        {
+          "title": "Anton and Rorres, Elementary Linear Algebra: Applications Version, 11th edition",
+          "detail": "Chapter 1: systems of linear equations and matrices"
+        },
+        {
+          "title": "BRP Aljabar Linear (CSGE602012), Semester Genap 2025/2026",
+          "detail": "CPMK 1 and Sub-CPMK 1.1-1.3"
+        },
+        {
+          "title": "Course materials",
+          "detail": "LK1 Pengenalan Sistem Persamaan Linear, teaching slides, and quizzes"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Geometric and elimination views",
+          "items": [
+            {
+              "id": "consistency",
+              "label": "Decide consistency from the coefficient and augmented matrices",
+              "detail": "Compare the ranks of the coefficient matrix and the augmented matrix, and read an inconsistency from a row of the form $(0 \\cdots 0 \\mid c)$ with $c \\ne 0$."
+            },
+            {
+              "id": "substitution",
+              "label": "Solve by elimination and back-substitution",
+              "detail": "Forward elimination triangle-izes the system, and back-substitution peels off one unknown at a time."
+            },
+            {
+              "id": "geometric",
+              "label": "Interpret the solution set geometrically",
+              "detail": "Two lines give one point, a line, or none, and planes in $\\mathbb{R}^3$ give a point, a line, a plane, or none."
+            }
+          ]
+        },
+        {
+          "heading": "Gauss-Jordan",
+          "items": [
+            {
+              "id": "rref",
+              "label": "Reduce an augmented matrix to reduced row echelon form",
+              "detail": "Pivots move left to right, each pivot column is cleared above and below, and the operations on the augmented row stay legal row operations."
+            },
+            {
+              "id": "solution-set",
+              "label": "Read the solution set from the reduced form",
+              "detail": "Pivot variables are determined and free variables parametrize the solutions."
+            },
+            {
+              "id": "method-choice",
+              "label": "Choose the most effective solving method and justify it",
+              "detail": "Gauss-Jordan suits small dense systems and many right-hand sides, while elimination with substitution can be quicker by hand."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Reading a row $(0 \\cdots 0 \\mid c)$ with $c \\ne 0$ as an extra solution: it makes the system inconsistent.",
+        "Forgetting free variables when the system has infinitely many solutions.",
+        "Applying row operations to the coefficient matrix only while solving the system."
+      ]
+    },
+    "matrix-algebra": {
+      "week": "Weeks 2-3",
+      "outcome": "Mahasiswa mampu melakukan operasi-operasi aritmetika (jumlahan dan perkalian dengan skalar).",
+      "outcomeEn": "Carry out matrix arithmetic, addition and scalar multiplication, and invert square matrices with elementary row operations.",
+      "prerequisites": ["linear-systems"],
+      "textbooks": [
+        {
+          "title": "Anton and Rorres, Elementary Linear Algebra: Applications Version, 11th edition",
+          "detail": "Chapter 2: matrix arithmetic and inverses"
+        },
+        {
+          "title": "BRP Aljabar Linear (CSGE602012), Semester Genap 2025/2026",
+          "detail": "Sub-CPMK 1.4-1.5"
+        },
+        {
+          "title": "Course materials",
+          "detail": "LK2 Operasi Aritmetika Matriks, teaching slides, and quizzes"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Matrix arithmetic",
+          "items": [
+            {
+              "id": "operations",
+              "label": "Add matrices and multiply by scalars",
+              "detail": "Entries combine position by position, and only matrices of the same size can be added."
+            },
+            {
+              "id": "multiplication",
+              "label": "Multiply matrices",
+              "detail": "$(AB)_{ij}$ is the dot product of row $i$ of $A$ with column $j$ of $B$, so the inner dimensions must match."
+            },
+            {
+              "id": "properties",
+              "label": "Explain the algebra of matrix operations",
+              "detail": "Associativity and distributivity hold, commutativity and cancellation fail in general, and $AB = 0$ does not force $A = 0$ or $B = 0$."
+            }
+          ]
+        },
+        {
+          "heading": "Inverses",
+          "items": [
+            {
+              "id": "inverse-2x2",
+              "label": "Invert a $2 \\times 2$ matrix with the cofactor formula",
+              "detail": "For $\\begin{bmatrix} a & b \\\\ c & d \\end{bmatrix}$ with $ad - bc \\ne 0$ the inverse is $\\frac{1}{ad-bc}\\begin{bmatrix} d & -b \\\\ -c & a \\end{bmatrix}$."
+            },
+            {
+              "id": "inverse-elementary",
+              "label": "Invert a square matrix with elementary row operations",
+              "detail": "Row-reduce $[A \\mid I]$ to $[I \\mid A^{-1}]$, which fails exactly when $A$ is singular."
+            },
+            {
+              "id": "elementary-factorization",
+              "label": "Write an invertible matrix as a product of elementary matrices",
+              "detail": "Each row operation is an elementary matrix times the current matrix, so reversing the reduction factors $A$."
+            },
+            {
+              "id": "inverse-solve",
+              "label": "Solve $AX = B$ with the inverse",
+              "detail": "When $A$ is invertible, $X = A^{-1}B$ solves the system for every right-hand side."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Assuming $AB = BA$: matrix multiplication is not commutative.",
+        "Assuming $AB = 0$ implies $A = 0$ or $B = 0$.",
+        "Cancelling a matrix that is not invertible.",
+        "Dropping the $\\frac{1}{ad-bc}$ factor in the $2 \\times 2$ inverse."
+      ]
+    },
+    "determinants": {
+      "week": "Weeks 3-4",
+      "outcome": "Mahasiswa dapat menghitung determinan matriks persegi dengan menggunakan Aturan Sarrus, ekspansi baris/ kolom, dan menggunakan kombinatorial.",
+      "outcomeEn": "Compute the determinant of a square matrix by Sarrus' rule, row or column expansion, and the combinatorial sum.",
+      "prerequisites": ["matrix-algebra"],
+      "textbooks": [
+        {
+          "title": "Anton and Rorres, Elementary Linear Algebra: Applications Version, 11th edition",
+          "detail": "Chapter 3: determinants"
+        },
+        {
+          "title": "BRP Aljabar Linear (CSGE602012), Semester Genap 2025/2026",
+          "detail": "Sub-CPMK 1.6-1.8 and 6.1"
+        },
+        {
+          "title": "Course materials",
+          "detail": "LK3 Determinan, teaching slides, and quizzes"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Computing determinants",
+          "items": [
+            {
+              "id": "sarrus",
+              "label": "Apply Sarrus' rule to a $3 \\times 3$ matrix",
+              "detail": "Three diagonal products minus three anti-diagonal products, valid only for $3 \\times 3$."
+            },
+            {
+              "id": "expansion",
+              "label": "Expand along a row or column",
+              "detail": "$\\det A = \\sum_j (-1)^{i+j} a_{ij} M_{ij}$, with the sign pattern from the chessboard of $(-1)^{i+j}$."
+            },
+            {
+              "id": "combinatorial",
+              "label": "Use the combinatorial definition",
+              "detail": "$\\det A = \\sum_{\\sigma} \\operatorname{sgn}(\\sigma) \\prod_i a_{i,\\sigma(i)}$ over all permutations, which explains why the determinant is a signed volume."
+            },
+            {
+              "id": "row-operations",
+              "label": "Use row operations while tracking sign and scale",
+              "detail": "Row swaps flip the sign, row scaling multiplies the determinant, and adding a multiple of a row leaves it unchanged, so reduce to a triangular matrix."
+            }
+          ]
+        },
+        {
+          "heading": "Properties",
+          "items": [
+            {
+              "id": "properties",
+              "label": "Prove determinant properties and relate them to inverses",
+              "detail": "$\\det(AB) = \\det A \\det B$, $\\det A^{-1} = 1/\\det A$, and $A$ is invertible exactly when $\\det A \\ne 0$."
+            },
+            {
+              "id": "singular-detection",
+              "label": "Detect singularity from the determinant",
+              "detail": "Equal rows or columns, a zero row, or proportional rows force the determinant to zero."
+            }
+          ]
+        },
+        {
+          "heading": "Cramer's rule",
+          "items": [
+            {
+              "id": "cofactor-adjugate",
+              "label": "Compute the cofactor matrix and the adjugate",
+              "detail": "The adjugate transposes the cofactor matrix, and $A \\operatorname{adj}(A) = \\det(A) I$."
+            },
+            {
+              "id": "adjugate-inverse",
+              "label": "Invert with the adjugate over the determinant",
+              "detail": "$A^{-1} = \\frac{1}{\\det A} \\operatorname{adj}(A)$ requires $\\det A \\ne 0$."
+            },
+            {
+              "id": "cramer",
+              "label": "Solve a nonsingular system with Cramer's rule",
+              "detail": "$x_i = \\det(A_i)/\\det(A)$, where $A_i$ replaces column $i$ by the right-hand side."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Applying Sarrus' rule to a $4 \\times 4$ matrix: it is only valid for $3 \\times 3$.",
+        "Swapping rows without flipping the sign, or scaling a row without tracking the factor.",
+        "Using Cramer's rule when the coefficient matrix is singular."
+      ]
+    },
+    "vectors-in-plane-and-space": {
+      "week": "Weeks 4-5",
+      "outcome": "Mahasiswa mampu melakukan operasi-operasi jumlahan, perkalian dengan skalar, perkalian titik vektor pada bidang dan ruang (ruang vektor Euclid $R^{2}$ dan $R^{3}$) baik secara aljabar maupun geometris.",
+      "outcomeEn": "Carry out vector addition, scalar multiplication, and dot products in the plane and in space, algebraically and geometrically.",
+      "prerequisites": [],
+      "textbooks": [
+        {
+          "title": "Anton and Rorres, Elementary Linear Algebra: Applications Version, 11th edition",
+          "detail": "Chapter 4: Euclidean vector spaces"
+        },
+        {
+          "title": "BRP Aljabar Linear (CSGE602012), Semester Genap 2025/2026",
+          "detail": "Sub-CPMK 2.1-2.2"
+        },
+        {
+          "title": "Course materials",
+          "detail": "LK4 Aljabar Vektor pada Bidang dan Ruang dan Ruang Euclid, teaching slides, and quizzes"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Vector algebra",
+          "items": [
+            {
+              "id": "operations",
+              "label": "Add, scale, and draw vectors in $\\mathbb{R}^2$, $\\mathbb{R}^3$, and $\\mathbb{R}^n$",
+              "detail": "The parallelogram law adds geometrically, and componentwise operations extend the same rules to $n$ dimensions."
+            },
+            {
+              "id": "axioms",
+              "label": "Verify the vector space axioms for Euclidean spaces",
+              "detail": "The zero vector, negatives, commutativity, and distributivity all hold componentwise in $\\mathbb{R}^n$."
+            }
+          ]
+        },
+        {
+          "heading": "Dot product geometry",
+          "items": [
+            {
+              "id": "dot",
+              "label": "Compute dot products from $\\mathbb{R}^2$ to $\\mathbb{R}^n$",
+              "detail": "$\\mathbf{u} \\cdot \\mathbf{v} = \\sum u_i v_i$ is positive definite, symmetric, and bilinear."
+            },
+            {
+              "id": "length-distance-angle",
+              "label": "Compute length, distance, and angle",
+              "detail": "$\\|\\mathbf{v}\\| = \\sqrt{\\mathbf{v} \\cdot \\mathbf{v}}$ and $\\cos \\theta = \\frac{\\mathbf{u} \\cdot \\mathbf{v}}{\\|\\mathbf{u}\\|\\|\\mathbf{v}\\|}$."
+            },
+            {
+              "id": "orthogonality",
+              "label": "Test orthogonality and compare $\\mathbb{R}$, $\\mathbb{R}^2$, and $\\mathbb{R}^n$",
+              "detail": "Vectors are orthogonal when their dot product is zero, which separates perpendicular from merely obtuse angles."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Confusing the zero vector with the scalar zero.",
+        "Reading a negative dot product as perpendicular: it means an obtuse angle.",
+        "Assuming a cross product exists in $\\mathbb{R}^n$: it is special to $\\mathbb{R}^3$."
+      ]
+    },
+    "vector-spaces": {
+      "week": "Weeks 5-7, 9",
+      "outcome": "Mahasiswa mampu mengonstruksi basis ruang vektor berdimensi hingga dan menentukan dimensinya.",
+      "outcomeEn": "Construct a basis of a finite-dimensional vector space and determine its dimension.",
+      "prerequisites": ["vectors-in-plane-and-space"],
+      "textbooks": [
+        {
+          "title": "Anton and Rorres, Elementary Linear Algebra: Applications Version, 11th edition",
+          "detail": "Chapter 5: general vector spaces"
+        },
+        {
+          "title": "BRP Aljabar Linear (CSGE602012), Semester Genap 2025/2026",
+          "detail": "Sub-CPMK 2.3-2.7 and 6.2, the FGD topic with 30% of the learning activity"
+        },
+        {
+          "title": "Course materials",
+          "detail": "LK5 Pengertian Ruang Vektor Umum, LK6 Subruang dan Dependensi Linear, and the FGD trigger"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Spaces and subspaces",
+          "items": [
+            {
+              "id": "definition",
+              "label": "Recognize a vector space from its axioms and give examples",
+              "detail": "Closure under addition and scalar multiplication plus the eight axioms, with polynomial spaces and matrix spaces as the standard examples."
+            },
+            {
+              "id": "subspace-test",
+              "label": "Test a subset for being a subspace",
+              "detail": "Check the zero vector first, then closure under addition and scalar multiplication."
+            },
+            {
+              "id": "span",
+              "label": "Construct $\\operatorname{span}(S)$ as a subspace",
+              "detail": "The span is the smallest subspace containing $S$, and it equals the column space of a matrix whose columns are the vectors."
+            }
+          ]
+        },
+        {
+          "heading": "Independence, basis, dimension",
+          "items": [
+            {
+              "id": "dependence",
+              "label": "Decide linear dependence",
+              "detail": "A set is dependent exactly when some nonzero combination is zero, equivalently when the homogeneous system has a free variable."
+            },
+            {
+              "id": "basis",
+              "label": "Find a basis and the dimension",
+              "detail": "A basis is spanning and independent, and all bases of a finite-dimensional space share the same size."
+            },
+            {
+              "id": "plus-minus",
+              "label": "Use the Plus-Minus Theorem to build bases",
+              "detail": "Removing a dependent vector keeps spanning, and adding an independent vector keeps independence."
+            }
+          ]
+        },
+        {
+          "heading": "Fundamental subspaces",
+          "items": [
+            {
+              "id": "row-col-null",
+              "label": "Find the row, column, and null spaces with bases and dimensions",
+              "detail": "Row space basis comes from the nonzero rref rows, column space basis from pivot columns of the original matrix, and null space from the homogeneous solutions."
+            },
+            {
+              "id": "row-ops-effect",
+              "label": "Explain how elementary operations affect each space",
+              "detail": "Row operations preserve the row space and the null space but change the column space."
+            },
+            {
+              "id": "consistency-theorem",
+              "label": "Explain the consistency theorem",
+              "detail": "$A\\mathbf{x} = \\mathbf{b}$ is consistent exactly when $\\mathbf{b}$ is a combination of the columns, equivalently when $\\mathbf{b}$ lies in the column space."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Testing a subset for subspace without checking the zero vector first.",
+        "Assuming row operations preserve the column space: they do not.",
+        "Confusing a spanning set with a basis: the set must also be independent.",
+        "Using rank-nullity without matching the dimensions: rank plus nullity equals the number of columns."
+      ]
+    },
+    "inner-product-spaces": {
+      "week": "Weeks 9-10",
+      "outcome": "Mahasiswa mampu mengonstruksi hasil kali dalam.",
+      "outcomeEn": "Construct inner products, compute lengths, distances, angles, and orthogonal complements, and derive the least squares approximation.",
+      "prerequisites": ["vector-spaces"],
+      "textbooks": [
+        {
+          "title": "Anton and Rorres, Elementary Linear Algebra: Applications Version, 11th edition",
+          "detail": "Chapter 6: inner product spaces"
+        },
+        {
+          "title": "BRP Aljabar Linear (CSGE602012), Semester Genap 2025/2026",
+          "detail": "Sub-CPMK 3.1-3.5 and 6.3"
+        },
+        {
+          "title": "Course materials",
+          "detail": "LK6 Ruang Hasil Kali Dalam, concept map, and quizzes"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Inner products",
+          "items": [
+            {
+              "id": "axioms",
+              "label": "Verify the inner product axioms for a candidate function",
+              "detail": "For $f: V \\times V \\to \\mathbb{R}$, check positivity, symmetry, and linearity in each slot."
+            },
+            {
+              "id": "construct",
+              "label": "Construct examples of inner products",
+              "detail": "The dot product is the model, and weighted forms $\\sum w_i u_i v_i$ or integrals on function spaces also qualify."
+            },
+            {
+              "id": "geometry",
+              "label": "Compute length, distance, angle, and orthogonal projection",
+              "detail": "$\\operatorname{proj}_{\\mathbf{u}} \\mathbf{v} = \\frac{\\mathbf{v} \\cdot \\mathbf{u}}{\\mathbf{u} \\cdot \\mathbf{u}} \\mathbf{u}$."
+            }
+          ]
+        },
+        {
+          "heading": "Orthogonality",
+          "items": [
+            {
+              "id": "sets",
+              "label": "Decide orthogonality and independence of sets",
+              "detail": "An orthogonal set of nonzero vectors is independent, while an orthogonal set may contain the zero vector."
+            },
+            {
+              "id": "complement",
+              "label": "Find the orthogonal complement of a subspace",
+              "detail": "$W^\\perp$ collects the vectors orthogonal to every element of $W$, and $(W^\\perp)^\\perp = W$ in finite dimensions."
+            },
+            {
+              "id": "fundamental-theorem",
+              "label": "Prove row and null spaces are orthogonal complements",
+              "detail": "$A\\mathbf{x} = 0$ is exactly orthogonality of $\\mathbf{x}$ to every row, and the rank-nullity theorem completes the dimension count."
+            }
+          ]
+        },
+        {
+          "heading": "Least squares",
+          "items": [
+            {
+              "id": "derivation",
+              "label": "Derive the normal equations",
+              "detail": "Minimize $\\|A\\mathbf{x} - \\mathbf{b}\\|^2$ by setting the gradient to zero: $A^T A \\mathbf{x} = A^T \\mathbf{b}$."
+            },
+            {
+              "id": "approximation",
+              "label": "Compute the least squares solution of an inconsistent system",
+              "detail": "Solve the normal equations, and note they are always consistent, with a unique solution when the columns are independent."
+            },
+            {
+              "id": "curve-fitting",
+              "label": "Apply least squares to curve fitting",
+              "detail": "Set up the design matrix from the model and data, then solve the normal equations for the coefficients."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Assuming every inner product is the dot product: any form satisfying the axioms qualifies.",
+        "Skipping the positivity check when verifying a candidate inner product.",
+        "Confusing orthogonal with orthonormal sets.",
+        "Fitting more parameters than data points without noticing the coefficients are not unique."
+      ]
+    },
+    "eigenvalues-and-eigenvectors": {
+      "week": "Weeks 11-12",
+      "outcome": "Mahasiswa mampu menentukan nilai eigen, dan ruang eigen yang bersesuaian.",
+      "outcomeEn": "Find eigenvalues and their eigenspaces, decide diagonalizability, and build eigenvector bases.",
+      "prerequisites": ["determinants", "vector-spaces"],
+      "textbooks": [
+        {
+          "title": "Anton and Rorres, Elementary Linear Algebra: Applications Version, 11th edition",
+          "detail": "Chapter 7: eigenvalues and eigenvectors"
+        },
+        {
+          "title": "BRP Aljabar Linear (CSGE602012), Semester Genap 2025/2026",
+          "detail": "Sub-CPMK 4.1-4.4 and 6.4"
+        },
+        {
+          "title": "Course materials",
+          "detail": "LK7 Nilai dan Vektor Eigen, teaching slides, and quizzes"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Computing eigensystems",
+          "items": [
+            {
+              "id": "characteristic",
+              "label": "Solve the characteristic equation",
+              "detail": "$\\det(A - \\lambda I) = 0$ gives the eigenvalues as roots, with multiplicity equal to the algebraic multiplicity."
+            },
+            {
+              "id": "eigenspace",
+              "label": "Find eigenvectors and the eigenspace",
+              "detail": "$E_\\lambda = \\operatorname{null}(A - \\lambda I)$, and eigenvectors must be nonzero."
+            },
+            {
+              "id": "multiplicities",
+              "label": "Compute algebraic and geometric multiplicities",
+              "detail": "The algebraic multiplicity is the root multiplicity of the characteristic polynomial and the geometric one is the eigenspace dimension, always smaller or equal."
+            }
+          ]
+        },
+        {
+          "heading": "Diagonalization",
+          "items": [
+            {
+              "id": "criterion",
+              "label": "Decide diagonalizability from the multiplicities",
+              "detail": "A matrix is diagonalizable exactly when every eigenvalue has geometric multiplicity equal to algebraic multiplicity, equivalently when there are $n$ independent eigenvectors."
+            },
+            {
+              "id": "diagonalize",
+              "label": "Build $P$ and $D$ with $P^{-1}AP = D$",
+              "detail": "Columns of $P$ are eigenvectors and $D$ holds the matching eigenvalues on the diagonal."
+            },
+            {
+              "id": "basis",
+              "label": "Construct a basis of $\\mathbb{R}^n$ from eigenvectors",
+              "detail": "Collect bases of each eigenspace and count the total against $n$."
+            }
+          ]
+        },
+        {
+          "heading": "Eigenvalue consequences",
+          "items": [
+            {
+              "id": "invertibility",
+              "label": "Decide invertibility and determinant from eigenvalues",
+              "detail": "$A$ is invertible exactly when 0 is not an eigenvalue, and $\\det A$ is the product of the eigenvalues."
+            },
+            {
+              "id": "similarity",
+              "label": "Explain similarity invariants",
+              "detail": "Similar matrices share determinant, trace, rank, and characteristic polynomial, and the two main eigen problems are equivalent in the sense of CPMK 4."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Assuming repeated eigenvalues prevent diagonalization: only geometric below algebraic multiplicity does.",
+        "Using the wrong sign when forming $A - \\lambda I$ for the eigenspace.",
+        "Treating the zero vector as an eigenvector.",
+        "Writing $A = PDP^{-1}$ but substituting $D^{-1}$ elsewhere."
+      ]
+    },
+    "linear-transformations": {
+      "week": "Weeks 13-14",
+      "outcome": "Mahasiswa mampu mengidentifikasi transformasi linear umum dan isomorfisma.",
+      "outcomeEn": "Identify linear transformations and isomorphisms, find standard matrices, rank, nullity, and eigenvalues, and interpret them geometrically.",
+      "prerequisites": ["matrix-algebra", "eigenvalues-and-eigenvectors"],
+      "textbooks": [
+        {
+          "title": "Anton and Rorres, Elementary Linear Algebra: Applications Version, 11th edition",
+          "detail": "Chapters 4 and 8: Euclidean vector spaces, and linear transformations"
+        },
+        {
+          "title": "BRP Aljabar Linear (CSGE602012), Semester Genap 2025/2026",
+          "detail": "Sub-CPMK 5.1-5.7 and 6.5"
+        },
+        {
+          "title": "Course materials",
+          "detail": "LK8 Transformasi Linear, teaching slides, and quizzes"
+        }
+      ],
+      "groups": [
+        {
+          "heading": "Definition and matrices",
+          "items": [
+            {
+              "id": "linearity",
+              "label": "Check additivity and homogeneity",
+              "detail": "$T(\\mathbf{u} + \\mathbf{v}) = T(\\mathbf{u}) + T(\\mathbf{v})$ and $T(c\\mathbf{u}) = cT(\\mathbf{u})$, and one failing example suffices to disprove linearity."
+            },
+            {
+              "id": "standard-matrix",
+              "label": "Find the standard matrix of a linear transformation",
+              "detail": "The columns are $T(\\mathbf{e}_j)$ for the standard basis vectors."
+            },
+            {
+              "id": "geometry",
+              "label": "Interpret transformations geometrically",
+              "detail": "Rotation, reflection, projection, shear, and dilation are read from the matrix's action on the unit square."
+            }
+          ]
+        },
+        {
+          "heading": "Range, kernel, rank, nullity",
+          "items": [
+            {
+              "id": "kernel-range",
+              "label": "Compute the kernel and range",
+              "detail": "Kernel equals the null space of the standard matrix and range equals its column space."
+            },
+            {
+              "id": "rank-nullity",
+              "label": "State and use the rank-nullity relation",
+              "detail": "$\\operatorname{rank}(T) + \\operatorname{nullity}(T) = n$, the dimension of the domain."
+            },
+            {
+              "id": "isomorphism",
+              "label": "Recognize isomorphisms",
+              "detail": "A linear map is an isomorphism exactly when its kernel is trivial and its range is the whole codomain, equivalently when the standard matrix is invertible."
+            }
+          ]
+        },
+        {
+          "heading": "Composition and operators",
+          "items": [
+            {
+              "id": "composition",
+              "label": "Compose transformations and multiply the matrices in matching order",
+              "detail": "$(T \\circ S)(\\mathbf{x}) = T(S(\\mathbf{x}))$ has matrix $[T][S]$, applying $S$ first."
+            },
+            {
+              "id": "operator-eigen",
+              "label": "Find eigenvalues and eigenspaces of an operator and interpret them",
+              "detail": "The operator's matrix in a basis gives its eigenvalues, and eigenvectors are the directions the operator fixes or flips."
+            },
+            {
+              "id": "determinant",
+              "label": "Compute the determinant of a transformation",
+              "detail": "The determinant of the standard matrix measures the area or volume scaling factor, with a sign for orientation."
+            }
+          ]
+        }
+      ],
+      "pitfalls": [
+        "Testing linearity with a single scalar: additivity and homogeneity must both hold.",
+        "Reversing composition: $T \\circ S$ applies $S$ first, and its matrix is $[T][S]$.",
+        "Assuming a linear map with full range is injective: rank-nullity couples the two.",
+        "Forgetting that rank-nullity counts the domain dimension, not the codomain."
+      ]
+    }
   }
-}
 }

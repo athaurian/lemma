@@ -511,7 +511,6 @@ hr {
   padding-right: var(--space-5);
 }
 
-
 /* A disclosure menu replaces the pairwise course links, and the summary
    keeps the active-course border. */
 .course-menu {
@@ -1622,7 +1621,6 @@ hr {
   padding-right: var(--space-2);
   border-right: 1px solid var(--hair);
 }
-
 
 .paper-type-cell {
   color: var(--muted);

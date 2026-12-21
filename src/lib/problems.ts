@@ -307,10 +307,16 @@ function markWideMath() {
   return (tree: HastRoot) => {
     const walk = (node: HastNode, inDisplay: boolean) => {
       const className = node.properties?.className;
-      const display = inDisplay || (Array.isArray(className) && className.includes("katex-display"));
+      const display =
+        inDisplay || (Array.isArray(className) && className.includes("katex-display"));
       for (const child of node.children ?? []) {
         const classes = child.properties?.className;
-        if (!display && isInlineMath(child) && texSourceOf(child).length > WIDE_MATH_TEX && Array.isArray(classes)) {
+        if (
+          !display &&
+          isInlineMath(child) &&
+          texSourceOf(child).length > WIDE_MATH_TEX &&
+          Array.isArray(classes)
+        ) {
           classes.push("math-wide");
         }
         walk(child, display);
