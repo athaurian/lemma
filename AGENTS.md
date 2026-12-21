@@ -5,10 +5,10 @@ Repository guidance for coding agents working on Lemma, a static archive browser
 ## Repository map
 
 - `src/content/problems/` contains the corpus of about 3,250 Markdown problem entries.
-- `src/pages/` defines every route, from the course browser to problem permalinks and `/audit`.
+- `src/pages/` defines every route, from the course browser to paper pages and `/audit`. The shared `404.astro` shell serves question URLs.
 - `src/components/` and `src/layouts/` contain the UI shell.
 - `src/scripts/` and `src/styles/` contain the client scripts and the design system.
-- `src/lib/problems.ts` contains the Markdown rendering pipeline and payload types.
+- `src/lib/problem-core.ts` contains the Markdown rendering pipeline and payload types. `pipeline/scripts/build_data.ts` builds the runtime JSON corpus, and `src/lib/site-data.ts` reads its manifest for the UI build.
 - `pipeline/` is the extraction pipeline, and `pipeline/SCHEMA.md` is its contract.
 - `pipeline/taxonomy.json`, `pipeline/lib/problem_schema.mjs`, and `pipeline/scripts/verify_dist.mjs` are tracked build inputs. Everything else in `pipeline/` is working data.
 - `public/diagrams/` contains rendered diagrams referenced from Markdown.

@@ -52,6 +52,8 @@ bun pipeline/scripts/verify_dist.mjs
 bun run preview
 ```
 
+The build has two stages. `bun run build:data` writes the runtime JSON corpus to a content-hashed cache. `bun run build:ui` renders the pages and shell, then links the cached data into `dist/`. `bun run build` runs both stages. A UI-only change can run `bun run build:ui` without repeating the data build.
+
 Python 3, TeX, Poppler, and OCR are only needed to re-extract source material. See `pipeline/SCHEMA.md`.
 
 ### Deployment
