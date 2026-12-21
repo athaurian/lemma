@@ -54,8 +54,11 @@
   --ink: #000000;
   --muted: #333333;
   --hair: #c9c9c9;
-  --measure: 102ch;
-  --measure-question: 108ch;
+  /* Font-independent measures. ch depends on the active font's zero width,
+     and Merriweather's zero is far wider than Latin Modern's, so ch units
+     would resize the layout when the typography toggle switches fonts. */
+  --measure: 70rem;
+  --measure-question: 74rem;
   --sidebar: 18rem;
   --serif: "Merriweather", Georgia, serif;
   --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -423,13 +426,13 @@ hr {
 }
 
 .home-head .page-sub {
-  max-width: 60ch;
+  max-width: 39rem;
   margin: 0 auto;
 }
 
 /* Prose pages: a centered column at a readable measure. */
 .reading {
-  max-width: 52ch;
+  max-width: 36rem;
   margin-inline: auto;
 }
 
@@ -1987,7 +1990,7 @@ hr {
 }
 
 .shortcut-table td:first-child {
-  width: 8ch;
+  width: 5.5rem;
 }
 
 .shortcut-table :is(th, td) + :is(th, td) {
