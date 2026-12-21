@@ -7,6 +7,7 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { SUBSET_PAPERS, SUBSET_PROBLEMS } from "../data/ui-subset";
+import { formatReferenceSourceHtml, formatSourceEntryHtml } from "./citations";
 import type { Course } from "./courses";
 import { normalizeDisplayMath } from "./display-math";
 import { normalizeLetteredLists } from "./lettered-lists";
@@ -507,6 +508,7 @@ export interface ProblemReference {
   kind: string;
   label: string | null;
   id: string | null;
+  // Display HTML: an APA 7th citation for textbook sources, or escaped archive text.
   source: string | null;
   page: number | null;
   excerpt: string | null;
@@ -590,7 +592,9 @@ export async function summaryPayload(problem: Problem): Promise<ProblemSummaryPa
         kind: reference.kind,
         label: reference.label,
         id: reference.id,
-        source: reference.source,
+        source: reference.source
+          ? formatReferenceSourceHtml(reference.source, reference.page)
+          : null,
         page: reference.page,
         excerpt: reference.excerpt,
         excerptHtml: reference.excerpt ? await renderMd(escapeExcerpt(reference.excerpt)) : "",
@@ -624,8 +628,8 @@ export async function summaryPayload(problem: Problem): Promise<ProblemSummaryPa
     hasDiagram: d.has_diagram,
     diagramFallback: d.diagram_fallback,
     rubricTypoSuspected: d.rubric_typo_suspected,
-    sourceFiles: d.source_files,
-    rubricFiles: d.rubric_files,
+    sourceFiles: d.source_files.map(formatSourceEntryHtml),
+    rubricFiles: d.rubric_files.map(formatSourceEntryHtml),
     references,
     alsoAppearedIn: d.also_appeared_in,
     duplicateOf: d.duplicate_of,

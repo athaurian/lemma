@@ -23,6 +23,7 @@ export const SUBSET_PROBLEMS: ReadonlySet<string> = new Set([
   "calc1-notes-varberg-calculus-c0318-q123", // diagram plus audit notes
   "alin-notes-1-1-pengenalan-sistem-persamaan-linear-q05", // alin SVG diagram
   "dm2-notes-matdis2-kenneth-h-rosen-discrete-mathematics-and-its-applications-7th-international-edition-mcgraw-hill-2007-c0522-q54", // multi-line worked solution
+  "dm1-notes-rosen-discrete-math-8e-c0194-q05", // reference panel with APA 7th citation and excerpt
   // Choice formats, so the option design renders in every variant.
   "alin-quiz-04-undated-q23", // short letter-key MCQ, two columns
   "alin-quiz-01-2023-q36", // long math options, statement repeats them

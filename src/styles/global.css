@@ -1097,9 +1097,9 @@ hr {
   gap: var(--space-1);
 }
 
-.source-list code {
+.source-list li {
   overflow-wrap: anywhere;
-  white-space: normal;
+  line-height: var(--leading-normal);
 }
 
 /* ---------- statement and math ---------- */

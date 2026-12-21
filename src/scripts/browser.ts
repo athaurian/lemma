@@ -553,10 +553,10 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
       );
     }
     const sourceList = detail.sourceFiles.length
-      ? `<ul class="source-list">${detail.sourceFiles.map((source) => `<li><code>${escapeHtml(source)}</code></li>`).join("")}</ul>`
+      ? `<ul class="source-list">${detail.sourceFiles.map((source) => `<li>${source}</li>`).join("")}</ul>`
       : "<p>No source files recorded.</p>";
     const rubricList = detail.rubricFiles.length
-      ? `<ul class="source-list">${detail.rubricFiles.map((source) => `<li><code>${escapeHtml(source)}</code></li>`).join("")}</ul>`
+      ? `<ul class="source-list">${detail.rubricFiles.map((source) => `<li>${source}</li>`).join("")}</ul>`
       : "";
     const alsoList = detail.alsoAppearedIn.length
       ? `<p>Also appeared in ${detail.alsoAppearedIn
@@ -787,10 +787,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
       }
     }
     if (reference.source) {
-      const page = reference.page === null ? "" : ` (p. ${reference.page})`;
-      parts.push(
-        `<p class="reference-source"><code>${escapeHtml(reference.source)}${escapeHtml(page)}</code></p>`,
-      );
+      parts.push(`<p class="reference-source">${reference.source}</p>`);
     }
     panel.innerHTML =
       parts.join("") || `<p class="reference-note">No context recorded for this reference.</p>`;
