@@ -13,8 +13,11 @@ const groups = coursesBySemester();
 
 <Base title="Lemma - Math archive">
   <header class="home-head">
-    <h1 class="page-title">Past-paper archive</h1>
-    <p class="page-sub">Typeset problems with verified solutions. Calculus 1 and Discrete Mathematics 1 carry post-midterm material, and the semester 2 courses are covered in full.</p>
+    <h1 class="page-title">
+      <img class="home-mark" src={`${base}/favicon.svg`} alt="" width="48" height="48" />
+      <span>Lemma</span>
+    </h1>
+    <p class="page-sub">Math archive of past papers and course material, typeset and indexed.</p>
   </header>
 
   {groups.map((group) => (

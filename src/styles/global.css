@@ -393,7 +393,7 @@ hr {
 .page-title {
   font-size: var(--text-xl);
   font-weight: 700;
-  margin: 0 0 var(--space-1);
+  margin: 0 0 var(--space-3);
   line-height: var(--leading-tight);
   text-wrap: balance;
 }
@@ -405,7 +405,26 @@ hr {
 }
 
 .home-head {
-  margin: 0 0 var(--space-7);
+  margin: var(--space-2) 0 var(--space-7);
+  text-align: center;
+}
+
+.home-mark {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.home-head .page-title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-4);
+}
+
+.home-head .page-sub {
+  max-width: 60ch;
+  margin: 0 auto;
 }
 
 /* ---------- home ---------- */
