@@ -46,11 +46,25 @@ const stats = audit.stats;
 function problemList(items: AuditProblem[]) {
   return items;
 }
+
+function formatTimestamp(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  const formatted = new Intl.DateTimeFormat("en-US", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "UTC",
+  }).format(date);
+  return `${formatted} UTC`;
+}
 ---
 
 <Base title="Audit - Lemma" wide>
   <h1 class="page-title">Audit</h1>
-  <p class="page-sub">Pipeline diagnostics and items that need a manual check. Generated {audit.generated_at}.</p>
+  <p class="page-sub">Pipeline diagnostics and items that need a manual check. Generated <time datetime={audit.generated_at}>{formatTimestamp(audit.generated_at)}</time>.</p>
 
   <div class="stat-grid">
     <div class="stat"><span>Source files indexed</span><strong>{formatCount(stats.source_files)}</strong></div>
