@@ -40,31 +40,31 @@ jobs:
           key: astro-${{ runner.os }}-${{ hashFiles('bun.lock') }}-${{ hashFiles('astro.config.mjs', 'src/components/**', 'src/layouts/**', 'src/lib/**', 'src/styles/**') }}
           restore-keys: |
             astro-${{ runner.os }}-${{ hashFiles('bun.lock') }}-
-      - name: Payload cache
-        uses: actions/cache@v4
-        with:
-          path: .cache/payloads
-          key: payloads-v1-${{ hashFiles('src/content/problems/**', 'src/lib/citations.ts', 'src/lib/display-math.ts', 'src/lib/lettered-lists.ts', 'src/lib/paper-types.ts', 'src/lib/payload-cache.ts', 'src/lib/plural.ts', 'src/lib/problem-core.ts', 'src/lib/statement-options.ts', 'src/lib/typographic-quotes.ts', 'astro.config.mjs', 'package.json', 'bun.lock') }}
-          restore-keys: |
-            payloads-v1-
       - name: Site data cache
         uses: actions/cache@v4
         with:
           path: .cache/site-data
-          key: site-data-v1-${{ runner.os }}-${{ hashFiles('src/content/problems/**', 'pipeline/lib/problem_schema.mjs', 'pipeline/scripts/build_data.ts', 'pipeline/taxonomy.json', 'src/data/roadmap.json', 'src/data/ui-subset.ts', 'src/lib/citations.ts', 'src/lib/courses.ts', 'src/lib/display-math.ts', 'src/lib/lettered-lists.ts', 'src/lib/paper-types.ts', 'src/lib/payload-cache.ts', 'src/lib/plural.ts', 'src/lib/problem-core.ts', 'src/lib/statement-options.ts', 'src/lib/typographic-quotes.ts', 'package.json', 'bun.lock') }}
+          key: site-data-v2-${{ runner.os }}-${{ hashFiles('src/content/problems/**', 'pipeline/lib/problem_schema.mjs', 'pipeline/scripts/build_data.ts', 'pipeline/taxonomy.json', 'src/data/roadmap.json', 'src/data/ui-subset.ts', 'src/lib/citations.ts', 'src/lib/courses.ts', 'src/lib/display-math.ts', 'src/lib/lettered-lists.ts', 'src/lib/paper-types.ts', 'src/lib/plural.ts', 'src/lib/problem-core.ts', 'src/lib/statement-options.ts', 'src/lib/typographic-quotes.ts', 'package.json', 'bun.lock') }}
           restore-keys: |
-            site-data-v1-
+            site-data-v2-
+      - name: Optimized asset cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/assets
+          key: assets-v1-${{ runner.os }}-${{ hashFiles('public/diagrams/**', 'pipeline/scripts/optimize_assets.py') }}
+          restore-keys: |
+            assets-v1-${{ runner.os }}-
       - name: Font subsetting tooling cache
         id: fontenv
         uses: actions/cache@v4
         with:
           path: ${{ runner.temp }}/fontenv
-          key: fontenv-${{ runner.os }}-fonttools-brotli-v1
+          key: fontenv-${{ runner.os }}-fonttools-brotli-pillow-v1
       - name: Font subsetting tooling
         if: steps.fontenv.outputs.cache-hit != 'true'
         run: |
           python3 -m venv "$RUNNER_TEMP/fontenv"
-          "$RUNNER_TEMP/fontenv/bin/pip" install fonttools brotli
+          "$RUNNER_TEMP/fontenv/bin/pip" install fonttools brotli pillow
       - name: Font tooling on PATH
         run: echo "$RUNNER_TEMP/fontenv/bin" >> "$GITHUB_PATH"
       - name: Node compile cache
