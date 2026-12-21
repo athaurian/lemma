@@ -1,7 +1,7 @@
 import { courseOfId } from "../lib/course";
 import { courseName } from "../lib/courses";
 import { assessmentLabel, PAPER_TYPES, TYPE_ORDER } from "../lib/paper-types";
-import { plural } from "../lib/plural";
+import { formatCount, plural } from "../lib/plural";
 import { fetchJson, prefetchJson, whenIdle } from "../lib/prefetch";
 import type {
   Course,
@@ -208,7 +208,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     const progress = q<HTMLElement>("#question-progress", root);
     if (progress) {
       const position = index >= 0 ? index + 1 : 0;
-      progress.textContent = `Question ${position} of ${state.filtered.length} matched`;
+      progress.textContent = `Question ${formatCount(position)} of ${plural(state.filtered.length, "matched question")}`;
     }
     const previous = q<HTMLButtonElement>('[data-action="prev"]', root);
     const next = q<HTMLButtonElement>('[data-action="next"]', root);
@@ -312,7 +312,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
       const count =
         topic === "all" ? pool.length : pool.filter((entry) => entry.topics.includes(topic)).length;
       const label = button.querySelector<HTMLElement>(".topic-count");
-      if (label) label.textContent = String(count);
+      if (label) label.textContent = formatCount(count);
     }
   }
 
@@ -961,7 +961,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
         feedback.textContent =
           right === keys.length && !wrong && !missed
             ? "Correct."
-            : `Partially correct: ${right} of ${keys.length} correct options selected, ${missed} missed, ${wrong} wrong.`;
+            : `Partially correct: ${formatCount(right)} of ${formatCount(keys.length)} correct options selected, ${formatCount(missed)} missed, ${formatCount(wrong)} wrong.`;
       }
       return;
     }

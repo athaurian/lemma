@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import auditJson from '../data/audit.json';
 import { courseOfId } from '../lib/course';
+import { formatCount } from '../lib/plural';
 import { smartQuotes } from '../lib/typographic-quotes';
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -52,16 +53,16 @@ function problemList(items: AuditProblem[]) {
   <p class="page-sub">Pipeline diagnostics and items that need a manual check. Generated {audit.generated_at}.</p>
 
   <div class="stat-grid">
-    <div class="stat"><span>Source files indexed</span><strong>{stats.source_files}</strong></div>
-    <div class="stat"><span>Units total</span><strong>{stats.units_total}</strong></div>
-    <div class="stat"><span>Units in scope</span><strong>{stats.units_in_scope}</strong></div>
-    <div class="stat"><span>Units done</span><strong>{stats.units_done}</strong></div>
-    <div class="stat"><span>Problems</span><strong>{stats.problems_total}</strong></div>
-    <div class="stat"><span>Rubric-verified</span><strong>{stats.verification['rubric-verified'] ?? 0}</strong></div>
-    <div class="stat"><span>Computed-verified</span><strong>{stats.verification['computed-verified'] ?? 0}</strong></div>
-    <div class="stat"><span>Self-derived</span><strong>{stats.verification['self-derived'] ?? 0}</strong></div>
-    <div class="stat"><span>Vector diagrams</span><strong>{stats.diagrams.svg ?? 0}</strong></div>
-    <div class="stat"><span>Raster fallback diagrams</span><strong>{stats.diagrams.fallback ?? 0}</strong></div>
+    <div class="stat"><span>Source files indexed</span><strong>{formatCount(stats.source_files)}</strong></div>
+    <div class="stat"><span>Units total</span><strong>{formatCount(stats.units_total)}</strong></div>
+    <div class="stat"><span>Units in scope</span><strong>{formatCount(stats.units_in_scope)}</strong></div>
+    <div class="stat"><span>Units done</span><strong>{formatCount(stats.units_done)}</strong></div>
+    <div class="stat"><span>Problems</span><strong>{formatCount(stats.problems_total)}</strong></div>
+    <div class="stat"><span>Rubric-verified</span><strong>{formatCount(stats.verification['rubric-verified'] ?? 0)}</strong></div>
+    <div class="stat"><span>Computed-verified</span><strong>{formatCount(stats.verification['computed-verified'] ?? 0)}</strong></div>
+    <div class="stat"><span>Self-derived</span><strong>{formatCount(stats.verification['self-derived'] ?? 0)}</strong></div>
+    <div class="stat"><span>Vector diagrams</span><strong>{formatCount(stats.diagrams.svg ?? 0)}</strong></div>
+    <div class="stat"><span>Raster fallback diagrams</span><strong>{formatCount(stats.diagrams.fallback ?? 0)}</strong></div>
   </div>
 
   <section class="audit-section">

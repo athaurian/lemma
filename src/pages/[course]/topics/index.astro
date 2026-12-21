@@ -47,7 +47,7 @@ const topics = taxonomy.courses[course].topics.map((topic) => ({
             {plural(topic.count, "question")} <ArrowRight class="icon" aria-hidden="true" />
           </a>
         ) : (
-          <span class="topic-count">{topic.count} question{topic.count === 1 ? '' : 's'}</span>
+          <span class="topic-count">{plural(topic.count, 'question')}</span>
         )}
       </li>
     ))}

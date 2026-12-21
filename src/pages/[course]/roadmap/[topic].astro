@@ -11,7 +11,7 @@ import {
   renderMd,
   type Course,
 } from '../../../lib/problems';
-import { plural } from '../../../lib/plural';
+import { formatCount, plural } from '../../../lib/plural';
 
 type RoadmapItem = { id: string; label: string; detail: string };
 type RoadmapGroup = { heading: string; items: RoadmapItem[] };
@@ -147,12 +147,12 @@ const outcomeHtml = (await renderMd(entry.outcome))
     <div>
       <h2>Archive coverage</h2>
       <p>
-        {plural(inTopic.length, "question")} {inTopic.length === 1 ? "carries" : "carry"} this topic tag ({primaryCount} as primary).
+        {plural(inTopic.length, "question")} {inTopic.length === 1 ? "carries" : "carry"} this topic tag ({formatCount(primaryCount)} as primary).
       </p>
       <ul>
         {difficultySplit.map((row) => (
           <li>
-            Difficulty {row.level} {row.label}: {row.count}
+            Difficulty {row.level} {row.label}: {formatCount(row.count)}
           </li>
         ))}
       </ul>
@@ -164,7 +164,7 @@ const outcomeHtml = (await renderMd(entry.outcome))
         <ul>
           {finalPapers.map((paper) => (
             <li>
-              <a href={`${base}/${course}/papers/${paper.slug}`}>{paper.label}</a> ({paper.count} tagged question{paper.count === 1 ? '' : 's'})
+              <a href={`${base}/${course}/papers/${paper.slug}`}>{paper.label}</a> ({plural(paper.count, 'tagged question')})
             </li>
           ))}
         </ul>
@@ -220,7 +220,7 @@ const outcomeHtml = (await renderMd(entry.outcome))
   </nav>
 
   <p class="roadmap-footnote">
-    {totalItems} checklist items. Progress marks on individual questions stay in the question browser.
+    {plural(totalItems, "checklist item")}. Progress marks on individual questions stay in the question browser.
   </p>
 
   <script>

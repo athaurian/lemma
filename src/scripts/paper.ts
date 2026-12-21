@@ -1,6 +1,7 @@
 // Paper page review controls. Every control renders from the shared state
 // module, so this page and the question page never disagree.
 
+import { formatCount } from "../lib/plural";
 import { onStateChange, paperReview, setPaperReview, statusOf, toggleStatus } from "./state";
 
 const paperRoot = document.querySelector<HTMLElement>("[data-paper-slug]");
@@ -36,11 +37,11 @@ function syncHeader(): void {
   const solved = ids.filter((id) => statusOf(id) === "solved").length;
   const flagged = ids.filter((id) => statusOf(id) === "flagged").length;
   const solvedCount = document.querySelector<HTMLElement>("[data-paper-solved]");
-  if (solvedCount) solvedCount.textContent = String(solved);
+  if (solvedCount) solvedCount.textContent = formatCount(solved);
   const flaggedCount = document.querySelector<HTMLElement>("[data-paper-flagged]");
   if (flaggedCount) {
     flaggedCount.hidden = flagged === 0;
-    flaggedCount.textContent = flagged ? `, ${flagged} flagged` : "";
+    flaggedCount.textContent = flagged ? `, ${formatCount(flagged)} flagged` : "";
   }
   const review = paperSlug ? paperReview(paperSlug) : undefined;
   const reviewed = review?.reviewed === true;

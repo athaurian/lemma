@@ -5,6 +5,7 @@
 // the Progress export and import. A progress line reports how many items on
 // the current page are ticked.
 
+import { formatCount } from "../lib/plural";
 import { isTicked, onStateChange, setTick } from "./state";
 
 const boxes = [...document.querySelectorAll<HTMLInputElement>("[data-roadmap-tick]")];
@@ -20,7 +21,7 @@ function syncProgress(): void {
   progress.textContent =
     boxes.length === 0
       ? ""
-      : `${ticked} of ${boxes.length} checked on this roadmap.`;
+      : `${formatCount(ticked)} of ${formatCount(boxes.length)} checked on this roadmap.`;
 }
 
 for (const box of boxes) {

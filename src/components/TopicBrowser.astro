@@ -10,6 +10,7 @@ import {
   SquarePen,
   X,
 } from '@lucide/astro';
+import { formatCount } from '../lib/plural';
 
 export interface TopicCount {
   slug: string;
@@ -44,12 +45,12 @@ const { topics, total, years } = Astro.props;
     <div class="topic-list" role="group" aria-labelledby="topics-label">
       <button type="button" class="topic-option" data-topic="all" data-topic-title="All topics" data-roadmap="false" aria-pressed="true">
         <span>All topics</span>
-        <span class="topic-count">{total}</span>
+        <span class="topic-count">{formatCount(total)}</span>
       </button>
       {topics.map((topic) => (
         <button type="button" class="topic-option" data-topic={topic.slug} data-topic-title={topic.title} data-roadmap={String(topic.hasRoadmap)} aria-pressed="false">
           <span>{topic.order}. {topic.title}</span>
-          <span class="topic-count">{topic.count}</span>
+          <span class="topic-count">{formatCount(topic.count)}</span>
         </button>
       ))}
     </div>
