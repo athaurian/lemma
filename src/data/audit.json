@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-21T04:05:14.139980+00:00",
+  "generated_at": "2026-12-21T06:25:17.405591+00:00",
   "stats": {
     "source_files": 835,
     "units_total": 575,
     "units_in_scope": 512,
-    "units_done": 336,
-    "problems_total": 19470,
+    "units_done": 342,
+    "problems_total": 19651,
     "verification": {
-      "rubric-verified": 1475,
-      "computed-verified": 12047,
-      "self-derived": 5948
+      "rubric-verified": 1529,
+      "computed-verified": 12087,
+      "self-derived": 6035
     },
     "diagrams": {
       "svg": 363,
@@ -6481,6 +6481,267 @@
     },
     {
       "id": "alin-slides-20-materi-ajar-6-1-rhkd-fungsi-hasil-kali-dalam-jan-2023-1-q15"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q05"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q100"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q101"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q102"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q103"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q104"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q105"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q106"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q107"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q108"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q109"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q110"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q111"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q112"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q113"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q114"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q115"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q116"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q117"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q118"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q119"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q120"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q121"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q122"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q123"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q124"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q125"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q19"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q25"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q27"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q29"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q38"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q61"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q62"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q63"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q64"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q65"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q66"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q67"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q68"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q69"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q70"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q71"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q72"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q73"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q74"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q75"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q76"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q77"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q78"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q79"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q80"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q81"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q82"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q83"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q84"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q85"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q86"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q87"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q88"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q89"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q90"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q91"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q92"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q93"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q94"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q95"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q96"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q97"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q98"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q99"
+    },
+    {
+      "id": "alin-slides-21-materi-ajar-6-2-rhkd-panjang-jarak-sudut-proyeksi-jan-2023-1-q09"
+    },
+    {
+      "id": "alin-slides-21-materi-ajar-6-2-rhkd-panjang-jarak-sudut-proyeksi-jan-2023-1-q10"
+    },
+    {
+      "id": "alin-slides-21-materi-ajar-6-2-rhkd-panjang-jarak-sudut-proyeksi-jan-2023-1-q11"
+    },
+    {
+      "id": "alin-slides-21-materi-ajar-6-2-rhkd-panjang-jarak-sudut-proyeksi-jan-2023-1-q20"
+    },
+    {
+      "id": "alin-slides-22-materi-ajar-6-3-rhkd-matriks-ortogonal-proses-g-s-dekomposisi-jan2023-1-q01"
+    },
+    {
+      "id": "alin-slides-22-materi-ajar-6-3-rhkd-matriks-ortogonal-proses-g-s-dekomposisi-jan2023-1-q09"
+    },
+    {
+      "id": "alin-slides-23-6a-rhkd-panjang-jarak-q02"
+    },
+    {
+      "id": "alin-slides-23-6a-rhkd-panjang-jarak-q03"
+    },
+    {
+      "id": "alin-slides-23-6a-rhkd-panjang-jarak-q04"
+    },
+    {
+      "id": "alin-slides-23-6a-rhkd-panjang-jarak-q05"
+    },
+    {
+      "id": "alin-slides-23-6a-rhkd-panjang-jarak-q06"
+    },
+    {
+      "id": "alin-slides-25-materi-ajar-7-1-nilai-dan-vektor-eigen-jan-2023-2-q02"
+    },
+    {
+      "id": "alin-slides-25-materi-ajar-7-1-nilai-dan-vektor-eigen-jan-2023-2-q03"
+    },
+    {
+      "id": "alin-slides-25-materi-ajar-7-1-nilai-dan-vektor-eigen-jan-2023-2-q09"
+    },
+    {
+      "id": "alin-slides-25-materi-ajar-7-1-nilai-dan-vektor-eigen-jan-2023-2-q11"
+    },
+    {
+      "id": "alin-slides-25-materi-ajar-7-1-nilai-dan-vektor-eigen-jan-2023-2-q14"
     },
     {
       "id": "alin-uas-2020-q03"
@@ -25969,6 +26230,46 @@
       "duplicate_of": "alin-slides-20-materi-ajar-6-1-rhkd-fungsi-hasil-kali-dalam-jan-2023-1-q13"
     },
     {
+      "id": "alin-notes-materi-ajar-6-2-rhkd-panjng-jarak-sudut-proyeksi-q13",
+      "duplicate_of": "alin-slides-21-materi-ajar-6-2-rhkd-panjang-jarak-sudut-proyeksi-jan-2023-1-q11"
+    },
+    {
+      "id": "alin-notes-materi-ajar-6-3-rhkd-matriks-orogonal-proses-g-s-q02",
+      "duplicate_of": "alin-slides-22-materi-ajar-6-3-rhkd-matriks-ortogonal-proses-g-s-dekomposisi-jan2023-1-q02"
+    },
+    {
+      "id": "alin-notes-materi-ajar-6-3-rhkd-matriks-orogonal-proses-g-s-q03",
+      "duplicate_of": "alin-slides-22-materi-ajar-6-3-rhkd-matriks-ortogonal-proses-g-s-dekomposisi-jan2023-1-q03"
+    },
+    {
+      "id": "alin-notes-materi-ajar-6-3-rhkd-matriks-orogonal-proses-g-s-q04",
+      "duplicate_of": "alin-slides-22-materi-ajar-6-3-rhkd-matriks-ortogonal-proses-g-s-dekomposisi-jan2023-1-q04"
+    },
+    {
+      "id": "alin-notes-materi-ajar-6-3-rhkd-matriks-orogonal-proses-g-s-q05",
+      "duplicate_of": "alin-slides-22-materi-ajar-6-3-rhkd-matriks-ortogonal-proses-g-s-dekomposisi-jan2023-1-q05"
+    },
+    {
+      "id": "alin-notes-materi-ajar-6-3-rhkd-matriks-orogonal-proses-g-s-q06",
+      "duplicate_of": "alin-slides-22-materi-ajar-6-3-rhkd-matriks-ortogonal-proses-g-s-dekomposisi-jan2023-1-q06"
+    },
+    {
+      "id": "alin-notes-materi-ajar-6-3-rhkd-matriks-orogonal-proses-g-s-q08",
+      "duplicate_of": "alin-slides-22-materi-ajar-6-3-rhkd-matriks-ortogonal-proses-g-s-dekomposisi-jan2023-1-q08"
+    },
+    {
+      "id": "alin-notes-materi-ajar-6-3-rhkd-matriks-orogonal-proses-g-s-q09",
+      "duplicate_of": "alin-slides-22-materi-ajar-6-3-rhkd-matriks-ortogonal-proses-g-s-dekomposisi-jan2023-1-q09"
+    },
+    {
+      "id": "alin-notes-materi-ajar-7-1-nilai-dan-vektor-eigen-konsep-dasar-q02",
+      "duplicate_of": "alin-slides-25-materi-ajar-7-1-nilai-dan-vektor-eigen-jan-2023-2-q02"
+    },
+    {
+      "id": "alin-notes-materi-ajar-7-1-nilai-dan-vektor-eigen-konsep-dasar-q23",
+      "duplicate_of": "alin-slides-25-materi-ajar-7-1-nilai-dan-vektor-eigen-jan-2023-2-q14"
+    },
+    {
       "id": "alin-npc-lk-04-q14",
       "duplicate_of": "alin-npc-lk-06-q13"
     },
@@ -26053,12 +26354,344 @@
       "duplicate_of": "alin-slides-04-1b-spl-gauss-jordan-feb-2023-q20"
     },
     {
+      "id": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q01",
+      "duplicate_of": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q01"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q02",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q02"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q03",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q03"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q04",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q04"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q05",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q05"
+    },
+    {
+      "id": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q06",
+      "duplicate_of": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q06"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q08",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q08"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q09",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q09"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q10",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q10"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q100",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q40"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q105",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q45"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q107",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q47"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-alin-20-21-1-q49",
+      "duplicate_of": "alin-uas-pilgan-uas-searchable-q49"
+    },
+    {
+      "id": "alin-uas-jawab-pg-uas-1-q49",
+      "duplicate_of": "alin-uas-pilgan-uas-searchable-q49"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q109",
+      "duplicate_of": "alin-uas-pilgan-uas-searchable-q49"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q11",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q11"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q111",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q51"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-searchable-q58",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q58"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-alin-20-21-1-q58",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q58"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q118",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q58"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q12",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q12"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-searchable-q63",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q63"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-alin-20-21-1-q63",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q63"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q123",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q63"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q124",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q64"
+    },
+    {
+      "id": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q13",
+      "duplicate_of": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q13"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q14",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q14"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q17",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q17"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q19",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q19"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q26",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q26"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q28",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q28"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q29",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q29"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q31",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q31"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q32",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q32"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q33",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q33"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q34",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q34"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q39",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q39"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q40",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q40"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q41",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q41"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q43",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q43"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q45",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q45"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q49",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q49"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q50",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q50"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q52",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q52"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q53",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q53"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q54",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q54"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q56",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q56"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q57",
+      "duplicate_of": "alin-uas-bahas-capek-final-term-exam-part-1-mc-tf-08-00-09-30-q57"
+    },
+    {
       "id": "alin-uas-pilgan-uas-searchable-q01",
       "duplicate_of": "alin-uas-jawab-pg-uas-1-q01"
     },
     {
       "id": "alin-uas-pilgan-uas-alin-20-21-1-q01",
       "duplicate_of": "alin-uas-jawab-pg-uas-1-q01"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q61",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q01"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q66",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q06"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q71",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q11"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-searchable-q12",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q12"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-alin-20-21-1-q12",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q12"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q72",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q12"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-alin-20-21-1-q14",
+      "duplicate_of": "alin-uas-pilgan-uas-searchable-q14"
+    },
+    {
+      "id": "alin-uas-jawab-pg-uas-1-q14",
+      "duplicate_of": "alin-uas-pilgan-uas-searchable-q14"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q74",
+      "duplicate_of": "alin-uas-pilgan-uas-searchable-q14"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-searchable-q16",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q16"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-alin-20-21-1-q16",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q16"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q76",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q16"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-searchable-q17",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q17"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-alin-20-21-1-q17",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q17"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q77",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q17"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q80",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q20"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q83",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q23"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q84",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q24"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-searchable-q25",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q25"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-alin-20-21-1-q25",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q25"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q85",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q25"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q86",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q26"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q89",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q29"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-alin-20-21-1-q30",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q30"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q90",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q30"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-searchable-q32",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q32"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-alin-20-21-1-q32",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q32"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q92",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q32"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q93",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q33"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-searchable-q37",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q37"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-alin-20-21-1-q37",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q37"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q97",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q37"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-searchable-q38",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q38"
+    },
+    {
+      "id": "alin-uas-pilgan-uas-alin-20-21-1-q38",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q38"
+    },
+    {
+      "id": "alin-slides-2020-2021-ganjil-kki-reg-pembahasan-pg-q98",
+      "duplicate_of": "alin-uas-jawab-pg-uas-1-q38"
     },
     {
       "id": "alin-uas-pilgan-uas-searchable-q02",
@@ -26081,28 +26714,12 @@
       "duplicate_of": "alin-uas-jawab-pg-uas-1-q09"
     },
     {
-      "id": "alin-uas-pilgan-uas-searchable-q12",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q12"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-alin-20-21-1-q12",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q12"
-    },
-    {
       "id": "alin-uas-pilgan-uas-alin-20-21-1-q13",
       "duplicate_of": "alin-uas-pilgan-uas-searchable-q13"
     },
     {
       "id": "alin-uas-jawab-pg-uas-1-q13",
       "duplicate_of": "alin-uas-pilgan-uas-searchable-q13"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-alin-20-21-1-q14",
-      "duplicate_of": "alin-uas-pilgan-uas-searchable-q14"
-    },
-    {
-      "id": "alin-uas-jawab-pg-uas-1-q14",
-      "duplicate_of": "alin-uas-pilgan-uas-searchable-q14"
     },
     {
       "id": "alin-uas-pilgan-uas-searchable-q15",
@@ -26113,22 +26730,6 @@
       "duplicate_of": "alin-uas-jawab-pg-uas-1-q15"
     },
     {
-      "id": "alin-uas-pilgan-uas-searchable-q16",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q16"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-alin-20-21-1-q16",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q16"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-searchable-q17",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q17"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-alin-20-21-1-q17",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q17"
-    },
-    {
       "id": "alin-uas-pilgan-uas-searchable-q19",
       "duplicate_of": "alin-uas-jawab-pg-uas-1-q19"
     },
@@ -26137,60 +26738,8 @@
       "duplicate_of": "alin-uas-jawab-pg-uas-1-q19"
     },
     {
-      "id": "alin-uas-pilgan-uas-searchable-q25",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q25"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-alin-20-21-1-q25",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q25"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-alin-20-21-1-q30",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q30"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-searchable-q32",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q32"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-alin-20-21-1-q32",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q32"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-searchable-q37",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q37"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-alin-20-21-1-q37",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q37"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-searchable-q38",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q38"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-alin-20-21-1-q38",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q38"
-    },
-    {
       "id": "alin-uas-pilgan-uas-searchable-q41",
       "duplicate_of": "alin-uas-jawab-pg-uas-1-q41"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-alin-20-21-1-q49",
-      "duplicate_of": "alin-uas-pilgan-uas-searchable-q49"
-    },
-    {
-      "id": "alin-uas-jawab-pg-uas-1-q49",
-      "duplicate_of": "alin-uas-pilgan-uas-searchable-q49"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-searchable-q58",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q58"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-alin-20-21-1-q58",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q58"
     },
     {
       "id": "alin-uas-pilgan-uas-searchable-q59",
@@ -26207,14 +26756,6 @@
     {
       "id": "alin-uas-pilgan-uas-alin-20-21-1-q61",
       "duplicate_of": "alin-uas-jawab-pg-uas-1-q61"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-searchable-q63",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q63"
-    },
-    {
-      "id": "alin-uas-pilgan-uas-alin-20-21-1-q63",
-      "duplicate_of": "alin-uas-jawab-pg-uas-1-q63"
     },
     {
       "id": "alin-uas-pilgan-uas-searchable-q65",
