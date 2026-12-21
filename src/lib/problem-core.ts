@@ -490,11 +490,6 @@ export interface CourseIndexEntry {
   diagramFallback: boolean;
 }
 
-export interface CourseSearchEntry {
-  id: string;
-  text: string;
-}
-
 export function buildCourseIndex(problems: Problem[]): CourseIndexEntry[] {
   return problems.map((p) => {
     const d = p.data;
@@ -516,14 +511,15 @@ export function buildCourseIndex(problems: Problem[]): CourseIndexEntry[] {
 }
 
 // Statement text for the browser search, kept out of the course index so the
-// index stays small and the text loads only on the first search.
-export function buildCourseSearch(problems: Problem[]): CourseSearchEntry[] {
-  return problems.map((p) => ({
-    id: p.data.id,
-    text: splitSections(p.body ?? "")
+// index stays small and the text loads only on the first search. Entries
+// follow the course index order, so the repeated problem ids stay out of the
+// payload.
+export function buildCourseSearch(problems: Problem[]): string[] {
+  return problems.map((p) =>
+    splitSections(p.body ?? "")
       .problem.replace(/\s+/g, " ")
       .trim(),
-  }));
+  );
 }
 
 export interface ProblemChoice {

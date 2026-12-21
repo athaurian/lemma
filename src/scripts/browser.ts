@@ -3,12 +3,7 @@ import { courseName } from "../lib/courses";
 import { assessmentLabel, PAPER_TYPES, TYPE_ORDER } from "../lib/paper-types";
 import { formatCount, plural } from "../lib/plural";
 import { fetchJson, prefetchJson, whenIdle } from "../lib/prefetch";
-import type {
-  Course,
-  CourseIndexEntry,
-  CourseSearchEntry,
-  ProblemSummaryPayload,
-} from "../lib/problem-core";
+import type { Course, CourseIndexEntry, ProblemSummaryPayload } from "../lib/problem-core";
 import { icon } from "./icons";
 import {
   ATTENTION_MARKERS,
@@ -120,14 +115,16 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
   // Statement text ships separately from the course index, so it loads on the
   // first search only. The next search retries a failed fetch.
   function loadSearchText(): Promise<void> {
-    searchTextPromise ??= fetchJson<{ problems: CourseSearchEntry[] }>(
+    searchTextPromise ??= fetchJson<{ texts: string[] }>(
       `${BASE}/data/courses/${course}-search.json`,
     )
       .then((data) => {
-        for (const entry of data.problems) {
-          const base = searchHaystacks.get(entry.id) ?? "";
-          searchHaystacks.set(entry.id, `${base} ${entry.text}`.toLowerCase());
-        }
+        data.texts.forEach((text, index) => {
+          const id = state.all[index]?.id;
+          if (!id) return;
+          const base = searchHaystacks.get(id) ?? "";
+          searchHaystacks.set(id, `${base} ${text}`.toLowerCase());
+        });
       })
       .catch(() => {
         searchTextPromise = undefined;
