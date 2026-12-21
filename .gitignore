@@ -4,6 +4,7 @@ dist/
 .astro/
 
 # Local snapshots and pipeline working data
+architecture/
 archive/
 pipeline/*
 !pipeline/taxonomy.json
