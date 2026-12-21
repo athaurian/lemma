@@ -213,7 +213,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     const progress = q<HTMLElement>("#question-progress", root);
     if (progress) {
       const position = index >= 0 ? index + 1 : 0;
-      progress.textContent = `Question ${formatCount(position)} of ${plural(state.filtered.length, "matched question")}`;
+      progress.textContent = `${formatCount(position)} of ${plural(state.filtered.length, "matched question")}`;
     }
     const previous = q<HTMLButtonElement>('[data-action="prev"]', root);
     const next = q<HTMLButtonElement>('[data-action="next"]', root);
