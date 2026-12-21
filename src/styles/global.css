@@ -1147,6 +1147,11 @@ hr {
 
 /* ---------- choices ---------- */
 .choices {
+  /* Spacing knobs for the whole choices component. */
+  --choice-gap: 0.5em;
+  --choice-pad-y: 0.125em;
+  --choice-pad-x: 0.5em;
+  --choice-control: 0.75em;
   list-style: none;
   padding: 0;
   margin: var(--space-4) 0 var(--space-2);
@@ -1164,12 +1169,22 @@ hr {
 .choices button {
   display: grid;
   grid-template-columns: max-content 1fr;
-  column-gap: 0.5em;
+  column-gap: var(--choice-gap);
   align-items: baseline;
   width: 100%;
   text-align: left;
-  padding: 0.125em 0.5em;
+  padding: var(--choice-pad-y) var(--choice-pad-x);
   border: 1px solid var(--hair);
+}
+
+/* Rendered option Markdown arrives in paragraphs whose margins would dwarf
+   the row padding, so the outer edges keep no margin. */
+.choice-text > :first-child {
+  margin-top: 0;
+}
+
+.choice-text > :last-child {
+  margin-bottom: 0;
 }
 
 /* Boolean rows drop the key when it only repeats the text. */
@@ -1211,7 +1226,7 @@ hr {
 .choice-key {
   display: flex;
   align-items: baseline;
-  gap: 0.5em;
+  gap: var(--choice-gap);
   font-weight: 700;
 }
 
@@ -1227,8 +1242,8 @@ hr {
 
 /* Checkbox control for multi-answer rows. */
 .control {
-  width: 0.75em;
-  height: 0.75em;
+  width: var(--choice-control);
+  height: var(--choice-control);
   border: 1px solid var(--ink);
   align-self: center;
   position: relative;
