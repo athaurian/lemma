@@ -19,7 +19,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 const pathname = Astro.url.pathname;
 const withBase = pathname === base || pathname.startsWith(`${base}/`) ? pathname : `${base}${pathname}`;
 const canonical = Astro.site ? new URL(withBase, Astro.site).href : undefined;
-const corpusCount = (await getCollection('problems')).length.toLocaleString('en-US');
+const corpusCount = (await getCollection('problems')).length;
 ---
 
 <!doctype html>
