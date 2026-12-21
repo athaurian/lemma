@@ -3,6 +3,13 @@
 
 # Lemma - Math Archive
 
+[![Calculus 1](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fathaurian.github.io%2Flemma%2Fdata%2Fcounts.json&query=%24.calc1&label=Calculus%201&style=flat-square&color=1f1f1f)](https://athaurian.github.io/lemma/calc1/)
+[![Discrete Mathematics 1](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fathaurian.github.io%2Flemma%2Fdata%2Fcounts.json&query=%24.dm1&label=Discrete%20Mathematics%201&style=flat-square&color=1f1f1f)](https://athaurian.github.io/lemma/dm1/)
+[![Linear Algebra](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fathaurian.github.io%2Flemma%2Fdata%2Fcounts.json&query=%24.alin&label=Linear%20Algebra&style=flat-square&color=1f1f1f)](https://athaurian.github.io/lemma/alin/)
+[![Calculus 2](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fathaurian.github.io%2Flemma%2Fdata%2Fcounts.json&query=%24.calc2&label=Calculus%202&style=flat-square&color=1f1f1f)](https://athaurian.github.io/lemma/calc2/)
+[![Discrete Mathematics 2](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fathaurian.github.io%2Flemma%2Fdata%2Fcounts.json&query=%24.dm2&label=Discrete%20Mathematics%202&style=flat-square&color=1f1f1f)](https://athaurian.github.io/lemma/dm2/)
+[![all courses](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fathaurian.github.io%2Flemma%2Fdata%2Fcounts.json&query=%24.total&label=all%20courses&style=flat-square&color=1f1f1f)](https://athaurian.github.io/lemma/)
+
 </div>
 
 Hi. This is my math archive.
