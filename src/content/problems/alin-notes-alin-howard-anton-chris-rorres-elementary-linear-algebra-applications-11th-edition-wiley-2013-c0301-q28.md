@@ -22,7 +22,7 @@ references:
     label: "Exercise 27"
     source: "npc-guide/semester-2/Alin/(Materi-Jadwal)/ALIN - Howard Anton, Chris Rorres. Elementary Linear Algebra Applications, 11th Edition, Wiley, 2013.pdf"
     page: 302
-    excerpt: 'Prove part (a) of Theorem 4.11.1. [Hint: A line in the plane has an equation of the form $Ax + By + C = 0$, where $A$ and $B$ are not both zero. Use the method of Example 1 to show that the image of this line under multiplication by the invertible matrix $egin{bmatrix} a & b \ c & d end{bmatrix}$ has the equation $A^{prime}x + B^{prime}y + C = 0$, where $A^{prime} = (dA - cB)/(ad - bc)$ and $B^{prime} = (-bA + aB)/(ad - bc)$. Then show that $A^{prime}$ and $B^{prime}$ are not both zero to conclude that the image is a line.]'
+    excerpt: 'Prove part (a) of Theorem 4.11.1. [Hint: A line in the plane has an equation of the form $Ax + By + C = 0$, where $A$ and $B$ are not both zero. Use the method of Example 1 to show that the image of this line under multiplication by the invertible matrix $\begin{bmatrix} a & b \\ c & d \end{bmatrix}$ has the equation $A^{prime}x + B^{prime}y + C = 0$, where $A^{prime} = (dA - cB)/(ad - bc)$ and $B^{prime} = (-bA + aB)/(ad - bc)$. Then show that $A^{prime}$ and $B^{prime}$ are not both zero to conclude that the image is a line.]'
 has_diagram: false
 ---
 
