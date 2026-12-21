@@ -1,10 +1,11 @@
 ---
 // Old paper URL. Static stub that points to the canonical
 // /{course}/papers/{slug}/ page.
-import { getProblems, groupPapers } from '../../lib/problems';
+import { getSiteData, type SitePaper } from '../../lib/site-data';
 
-export async function getStaticPaths() {
-  const papers = groupPapers(await getProblems());
+export function getStaticPaths() {
+  const papers: SitePaper[] = [];
+  for (const course of Object.values(getSiteData().courses)) papers.push(...course.papers);
   return papers.map((paper) => ({
     params: { slug: paper.slug },
     props: { course: paper.course },

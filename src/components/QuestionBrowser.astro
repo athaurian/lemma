@@ -1,7 +1,7 @@
 ---
 import { ChevronLeft, ChevronRight } from '@lucide/astro';
 import TopicBrowser from './TopicBrowser.astro';
-import type { Course } from '../lib/problems';
+import type { Course } from '../lib/problem-core';
 
 interface TopicCount {
   slug: string;
@@ -19,8 +19,9 @@ interface Props {
   initialId?: string;
   initialTopic?: string;
   urlMode?: 'query' | 'path';
+  includeScript?: boolean;
 }
-const { course, topics, total, years, initialId, initialTopic, urlMode = 'query' } = Astro.props;
+const { course, topics, total, years, initialId, initialTopic, urlMode = 'query', includeScript = true } = Astro.props;
 ---
 
 <div
@@ -79,6 +80,8 @@ const { course, topics, total, years, initialId, initialTopic, urlMode = 'query'
   <p class="notice">The question browser needs JavaScript. The paper and topic indexes remain available without it.</p>
 </noscript>
 
-<script>
-  import '../scripts/browser';
-</script>
+{includeScript && (
+  <script>
+    import '../scripts/browser';
+  </script>
+)}

@@ -1,0 +1,86 @@
+---
+import Base from '../layouts/Base.astro';
+import CourseViewTabs from '../components/CourseViewTabs.astro';
+import QuestionBrowser from '../components/QuestionBrowser.astro';
+import { COURSE_IDS, COURSE_NAMES } from '../lib/courses';
+import { getSiteData } from '../lib/site-data';
+
+const site = getSiteData();
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<Base title="Lemma - Math archive" wide>
+  <div id="question-shell"></div>
+  <template id="missing-template">
+    <div class="empty-state">
+      <p>This page does not exist. <a href={`${base}/`}>Return to the archive.</a></p>
+    </div>
+  </template>
+
+  {COURSE_IDS.map((course) => (
+    <template data-question-shell={course}>
+      <QuestionBrowser
+        course={course}
+        topics={site.courses[course].topics}
+        total={site.courses[course].total}
+        years={site.courses[course].years}
+        urlMode="path"
+        includeScript={false}
+      />
+    </template>
+  ))}
+
+  <div slot="tabs">
+    {COURSE_IDS.map((course) => (
+      <template data-course-tabs={course}>
+        <CourseViewTabs course={course} active="questions" />
+      </template>
+    ))}
+  </div>
+
+  <script>
+    import '../scripts/browser';
+  </script>
+
+  <script is:inline define:vars={{ base, courses: COURSE_IDS, names: COURSE_NAMES }}>
+    (function () {
+      var path = window.location.pathname;
+      var stripped = base && path.indexOf(base + "/") === 0 ? path.slice(base.length) : path;
+      var old = stripped.match(/^\/problem\/([^/]+)\/?$/);
+      if (old) {
+        var oldId = decodeURIComponent(old[1]);
+        var oldCourse = courses.find(function (course) {
+          return oldId.indexOf(course + "-") === 0;
+        });
+        if (oldCourse) {
+          window.location.replace(base + "/" + oldCourse + "/questions/" + oldId);
+          return;
+        }
+      }
+      var match = stripped.match(/^\/(calc1|dm1|alin|calc2|dm2)\/questions\/([^/]+)\/?$/);
+      if (!match) {
+        var missing = document.getElementById("question-shell");
+        var template = document.getElementById("missing-template");
+        if (missing && template) missing.append(template.content.cloneNode(true));
+        return;
+      }
+      var course = match[1];
+      var id = decodeURIComponent(match[2]);
+      var shell = document.getElementById("question-shell");
+      var shellTemplate = document.querySelector(
+        'template[data-question-shell="' + course + '"]',
+      );
+      var tabs = document.getElementById("route-tabs");
+      var tabsTemplate = document.querySelector('template[data-course-tabs="' + course + '"]');
+      if (!shell || !shellTemplate) return;
+      shell.append(shellTemplate.content.cloneNode(true));
+      var root = shell.querySelector("#question-browser");
+      if (root) root.dataset.initialId = id;
+      if (tabs && tabsTemplate) tabs.append(tabsTemplate.content.cloneNode(true));
+      document.body.dataset.course = course;
+      document.title = "Question - " + (names[course] || course);
+      var canonical = document.querySelector('link[rel="canonical"]');
+      if (canonical) canonical.href = window.location.origin + base + stripped;
+    })();
+  </script>
+</Base>

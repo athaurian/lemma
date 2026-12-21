@@ -1,9 +1,7 @@
 // Stages the curated UI corpus for subset builds.
 //
-// The content layer always reads its whole glob base, so a post-filter in
-// getProblems() still syncs and bundles every problem. A subset build instead
-// points the loader at this staged copy, which contains only the allowlisted
-// papers and problems.
+// The data build reads only this staged copy, so a subset build parses and
+// renders just the allowlisted papers and problems.
 import { cpSync, mkdirSync, readdirSync, readFileSync, rmSync } from "node:fs";
 import { join } from "node:path";
 import { SUBSET_PAPERS, SUBSET_PROBLEMS } from "../../src/data/ui-subset";

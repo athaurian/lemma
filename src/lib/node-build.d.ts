@@ -14,3 +14,7 @@ declare module "node:fs" {
   export function renameSync(from: string, to: string): void;
   export function writeFileSync(path: string, data: string): void;
 }
+
+declare module "node:path" {
+  export function join(...parts: string[]): string;
+}

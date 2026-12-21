@@ -10,6 +10,7 @@ the source font bytes, so an unchanged text corpus skips the subsetting.
 """
 import glob
 import hashlib
+import json
 import os
 import shutil
 import subprocess
@@ -17,12 +18,20 @@ import sys
 
 DIST = os.path.join(os.getcwd(), "dist")
 CACHE = os.path.join(os.getcwd(), ".cache", "fonts")
-TEXT_GLOBS = ("**/*.html", "data/**/*.json", "_astro/*.js", "_astro/*.css")
+WEB_GLOBS = ("**/*.html", "_astro/*.js", "_astro/*.css")
+FULL_GLOBS = ("**/*.html", "data/**/*.json", "_astro/*.js", "_astro/*.css")
 
 
 def used_codepoints():
     codes = set(range(32, 127)) | {0xA0}
-    for pattern in TEXT_GLOBS:
+    root = ".cache/site-data-subset" if os.environ.get("LEMMA_SUBSET") == "1" else ".cache/site-data"
+    cached = os.path.join(os.getcwd(), root, "codepoints.json")
+    patterns = FULL_GLOBS
+    if os.path.exists(cached):
+        with open(cached, encoding="utf-8") as handle:
+            codes.update(int(code) for code in json.load(handle))
+        patterns = WEB_GLOBS
+    for pattern in patterns:
         for path in glob.glob(os.path.join(DIST, pattern), recursive=True):
             with open(path, encoding="utf-8", errors="ignore") as handle:
                 codes.update(ord(char) for char in handle.read())

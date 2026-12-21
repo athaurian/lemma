@@ -1,29 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
 import QuestionBrowser from '../../components/QuestionBrowser.astro';
-import taxonomy from '../../../pipeline/taxonomy.json';
-import roadmapData from '../../data/roadmap.json';
 import { COURSE_IDS } from '../../lib/courses';
-import { COURSE_NAMES, distinctYears, getProblems, type Course } from '../../lib/problems';
+import { COURSE_NAMES, type Course } from '../../lib/problem-core';
+import { getSiteData } from '../../lib/site-data';
 
 export function getStaticPaths() {
   return COURSE_IDS.map((course) => ({ params: { course } }));
 }
 
 const course = Astro.params.course as Course;
-const problems = await getProblems(course);
-const roadmapSlugs = new Set(Object.keys((roadmapData as Record<string, Record<string, unknown>>)[course] ?? {}));
-const years = distinctYears(problems);
-const topics = taxonomy.courses[course].topics.map((topic) => ({
-  slug: topic.slug,
-  title: topic.title,
-  order: topic.order,
-  count: problems.filter((problem) => problem.data.topics.includes(topic.slug)).length,
-  hasRoadmap: roadmapSlugs.has(topic.slug),
-}));
+const { topics, total, years } = getSiteData().courses[course];
 ---
 
 <Base title={`${COURSE_NAMES[course]} - Questions`} {course} view="questions" wide>
   <h1 class="sr-only">{COURSE_NAMES[course]} question browser</h1>
-  <QuestionBrowser {course} {topics} total={problems.length} {years} />
+  <QuestionBrowser {course} {topics} {total} {years} />
 </Base>

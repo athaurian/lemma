@@ -2,11 +2,13 @@
 import Base from '../../../layouts/Base.astro';
 import PaperTypeBadge from '../../../components/PaperTypeBadge.astro';
 import QuestionSummary from '../../../components/QuestionSummary.astro';
-import { COURSE_NAMES, displayTitle, getProblems, groupPapers, type Paper } from '../../../lib/problems';
+import { COURSE_NAMES, displayTitle, type Course } from '../../../lib/problem-core';
+import { getSiteData, type SitePaper } from '../../../lib/site-data';
 import { formatCount, plural } from '../../../lib/plural';
 
-export async function getStaticPaths() {
-  const papers = groupPapers(await getProblems());
+export function getStaticPaths() {
+  const papers: SitePaper[] = [];
+  for (const course of Object.values(getSiteData().courses)) papers.push(...course.papers);
   return papers.map((paper) => ({
     params: { course: paper.course, slug: paper.slug },
     props: { paper },
@@ -14,18 +16,19 @@ export async function getStaticPaths() {
 }
 
 interface Props {
-  paper: Paper;
+  paper: SitePaper;
 }
 const { paper } = Astro.props;
+const course = paper.course as Course;
 const year = paper.academicYear === 'Unknown' ? 'Year unknown' : paper.academicYear;
 ---
 
-<Base title={`${displayTitle(paper.title)} - Lemma`} course={paper.course} view="papers">
+<Base title={`${displayTitle(paper.title)} - Lemma`} course={course} view="papers">
   <header class="paper-head">
     <h1>{displayTitle(paper.title)}</h1>
     <div class="paper-meta">
       <PaperTypeBadge type={paper.type} />
-      <span>{COURSE_NAMES[paper.course]}, {year}{paper.term !== 'Unknown' ? `, ${paper.term}` : ''}{paper.points !== null ? `, ${plural(paper.points, 'point')}` : ''}, {plural(paper.problems.length, 'question')}</span>
+      <span>{COURSE_NAMES[course]}, {year}{paper.term !== 'Unknown' ? `, ${paper.term}` : ''}{paper.points !== null ? `, ${plural(paper.points, 'point')}` : ''}, {plural(paper.problems.length, 'question')}</span>
     </div>
     <div class="paper-review-bar" data-paper-slug={paper.slug} data-paper-count={paper.problems.length}>
       <p class="paper-progress" aria-live="polite"><span data-paper-solved>0</span> / {formatCount(paper.problems.length)} solved<span data-paper-flagged hidden></span></p>
@@ -45,7 +48,7 @@ const year = paper.academicYear === 'Unknown' ? 'Year unknown' : paper.academicY
       </tr>
     </thead>
     <tbody>
-      {paper.problems.map((problem) => <QuestionSummary {problem} />)}
+      {paper.problems.map((problem) => <QuestionSummary problem={problem} />)}
     </tbody>
   </table>
 

@@ -4,9 +4,9 @@
 // Usage: node pipeline/scripts/verify_dist.mjs
 //
 // Checks:
-//   1. Every problem in src/content/problems is built and reachable, both as
-//      its canonical /{course}/questions/{id}/ page and as a stub at the old
-//      /problem/{id}/ URL that points there. Paper stubs are checked the same way.
+//   1. Every problem in src/content/problems has its runtime summary and
+//      solution JSON. A shared 404 shell serves the question routes, and paper
+//      stubs still point at their canonical pages.
 //   2. Zero broken /diagrams/ links.
 //   3. Zero unrendered KaTeX error spans (.katex-error).
 //   4. All fonts and KaTeX assets are bundled locally (no CDN references).
@@ -51,7 +51,21 @@ const jsonFiles = distFiles.filter((f) => extname(f) === ".json");
 const html = new Map(htmlFiles.map((f) => [f, readFileSync(f, "utf8")]));
 const textFiles = [...html.entries(), ...jsonFiles.map((f) => [f, readFileSync(f, "utf8")])];
 
-// 1. every problem reachable as a canonical page, a stub, and an on-demand payload
+// 1. every problem has its on-demand payload, and the shared shell is present
+const shellFile = join(DIST, "404.html");
+if (!existsSync(shellFile)) {
+  errors.push("shared question shell not built: 404.html");
+} else {
+  const shell = readFileSync(shellFile, "utf8");
+  if (!shell.includes('id="question-browser"'))
+    errors.push("shared question shell has no question browser");
+  for (const course of ["calc1", "dm1", "alin", "calc2", "dm2"]) {
+    if (!shell.includes(`data-question-shell="${course}"`))
+      errors.push(`shared question shell missing course ${course}`);
+  }
+}
+if (!existsSync(join(DIST, "data", "counts.json"))) errors.push("counts payload not built");
+
 function canonicalPath(html) {
   const match = html.match(/<link rel="canonical" href="([^"]+)"/);
   if (!match) return null;
@@ -73,7 +87,6 @@ function checkStub(stubPath, label) {
 const problemFiles = readdirSync(CONTENT).filter((n) => n.endsWith(".md"));
 for (const md of problemFiles) {
   const id = md.replace(/\.md$/, "");
-  checkStub(join(DIST, "problem", id, "index.html"), `problem ${id}`);
   const payload = join(DIST, "data", "problems", `${id}.json`);
   if (!existsSync(payload)) errors.push(`problem payload not built: ${id}`);
   const solution = join(DIST, "data", "problems", "solution", `${id}.json`);

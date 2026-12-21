@@ -8,7 +8,7 @@ import type {
   CourseIndexEntry,
   CourseSearchEntry,
   ProblemSummaryPayload,
-} from "../lib/problems";
+} from "../lib/problem-core";
 import { icon } from "./icons";
 import {
   ATTENTION_MARKERS,

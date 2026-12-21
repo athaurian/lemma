@@ -5,7 +5,7 @@
 
 import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from "node:fs";
-import type { Problem } from "./problems";
+import type { Problem } from "./problem-core";
 
 declare const process: { env: Record<string, string | undefined> };
 

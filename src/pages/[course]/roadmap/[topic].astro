@@ -6,11 +6,10 @@ import {
   COURSE_NAMES,
   difficultyLabel,
   displayTitle,
-  getProblems,
-  groupPapers,
   renderMd,
   type Course,
-} from '../../../lib/problems';
+} from '../../../lib/problem-core';
+import { getSiteData } from '../../../lib/site-data';
 import { formatCount, plural } from '../../../lib/plural';
 
 type RoadmapItem = { id: string; label: string; detail: string };
@@ -59,19 +58,24 @@ const prevSlug = position > 0 ? orderedSlugs[position - 1] : undefined;
 const nextSlug = position >= 0 && position < orderedSlugs.length - 1 ? orderedSlugs[position + 1] : undefined;
 const titleOf = (s: string) => topicMeta.find((t) => t.slug === s)?.title ?? s;
 
-const problems = await getProblems(course);
-const inTopic = problems.filter((p) => p.data.topics.includes(slug));
-const primaryCount = inTopic.filter((p) => p.data.topics[0] === slug).length;
+const courseData = getSiteData().courses[course];
+const problems = courseData.problems;
+const inTopic = problems.filter((problem) => problem.topics.includes(slug));
+const inTopicIds = new Set(inTopic.map((problem) => problem.id));
+const primaryCount = inTopic.filter((problem) => problem.topics[0] === slug).length;
 const difficultySplit = [1, 2, 3].map((d) => ({
   level: d,
   label: difficultyLabel(d),
-  count: inTopic.filter((p) => p.data.difficulty === d).length,
+  count: inTopic.filter((problem) => problem.difficulty === d).length,
 }));
-const finalPapers = groupPapers(inTopic.filter((p) => p.data.assessment_type === 'uas')).map((paper) => ({
-  slug: paper.slug,
-  label: displayTitle(paper.title),
-  count: paper.problems.length,
-}));
+const finalPapers = courseData.papers
+  .filter((paper) => paper.type === 'uas')
+  .map((paper) => ({
+    slug: paper.slug,
+    label: displayTitle(paper.title),
+    count: paper.problems.filter((problem) => inTopicIds.has(problem.id)).length,
+  }))
+  .filter((paper) => paper.count > 0);
 
 const totalItems = entry.groups.reduce((sum, group) => sum + group.items.length, 0);
 

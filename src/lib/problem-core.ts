@@ -1,4 +1,3 @@
-import { type CollectionEntry, getCollection } from "astro:content";
 import rehypeKatex from "rehype-katex";
 import rehypeStringify from "rehype-stringify";
 import remarkGfm from "remark-gfm";
@@ -6,7 +5,6 @@ import remarkMath from "remark-math";
 import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
-import { SUBSET_PAPERS, SUBSET_PROBLEMS } from "../data/ui-subset";
 import { formatReferenceSourceHtml, formatSourceEntryHtml } from "./citations";
 import type { Course } from "./courses";
 import { normalizeDisplayMath } from "./display-math";
@@ -16,13 +14,63 @@ import { stripRepeatedChoices } from "./statement-options";
 import { normalizeQuotes, smartQuotes } from "./typographic-quotes";
 
 export type { Course } from "./courses";
+
+declare const process: { env: Record<string, string | undefined> };
+
 export { COURSE_NAMES, courseName } from "./courses";
 export { assessmentLabel, TYPE_ORDER } from "./paper-types";
 
-// No @types/node in this project. Only the build-time base override is read.
-declare const process: { env: Record<string, string | undefined> };
+export interface ProblemChoiceSource {
+  key: string;
+  text: string;
+}
 
-export type Problem = CollectionEntry<"problems">;
+export interface ProblemReferenceSource {
+  kind: string;
+  label: string | null;
+  id: string | null;
+  source: string | null;
+  page: number | null;
+  excerpt: string | null;
+}
+
+export interface ProblemData {
+  id: string;
+  course: Course;
+  academic_year: string;
+  term: string;
+  assessment_type: string;
+  assessment_title: string;
+  paper_slug: string;
+  question_number: number;
+  question_label: string;
+  points: number | null;
+  language: string;
+  topics: string[];
+  proposed_topics: string[];
+  difficulty: number;
+  question_format: string;
+  choices: ProblemChoiceSource[];
+  correct_choice: string | string[] | null;
+  verification: string;
+  verification_script: string | null;
+  rubric_typo_suspected: boolean;
+  source_files: string[];
+  rubric_files: string[];
+  references: ProblemReferenceSource[];
+  also_appeared_in: string[];
+  duplicate_of: string | null;
+  has_diagram: boolean;
+  diagram_fallback: boolean;
+  has_illegible: boolean;
+  audit_notes: string[];
+}
+
+export interface Problem {
+  id: string;
+  body?: string;
+  data: ProblemData;
+}
 
 export function difficultyLabel(d: number): string {
   return d === 1 ? "Routine" : d === 2 ? "Standard" : "Challenging";
@@ -49,32 +97,6 @@ export function verificationLabel(v: string): string {
 
 export function languageLabel(v: string): string {
   return v === "id" ? "Indonesian" : v === "en" ? "English" : "Mixed";
-}
-
-const problemCache = new Map<string, Problem[]>();
-
-// `LEMMA_SUBSET=1` restricts the build to the curated UI corpus in
-// `src/data/ui-subset.ts`. The astro config writes a marker into `dist` so a
-// subset build can never pass as the real site.
-const SUBSET_MODE = typeof process !== "undefined" && process.env.LEMMA_SUBSET === "1";
-
-export async function getProblems(course?: Course): Promise<Problem[]> {
-  const key = course ?? "all";
-  const cached = problemCache.get(key);
-  if (cached) return cached;
-  const all = await getCollection("problems");
-  const scoped = SUBSET_MODE
-    ? all.filter((p) => SUBSET_PAPERS.has(p.data.paper_slug) || SUBSET_PROBLEMS.has(p.id))
-    : all;
-  const filtered = course ? scoped.filter((p) => p.data.course === course) : scoped;
-  filtered.sort(
-    (a, b) =>
-      a.data.paper_slug.localeCompare(b.data.paper_slug) ||
-      a.data.question_number - b.data.question_number ||
-      a.data.id.localeCompare(b.data.id),
-  );
-  problemCache.set(key, filtered);
-  return filtered;
 }
 
 export interface Paper {

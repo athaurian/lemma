@@ -44,9 +44,16 @@ jobs:
         uses: actions/cache@v4
         with:
           path: .cache/payloads
-          key: payloads-v1-${{ hashFiles('src/content/problems/**', 'src/lib/**', 'astro.config.mjs', 'package.json', 'bun.lock') }}
+          key: payloads-v1-${{ hashFiles('src/content/problems/**', 'src/lib/citations.ts', 'src/lib/display-math.ts', 'src/lib/lettered-lists.ts', 'src/lib/paper-types.ts', 'src/lib/payload-cache.ts', 'src/lib/plural.ts', 'src/lib/problem-core.ts', 'src/lib/statement-options.ts', 'src/lib/typographic-quotes.ts', 'astro.config.mjs', 'package.json', 'bun.lock') }}
           restore-keys: |
             payloads-v1-
+      - name: Site data cache
+        uses: actions/cache@v4
+        with:
+          path: .cache/site-data
+          key: site-data-v1-${{ runner.os }}-${{ hashFiles('src/content/problems/**', 'pipeline/lib/problem_schema.mjs', 'pipeline/scripts/build_data.ts', 'pipeline/taxonomy.json', 'src/data/roadmap.json', 'src/data/ui-subset.ts', 'src/lib/citations.ts', 'src/lib/courses.ts', 'src/lib/display-math.ts', 'src/lib/lettered-lists.ts', 'src/lib/paper-types.ts', 'src/lib/payload-cache.ts', 'src/lib/plural.ts', 'src/lib/problem-core.ts', 'src/lib/statement-options.ts', 'src/lib/typographic-quotes.ts', 'package.json', 'bun.lock') }}
+          restore-keys: |
+            site-data-v1-
       - name: Font subsetting tooling cache
         id: fontenv
         uses: actions/cache@v4
@@ -68,10 +75,15 @@ jobs:
           key: node-compile-${{ runner.os }}-${{ hashFiles('bun.lock') }}
           restore-keys: |
             node-compile-${{ runner.os }}-
-      - name: Build with the project-page base path
-        # --bun is about 3x faster but OOMs on the full corpus (Bun ignores
-        # heap flags), so CI uses the Node runtime with an explicit heap.
-        run: bun run build
+      - name: Build corpus data
+        run: bun run build:data
+        env:
+          NODE_OPTIONS: --max-old-space-size=8192 --max-semi-space-size=64
+          UV_THREADPOOL_SIZE: 16
+          NODE_COMPILE_CACHE: .cache/node-compile
+          ASTRO_BASE: /lemma
+      - name: Build UI shell
+        run: bun run build:ui
         env:
           NODE_OPTIONS: --max-old-space-size=8192 --max-semi-space-size=64
           UV_THREADPOOL_SIZE: 16

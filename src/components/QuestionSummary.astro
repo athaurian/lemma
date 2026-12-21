@@ -1,23 +1,23 @@
 ---
 import { CircleCheck, Flag } from '@lucide/astro';
-import { assessmentLabel, difficultyLabel, type Problem } from '../lib/problems';
+import { assessmentLabel, difficultyLabel } from '../lib/problem-core';
+import type { SitePaperProblem } from '../lib/site-data';
 
 interface Props {
-  problem: Problem;
+  problem: SitePaperProblem;
 }
 const { problem } = Astro.props;
-const d = problem.data;
 const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-const year = d.academic_year === 'Unknown' ? 'Year unknown' : d.academic_year;
+const year = problem.year === 'Unknown' ? 'Year unknown' : problem.year;
 ---
 
-<tr class="question-summary" data-id={d.id}>
-  <td class="summary-title"><a href={`${base}/${d.course}/questions/${d.id}`}>Question {d.question_label}</a></td>
-  <td class="summary-meta">{assessmentLabel(d.assessment_type)}</td>
+<tr class="question-summary" data-id={problem.id}>
+  <td class="summary-title"><a href={`${base}/${problem.course}/questions/${problem.id}`}>Question {problem.label}</a></td>
+  <td class="summary-meta">{assessmentLabel(problem.type)}</td>
   <td class="summary-meta">{year}</td>
-  <td class="summary-difficulty">{difficultyLabel(d.difficulty)}</td>
+  <td class="summary-difficulty">{difficultyLabel(problem.difficulty)}</td>
   <td class="summary-marks">
-    <button type="button" class="icon-button" data-paper-mark="solved" data-id={d.id} aria-pressed="false" aria-label="Mark question solved" title="Mark question solved"><CircleCheck class="icon" /></button>
-    <button type="button" class="icon-button" data-paper-mark="flagged" data-id={d.id} aria-pressed="false" aria-label="Flag question" title="Flag question"><Flag class="icon" /></button>
+    <button type="button" class="icon-button" data-paper-mark="solved" data-id={problem.id} aria-pressed="false" aria-label="Mark question solved" title="Mark question solved"><CircleCheck class="icon" /></button>
+    <button type="button" class="icon-button" data-paper-mark="flagged" data-id={problem.id} aria-pressed="false" aria-label="Flag question" title="Flag question"><Flag class="icon" /></button>
   </td>
 </tr>
