@@ -458,6 +458,10 @@ export interface CourseIndexEntry {
   year: string;
   rubricTypoSuspected: boolean;
   diagramFallback: boolean;
+}
+
+export interface CourseSearchEntry {
+  id: string;
   text: string;
 }
 
@@ -477,12 +481,19 @@ export function buildCourseIndex(problems: Problem[]): CourseIndexEntry[] {
       year: d.academic_year,
       rubricTypoSuspected: d.rubric_typo_suspected,
       diagramFallback: d.diagram_fallback,
-      // Statement source, whitespace collapsed, searched with the metadata fields.
-      text: splitSections(p.body ?? "")
-        .problem.replace(/\s+/g, " ")
-        .trim(),
     };
   });
+}
+
+// Statement text for the browser search, kept out of the course index so the
+// index stays small and the text loads only on the first search.
+export function buildCourseSearch(problems: Problem[]): CourseSearchEntry[] {
+  return problems.map((p) => ({
+    id: p.data.id,
+    text: splitSections(p.body ?? "")
+      .problem.replace(/\s+/g, " ")
+      .trim(),
+  }));
 }
 
 export interface ProblemChoice {

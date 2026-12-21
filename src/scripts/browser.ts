@@ -2,7 +2,12 @@ import { courseOfId } from "../lib/course";
 import { courseName } from "../lib/courses";
 import { assessmentLabel, PAPER_TYPES, TYPE_ORDER } from "../lib/paper-types";
 import { fetchJson, prefetchJson, whenIdle } from "../lib/prefetch";
-import type { Course, CourseIndexEntry, ProblemSummaryPayload } from "../lib/problems";
+import type {
+  Course,
+  CourseIndexEntry,
+  CourseSearchEntry,
+  ProblemSummaryPayload,
+} from "../lib/problems";
 import { icon } from "./icons";
 import {
   ATTENTION_MARKERS,
@@ -101,9 +106,28 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
 
   let loadToken = 0;
   let searchTimer: number | undefined;
+  let searchTextPromise: Promise<void> | undefined;
   const searchHaystacks = new Map<string, string>();
   const searchInput = q<HTMLInputElement>("#browser-search", root);
   const searchClear = q<HTMLButtonElement>("#browser-search-clear", root);
+
+  // Statement text ships separately from the course index, so it loads on the
+  // first search only. The next search retries a failed fetch.
+  function loadSearchText(): Promise<void> {
+    searchTextPromise ??= fetchJson<{ problems: CourseSearchEntry[] }>(
+      `${BASE}/data/courses/${course}-search.json`,
+    )
+      .then((data) => {
+        for (const entry of data.problems) {
+          const base = searchHaystacks.get(entry.id) ?? "";
+          searchHaystacks.set(entry.id, `${base} ${entry.text}`.toLowerCase());
+        }
+      })
+      .catch(() => {
+        searchTextPromise = undefined;
+      });
+    return searchTextPromise;
+  }
 
   function syncControls(): void {
     for (const button of topicButtons) {
@@ -1020,11 +1044,12 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     });
     searchInput?.addEventListener("input", () => {
       window.clearTimeout(searchTimer);
-      searchTimer = window.setTimeout(() => {
+      searchTimer = window.setTimeout(async () => {
         const next = (searchInput.value ?? "").trim();
         if (searchClear) searchClear.hidden = !searchInput.value;
         if (next === state.query) return;
         state.query = next;
+        if (next) await loadSearchText();
         applyFilters();
         updateUrl();
       }, 250);
@@ -1140,7 +1165,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
       for (const entry of state.all) {
         searchHaystacks.set(
           entry.id,
-          `${entry.id} ${entry.label} ${entry.paperTitle} ${entry.topics.join(" ")} ${entry.text}`.toLowerCase(),
+          `${entry.id} ${entry.label} ${entry.paperTitle} ${entry.topics.join(" ")}`.toLowerCase(),
         );
       }
       const params = new URLSearchParams(window.location.search);
@@ -1189,6 +1214,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
               )
           : stored.attention;
       syncControls();
+      if (state.query) await loadSearchText();
       applyFilters(false);
       const initial =
         root.dataset.initialId || params.get("question") || hash || state.filtered[0]?.id;
