@@ -1143,13 +1143,27 @@ hr {
   gap: var(--space-1);
 }
 
+/* Short options use two columns. */
+.choices.two-col {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Row: enumeration column plus the text column. Columns size to content, so
+   every adjacent gap is exactly the shared column gap. */
 .choices button {
-  display: flex;
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  column-gap: 0.5em;
+  align-items: baseline;
   width: 100%;
-  gap: var(--space-2);
   text-align: left;
-  padding: var(--space-1) var(--space-2);
+  padding: 0.125em 0.5em;
   border: 1px solid var(--hair);
+}
+
+/* Boolean rows drop the key when it only repeats the text. */
+.choices button.keyless {
+  grid-template-columns: 1fr;
 }
 
 .choices button:hover {
@@ -1170,17 +1184,59 @@ hr {
   outline-color: var(--bg);
 }
 
-.choices button.wrong {
+/* Strikethrough on the option text only, never the key or control. */
+.choices button.wrong .choice-text {
   text-decoration: line-through;
 }
 
+/* A correct option that was not selected. */
+.choices button.missed {
+  outline: 2px dashed var(--ink);
+  outline-offset: -2px;
+}
+
+/* Key cell: enumeration left-aligned, control (CMCQ only) before it, with
+   the same gap token used everywhere else. */
 .choice-key {
-  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 0.5em;
   font-weight: 700;
 }
 
 .choice-text {
   min-width: 0;
+}
+
+/* Math inside an option starts at the text column, not the row edge. */
+.choice-text .katex-display {
+  margin: 0.35em 0;
+  text-align: left;
+}
+
+/* Checkbox control for multi-answer rows. */
+.control {
+  width: 0.75em;
+  height: 0.75em;
+  border: 1px solid var(--ink);
+  align-self: center;
+  position: relative;
+  flex: none;
+}
+
+.control::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  background: transparent;
+}
+
+.choices button.selected .control {
+  border-color: var(--bg);
+}
+
+.choices button.selected .control::after {
+  background: var(--bg);
 }
 
 .choice-actions {

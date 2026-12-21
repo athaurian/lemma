@@ -590,12 +590,27 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
 
   function choicesHtml(detail: ProblemSummaryPayload): string {
     if (!detail.choices.length) return "";
-    return `<ol class="choices" data-correct="${escapeAttr(JSON.stringify(detail.correctChoice))}">
+    const multi = Array.isArray(detail.correctChoice);
+    // Short options read better in two columns.
+    const short =
+      detail.choices.length > 1 && detail.choices.every((choice) => choice.source.length <= 20);
+    const classes = ["choices", multi ? "multi" : "", short ? "two-col" : ""]
+      .filter(Boolean)
+      .join(" ");
+    return `<ol class="${classes}" data-correct="${escapeAttr(JSON.stringify(detail.correctChoice))}">
       ${detail.choices
-        .map(
-          (choice) =>
-            `<li><button type="button" data-choice="${escapeAttr(choice.key)}"><span class="choice-key">${escapeHtml(choice.key)}.</span><span class="choice-text">${choice.html}</span></button></li>`,
-        )
+        .map((choice) => {
+          const keyless = choice.key.trim().toLowerCase() === choice.source.trim().toLowerCase();
+          const keyText = keyless ? "" : `${escapeHtml(choice.key)}.`;
+          const keyHtml = multi
+            ? `<span class="choice-key"><span class="control"></span>${keyText}</span>`
+            : keyless
+              ? ""
+              : `<span class="choice-key">${keyText}</span>`;
+          return `<li><button type="button" data-choice="${escapeAttr(choice.key)}"${
+            keyless && !multi ? ' class="keyless"' : ""
+          }>${keyHtml}<span class="choice-text">${choice.html}</span></button></li>`;
+        })
         .join("")}
     </ol>
     <div class="choice-actions"><button type="button" data-action="check-answer">Check answer</button><span class="choice-feedback" data-role="choice-feedback"></span></div>`;
@@ -892,10 +907,15 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
   function choose(button: HTMLButtonElement): void {
     const list = button.closest(".choices");
     if (!list) return;
-    for (const item of qa<HTMLButtonElement>("button[data-choice]", list)) {
-      item.classList.remove("selected", "correct", "wrong");
+    if (list.classList.contains("multi")) {
+      button.classList.toggle("selected");
+      button.classList.remove("correct", "wrong", "missed");
+    } else {
+      for (const item of qa<HTMLButtonElement>("button[data-choice]", list)) {
+        item.classList.remove("selected", "correct", "wrong");
+      }
+      button.classList.add("selected");
     }
-    button.classList.add("selected");
     const feedback = q<HTMLElement>('[data-role="choice-feedback"]', stage);
     if (feedback) feedback.textContent = "";
   }
@@ -911,17 +931,44 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     }
     const keys = correct == null ? [] : Array.isArray(correct) ? correct : [correct];
     const buttons = qa<HTMLButtonElement>("button[data-choice]", list);
-    const selected = buttons.find((button) => button.classList.contains("selected"));
+    const selected = buttons.filter((button) => button.classList.contains("selected"));
     const feedback = q<HTMLElement>('[data-role="choice-feedback"]', stage);
-    if (!selected) {
+    if (!selected.length) {
       if (feedback) feedback.textContent = "Select a choice first.";
+      return;
+    }
+    if (list.classList.contains("multi")) {
+      let right = 0;
+      let wrong = 0;
+      let missed = 0;
+      for (const button of buttons) {
+        const key = button.dataset.choice ?? "";
+        const isSelected = button.classList.contains("selected");
+        button.classList.remove("correct", "wrong", "missed");
+        if (isSelected && keys.includes(key)) {
+          button.classList.add("correct");
+          right += 1;
+        } else if (isSelected) {
+          button.classList.add("wrong");
+          wrong += 1;
+        } else if (keys.includes(key)) {
+          button.classList.add("missed");
+          missed += 1;
+        }
+      }
+      if (feedback) {
+        feedback.textContent =
+          right === keys.length && !wrong && !missed
+            ? "Correct."
+            : `Partially correct: ${right} of ${keys.length} correct options selected, ${missed} missed, ${wrong} wrong.`;
+      }
       return;
     }
     for (const button of buttons) {
       if (keys.includes(button.dataset.choice ?? "")) button.classList.add("correct");
     }
-    const ok = keys.includes(selected.dataset.choice ?? "");
-    if (!ok) selected.classList.add("wrong");
+    const ok = keys.includes(selected[0]?.dataset.choice ?? "");
+    if (!ok) selected[0]?.classList.add("wrong");
     if (feedback) feedback.textContent = ok ? "Correct." : "Incorrect.";
   }
 
