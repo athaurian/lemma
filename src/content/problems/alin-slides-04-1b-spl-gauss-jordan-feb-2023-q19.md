@@ -1,0 +1,70 @@
+---
+id: "alin-slides-04-1b-spl-gauss-jordan-feb-2023-q19"
+course: "alin"
+academic_year: "Unknown"
+term: "Unknown"
+assessment_type: "slides"
+assessment_title: "Slides Linear Algebra - Sistem Persamaan Linear (bagian 2) (04_1b SPL Gauss-Jordan, Feb 2023)"
+paper_slug: "alin-slides-04-1b-spl-gauss-jordan-feb-2023"
+question_number: 19
+question_label: "Post-test"
+points: null
+language: "id"
+topics:
+  - "linear-systems"
+difficulty: 3
+question_format: "open"
+verification: "self-derived"
+source_files:
+  - "npc-guide/semester-2/Alin/alin drive kak sean/PPT/04_1b SPL Gauss-Jordan  Feb 2023.pptx (slide 53)"
+rubric_files: []
+has_diagram: false
+has_illegible: false
+audit_notes:
+  - "The deck prints no academic year, term, or point weights, so those fields are Unknown or null."
+  - "Several requested examples cannot exist. An under-determined homogeneous system always has a free parameter, and a homogeneous system is never inconsistent. The solution explains this instead of inventing impossible examples."
+---
+
+## Problem
+
+Post-test.
+
+Jawablah pertanyaan berikut ini.
+
+Berikan masing-masing satu contoh spl tidak homogen under-determined yang:
+
+a. memiliki tepat 1 solusi
+b. memiliki tak hingga banyak solusi
+c. tidak konsisten
+
+Berikan masing-masing satu contoh spl homogen under-determined yang:
+
+a. memiliki tepat 1 solusi
+b. memiliki tak hingga banyak solusi
+c. tidak konsisten
+
+## Hint
+
+An under-determined system has more unknowns than equations. Compare the rank of the coefficient matrix with the number of unknowns before writing an example, and remember that a homogeneous system always has the trivial solution.
+
+## Solution
+
+Let $A$ be $m \times n$ with $m < n$.
+
+Non-homogeneous, $A\mathbf{x} = \mathbf{b}$:
+
+a. Impossible. If the system is consistent, then $\operatorname{rank}(A) \le m < n$, so there are $n - \operatorname{rank}(A) \ge 1$ free variables and infinitely many solutions.
+
+b. Example: $x + y = 1$, with $(x, y) = (1 - t,\ t)$ for every $t \in \mathbb{R}$.
+
+c. Example:
+$$\begin{aligned} x + y + z &= 1 \\ x + y + z &= 2 \end{aligned}$$
+The two equations contradict each other, so the system is inconsistent.
+
+Homogeneous, $A\mathbf{x} = \mathbf{0}$:
+
+a. Impossible. The zero vector always solves the system, and $m < n$ guarantees a free variable, hence nontrivial solutions too.
+
+b. Example: $x + y = 0$, with $(x, y) = (t,\ -t)$ for every $t \in \mathbb{R}$.
+
+c. Impossible. Every homogeneous system is consistent because $\mathbf{x} = \mathbf{0}$ is a solution.
