@@ -945,6 +945,17 @@ hr {
   padding-left: var(--space-3);
 }
 
+/* Rendered Markdown keeps its inner rhythm but not the outer paragraph margins. */
+.reference-statement > :first-child,
+.reference-excerpt > :first-child {
+  margin-top: 0;
+}
+
+.reference-statement > :last-child,
+.reference-excerpt > :last-child {
+  margin-bottom: 0;
+}
+
 .reference-open {
   font-size: 0.8rem;
 }
