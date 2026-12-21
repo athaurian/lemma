@@ -1,15 +1,15 @@
 {
-  "generated_at": "2026-12-21T02:58:57.451166+00:00",
+  "generated_at": "2026-12-21T04:05:14.139980+00:00",
   "stats": {
     "source_files": 835,
     "units_total": 575,
     "units_in_scope": 512,
-    "units_done": 330,
-    "problems_total": 19393,
+    "units_done": 336,
+    "problems_total": 19470,
     "verification": {
       "rubric-verified": 1475,
-      "computed-verified": 11999,
-      "self-derived": 5919
+      "computed-verified": 12047,
+      "self-derived": 5948
     },
     "diagrams": {
       "svg": 363,
@@ -6394,6 +6394,93 @@
     },
     {
       "id": "alin-slides-14-materi-ajar-4-2-hasil-kali-titik-januari-2023-1-q02"
+    },
+    {
+      "id": "alin-slides-15-materi-ajar-4-3-hasilkalisilang-persm-grs-bid-januari-2023-1-q07"
+    },
+    {
+      "id": "alin-slides-15-materi-ajar-4-3-hasilkalisilang-persm-grs-bid-januari-2023-1-q08"
+    },
+    {
+      "id": "alin-slides-16-materi-ajar-5-1-rvusubruang-januari-2023-1-q01"
+    },
+    {
+      "id": "alin-slides-16-materi-ajar-5-1-rvusubruang-januari-2023-1-q02"
+    },
+    {
+      "id": "alin-slides-16-materi-ajar-5-1-rvusubruang-januari-2023-1-q04"
+    },
+    {
+      "id": "alin-slides-16-materi-ajar-5-1-rvusubruang-januari-2023-1-q07"
+    },
+    {
+      "id": "alin-slides-16-materi-ajar-5-1-rvusubruang-januari-2023-1-q08"
+    },
+    {
+      "id": "alin-slides-16-materi-ajar-5-1-rvusubruang-januari-2023-1-q12"
+    },
+    {
+      "id": "alin-slides-17-materi-ajar-5-2-rvu-dependensi-januari-2023-1-q03"
+    },
+    {
+      "id": "alin-slides-18-materi-ajar-5-3-rvu-ruang-baris-kolom-null-januari-2023-1-q08"
+    },
+    {
+      "id": "alin-slides-18-materi-ajar-5-3-rvu-ruang-baris-kolom-null-januari-2023-1-q09"
+    },
+    {
+      "id": "alin-slides-19-5c-coll-row-null-26-27april2023-q02"
+    },
+    {
+      "id": "alin-slides-19-5c-coll-row-null-26-27april2023-q08"
+    },
+    {
+      "id": "alin-slides-19-5c-coll-row-null-26-27april2023-q14"
+    },
+    {
+      "id": "alin-slides-19-5c-coll-row-null-26-27april2023-q16"
+    },
+    {
+      "id": "alin-slides-19-5c-coll-row-null-26-27april2023-q18"
+    },
+    {
+      "id": "alin-slides-19-5c-coll-row-null-26-27april2023-q20"
+    },
+    {
+      "id": "alin-slides-20-materi-ajar-6-1-rhkd-fungsi-hasil-kali-dalam-jan-2023-1-q01"
+    },
+    {
+      "id": "alin-slides-20-materi-ajar-6-1-rhkd-fungsi-hasil-kali-dalam-jan-2023-1-q02"
+    },
+    {
+      "id": "alin-slides-20-materi-ajar-6-1-rhkd-fungsi-hasil-kali-dalam-jan-2023-1-q04"
+    },
+    {
+      "id": "alin-slides-20-materi-ajar-6-1-rhkd-fungsi-hasil-kali-dalam-jan-2023-1-q05"
+    },
+    {
+      "id": "alin-slides-20-materi-ajar-6-1-rhkd-fungsi-hasil-kali-dalam-jan-2023-1-q06"
+    },
+    {
+      "id": "alin-slides-20-materi-ajar-6-1-rhkd-fungsi-hasil-kali-dalam-jan-2023-1-q07"
+    },
+    {
+      "id": "alin-slides-20-materi-ajar-6-1-rhkd-fungsi-hasil-kali-dalam-jan-2023-1-q08"
+    },
+    {
+      "id": "alin-slides-20-materi-ajar-6-1-rhkd-fungsi-hasil-kali-dalam-jan-2023-1-q09"
+    },
+    {
+      "id": "alin-slides-20-materi-ajar-6-1-rhkd-fungsi-hasil-kali-dalam-jan-2023-1-q10"
+    },
+    {
+      "id": "alin-slides-20-materi-ajar-6-1-rhkd-fungsi-hasil-kali-dalam-jan-2023-1-q12"
+    },
+    {
+      "id": "alin-slides-20-materi-ajar-6-1-rhkd-fungsi-hasil-kali-dalam-jan-2023-1-q13"
+    },
+    {
+      "id": "alin-slides-20-materi-ajar-6-1-rhkd-fungsi-hasil-kali-dalam-jan-2023-1-q15"
     },
     {
       "id": "alin-uas-2020-q03"
@@ -25844,6 +25931,42 @@
     {
       "id": "alin-notes-materi-ajar-4-2-hasil-kali-titik-q13",
       "duplicate_of": "alin-slides-14-materi-ajar-4-2-hasil-kali-titik-januari-2023-1-q12"
+    },
+    {
+      "id": "alin-notes-materi-ajar-4-3-hasil-kali-silang-persamaan-parametrik-q06",
+      "duplicate_of": "alin-slides-15-materi-ajar-4-3-hasilkalisilang-persm-grs-bid-januari-2023-1-q06"
+    },
+    {
+      "id": "alin-notes-materi-ajar-5-1-rvu-dan-subruang-q06",
+      "duplicate_of": "alin-slides-16-materi-ajar-5-1-rvusubruang-januari-2023-1-q03"
+    },
+    {
+      "id": "alin-notes-materi-ajar-5-1-rvu-dan-subruang-q07",
+      "duplicate_of": "alin-slides-16-materi-ajar-5-1-rvusubruang-januari-2023-1-q04"
+    },
+    {
+      "id": "alin-notes-materi-ajar-5-1-rvu-dan-subruang-q14",
+      "duplicate_of": "alin-slides-16-materi-ajar-5-1-rvusubruang-januari-2023-1-q11"
+    },
+    {
+      "id": "alin-notes-materi-ajar-5-1-rvu-dan-subruang-q17",
+      "duplicate_of": "alin-slides-16-materi-ajar-5-1-rvusubruang-januari-2023-1-q14"
+    },
+    {
+      "id": "alin-notes-materi-ajar-5-3-rvu-ruang-baris-kolom-null-q04",
+      "duplicate_of": "alin-slides-18-materi-ajar-5-3-rvu-ruang-baris-kolom-null-januari-2023-1-q01"
+    },
+    {
+      "id": "alin-notes-materi-ajar-5-3-rvu-ruang-baris-kolom-null-q05",
+      "duplicate_of": "alin-slides-18-materi-ajar-5-3-rvu-ruang-baris-kolom-null-januari-2023-1-q02"
+    },
+    {
+      "id": "alin-notes-materi-ajar-5-3-rvu-ruang-baris-kolom-null-q14",
+      "duplicate_of": "alin-slides-18-materi-ajar-5-3-rvu-ruang-baris-kolom-null-januari-2023-1-q09"
+    },
+    {
+      "id": "alin-notes-materi-ajar-6-1-rhkd-fungsi-hkd-q16",
+      "duplicate_of": "alin-slides-20-materi-ajar-6-1-rhkd-fungsi-hasil-kali-dalam-jan-2023-1-q13"
     },
     {
       "id": "alin-npc-lk-04-q14",
