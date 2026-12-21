@@ -222,10 +222,14 @@ hr {
   gap: 0.35em;
 }
 
-/* The icon stays out of baseline alignment and shifts slightly down from
-   the line box center toward the text's visual center. */
+/* The icon stays out of baseline alignment and centers on the line box. */
 .icon-label > .icon {
   align-self: center;
+}
+
+/* CMU typeset sits slightly high against the label, so its icons shift down
+   toward the text's visual center. Merriweather requires no offset. */
+[data-type="cmu"] .icon-label > .icon {
   transform: translateY(0.06em);
 }
 
