@@ -60,6 +60,10 @@ function qa<T extends Element>(selector: string, root: ParentNode = document): T
   return [...root.querySelectorAll(selector)] as T[];
 }
 
+function sameItems<T>(a: T[], b: T[]): boolean {
+  return a.length === b.length && a.every((item, index) => item === b[index]);
+}
+
 function escapeHtml(value: unknown): string {
   return String(value ?? "")
     .replaceAll("&", "&amp;")
@@ -106,6 +110,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
   };
 
   let loadToken = 0;
+  let lastPreferences = preferences();
   let searchTimer: number | undefined;
   let searchTextPromise: Promise<void> | undefined;
   const searchHaystacks = new Map<string, string>();
@@ -1188,13 +1193,24 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
         return;
       }
       if (change.kind === "roadmap" || change.kind === "paper") return;
-      state.dedupe = change.preferences.dedupe;
-      state.types = change.preferences.types;
-      state.status = change.preferences.status;
-      state.verification = change.preferences.verification;
-      state.difficulty = change.preferences.difficulty;
-      state.years = change.preferences.years;
-      state.attention = change.preferences.attention;
+      const next = change.preferences;
+      const filtersUnchanged =
+        next.dedupe === lastPreferences.dedupe &&
+        next.status === lastPreferences.status &&
+        next.verification === lastPreferences.verification &&
+        sameItems(next.types, lastPreferences.types) &&
+        sameItems(next.difficulty, lastPreferences.difficulty) &&
+        sameItems(next.years, lastPreferences.years) &&
+        sameItems(next.attention, lastPreferences.attention);
+      lastPreferences = next;
+      if (filtersUnchanged) return;
+      state.dedupe = next.dedupe;
+      state.types = next.types;
+      state.status = next.status;
+      state.verification = next.verification;
+      state.difficulty = next.difficulty;
+      state.years = next.years;
+      state.attention = next.attention;
       syncControls();
       applyFilters();
     });
