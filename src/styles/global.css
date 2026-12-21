@@ -540,7 +540,9 @@ hr {
   line-height: 1.35;
 }
 
-.topic-option:hover {
+/* A selected topic is already emphasized by the inversion, so no underline
+   is added while the pointer is over it. */
+.topic-option:hover:not([aria-pressed="true"]) {
   text-decoration: underline;
 }
 
