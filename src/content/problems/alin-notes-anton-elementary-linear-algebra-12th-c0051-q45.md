@@ -1,0 +1,37 @@
+---
+id: "alin-notes-anton-elementary-linear-algebra-12th-c0051-q45"
+course: "alin"
+academic_year: "Unknown"
+term: "Unknown"
+assessment_type: "textbook"
+assessment_title: "Anton Elementary Linear Algebra - Section 1.4, Exercise Set 1.4"
+paper_slug: "alin-notes-anton-elementary-linear-algebra-12th-c0051-es14"
+question_number: 6
+question_label: "6"
+language: "en"
+topics:
+  - "matrix-algebra"
+difficulty: 1
+question_format: "open"
+verification: "computed-verified"
+verification_script: "pipeline/verify/alin-notes-anton-elementary-linear-algebra-12th-c0051-q45.py"
+source_files:
+  - "textbooks/alin/anton_elementary_linear_algebra_12th.pdf (p. 65)"
+rubric_files: []
+has_diagram: false
+---
+
+## Problem
+
+In Exercises 5-8, use Theorem 1.4.5 to compute the inverse of the matrix.
+
+6. $B=\begin{bmatrix}3&1\\5&2\end{bmatrix}$
+
+## Hint
+
+Apply the $2\times2$ inverse formula.
+
+## Solution
+
+$\det(B)=3\cdot2-1\cdot5=1$, so
+$$B^{-1}=\frac{1}{1}\begin{bmatrix}2&-1\\-5&3\end{bmatrix}=\begin{bmatrix}2&-1\\-5&3\end{bmatrix}.$$
