@@ -11,6 +11,7 @@ import type { Course } from "./courses";
 import { normalizeDisplayMath } from "./display-math";
 import { normalizeLetteredLists } from "./lettered-lists";
 import { assessmentLabel, TYPE_ORDER } from "./paper-types";
+import { stripRepeatedChoices } from "./statement-options";
 import { normalizeQuotes, smartQuotes } from "./typographic-quotes";
 
 export type { Course } from "./courses";
@@ -568,8 +569,13 @@ export async function solutionPayload(problem: Problem): Promise<{ id: string; s
 export async function summaryPayload(problem: Problem): Promise<ProblemSummaryPayload> {
   const d = problem.data;
   const sections = splitSections(problem.body ?? "");
+  // Options already render as buttons, so a trailing copy in the statement is dropped.
+  const statementSource = stripRepeatedChoices(
+    sections.problem,
+    d.choices.map((choice) => ({ key: choice.key, text: choice.text })),
+  );
   const [statement, hint, rubric, choices, references] = await Promise.all([
-    renderMd(sections.problem, { unwrapQuestionNumber: true }),
+    renderMd(statementSource, { unwrapQuestionNumber: true }),
     renderMd(sections.hint),
     renderMd(sections.rubric),
     Promise.all(
@@ -625,7 +631,7 @@ export async function summaryPayload(problem: Problem): Promise<ProblemSummaryPa
     duplicateOf: d.duplicate_of,
     auditNotes: d.audit_notes.map((note) => smartQuotes(note)),
     statement,
-    statementSource: sections.problem,
+    statementSource,
     hint,
     rubric,
   };
