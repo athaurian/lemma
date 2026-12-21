@@ -11,8 +11,8 @@
 //   3. Zero unrendered KaTeX error spans (.katex-error).
 //   4. All fonts and KaTeX assets are bundled locally (no CDN references).
 //   5. When ASTRO_BASE is set (GitHub Pages build), every root-relative URL
-//      in the built HTML carries the base prefix. File paths inside dist/
-//      are unaffected by the base, so existence checks strip it.
+//      in the built HTML carries the base prefix. The base does not affect
+//      file paths inside dist/, so existence checks strip it.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { extname, join, relative } from "node:path";
 import { gzipSync } from "node:zlib";
@@ -102,7 +102,7 @@ const coursesDir = join(DIST, "data", "courses");
 if (existsSync(coursesDir)) {
   for (const name of readdirSync(coursesDir).filter((n) => n.endsWith(".json"))) {
     // Budget the gzipped size, which is what the browser downloads.
-    // The raw JSON is several times larger as the corpus grows.
+    // The raw JSON is larger than the gzipped download as the corpus grows.
     const size = gzipSync(readFileSync(join(coursesDir, name))).length;
     if (size > 450 * KB) errors.push(`course index over budget: ${name} ${size} gzipped`);
   }
@@ -112,6 +112,8 @@ const assetsDir = join(DIST, "_astro");
 let assetSummary = "";
 if (existsSync(assetsDir)) {
   const assets = readdirSync(assetsDir);
+  const legacyFonts = assets.filter((name) => /\.(woff|ttf)$/.test(name));
+  if (legacyFonts.length) errors.push(`non-woff2 fonts shipped: ${legacyFonts.join(", ")}`);
   const total = (suffix) =>
     assets
       .filter((name) => name.endsWith(suffix))
@@ -136,7 +138,7 @@ if (existsSync(paperStubs)) {
 // 2. broken diagram links, in pages and in the on-demand question payloads.
 // Attribute URLs (img src in HTML, including JSON-escaped payload HTML) must
 // carry the base prefix when ASTRO_BASE is set. Raw Markdown occurrences such
-// as ![alt](/diagrams/x.png) appear in verbatim source text fields that are
+// as ![alt](/diagrams/x.png) occur in verbatim source text fields that are
 // never fetched, so only their existence in dist is checked.
 let diagramRefs = 0;
 const checkDiagramRef = (file, url, requireBase) => {

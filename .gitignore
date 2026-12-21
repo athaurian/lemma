@@ -15,6 +15,7 @@ pipeline/scripts/*
 !pipeline/scripts/verify_dist.mjs
 !pipeline/scripts/build_data.ts
 !pipeline/scripts/copy_data.ts
+!pipeline/scripts/optimize_assets.py
 !pipeline/scripts/subset_fonts.py
 !pipeline/scripts/stage_subset.ts
 !pipeline/scripts/run_verify.py

@@ -7,7 +7,7 @@
     "dev": "astro dev",
     "build": "bun pipeline/scripts/stage_subset.ts && bun run build:data && bun run build:ui",
     "build:data": "bun pipeline/scripts/build_data.ts",
-    "build:ui": "astro build && bun pipeline/scripts/copy_data.ts && python3 pipeline/scripts/subset_fonts.py",
+    "build:ui": "astro build && bun pipeline/scripts/copy_data.ts && python3 pipeline/scripts/subset_fonts.py && python3 pipeline/scripts/optimize_assets.py",
     "preview": "astro preview",
     "check": "astro check",
     "format": "biome format --write .",
