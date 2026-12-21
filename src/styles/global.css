@@ -427,6 +427,12 @@ hr {
   margin: 0 auto;
 }
 
+/* Prose pages: a centered column at a readable measure. */
+.reading {
+  max-width: 52ch;
+  margin-inline: auto;
+}
+
 /* ---------- home ---------- */
 .course-grid {
   display: grid;

@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+---
+
+<Base title="Lemma - About">
+  <div class="reading">
+    <header class="home-head">
+      <h1 class="page-title">About</h1>
+      <p class="page-sub">What the archive is, where its material comes from, and how it is made.</p>
+    </header>
+    <section class="audit-section">
+      <h2>The archive</h2>
+      <p>Lemma is an archive of mathematics learning materials for five courses, primarily from the Faculty of Computer Science, Universitas Indonesia (Fasilkom UI). It is a personal study archive, not a publication. The original wording, numbering, and structure are preserved. Individual problems are indexed so they can be searched, browsed, and studied on their own.</p>
+      <p>Every problem has a typeset solution, with an original solution from the source kept verbatim as a Rubric note.</p>
+    </section>
+
+    <section class="audit-section">
+      <h2>Sources</h2>
+      <p>Materials come from Fasilkom UI course archives, including SCeLE, course textbooks, lecture slides, open-access textbooks, and other references such as the MIT <em>Mathematics for Computer Science</em> notes. Source PDFs are read-only, and the extraction pipeline never modifies them.</p>
+      <p>Where a scan or print cannot be read with confidence, an <code>[ILLEGIBLE: ...]</code> marker names the file and page instead of guessing the missing symbol.</p>
+    </section>
+
+    <section class="audit-section">
+      <h2>How it was made</h2>
+      <p>An extraction pipeline reads the source PDFs unit by unit and transcribes each problem into a Markdown entry with LaTeX math and embedded figures, resuming from a manifest so unchanged sources are not processed again. The site is built with Astro as static pages, with no server behind it.</p>
+      <p>Every problem carries one verification tier, and the <a href={`${base}/help`}>Help page</a> explains what each one means. The <a href={`${base}/audit`}>audit page</a> collects items flagged for human review.</p>
+    </section>
+
+    <section class="audit-section">
+      <h2>Typography</h2>
+      <p>The interface is set in Merriweather. Geist Mono covers file names, ids, and code-like text. The Aa toggle switches to the CMU typography, using Latin Modern to match the Computer Modern style of the original documents. All fonts are bundled with the site, and no asset is loaded from a third party.</p>
+    </section>
+
+    <section class="audit-section">
+      <h2>Source code</h2>
+      <p>The repository is at <a href="https://github.com/athaurian/lemma">github.com/athaurian/lemma</a>. Reports are welcome as issues there, with the question id from the page address.</p>
+    </section>
+  </div>
+</Base>
