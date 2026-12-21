@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import { ArrowRight, BookOpen, Route } from '@lucide/astro';
 import { COURSE_IDS, COURSE_NAMES, coursesBySemester, type Course } from '../lib/courses';
 import { getProblems } from '../lib/problems';
+import { plural } from '../lib/plural';
 
 const counts = new Map<Course, number>();
 for (const course of COURSE_IDS) counts.set(course, (await getProblems(course)).length);
@@ -23,7 +24,7 @@ const groups = coursesBySemester();
         {group.courses.map((course) => (
           <section class="course-card">
             <h3>{COURSE_NAMES[course]}</h3>
-            <p class="course-count">{counts.get(course) ?? 0} questions</p>
+            <p class="course-count">{plural(counts.get(course) ?? 0, "question")}</p>
             <div class="course-actions">
               <a class="primary-link icon-label" href={`${base}/${course}`}><span>Questions</span><ArrowRight class="icon" /></a>
               <a class="icon-label" href={`${base}/${course}/papers`}><BookOpen class="icon" /><span>Papers</span></a>

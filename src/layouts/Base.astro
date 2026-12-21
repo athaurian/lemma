@@ -6,6 +6,7 @@ import CourseViewTabs, { type CourseView } from '../components/CourseViewTabs.as
 import { Download, Trash2, Upload, X } from '@lucide/astro';
 import { getCollection } from 'astro:content';
 import type { Course } from '../lib/problems';
+import { plural } from '../lib/plural';
 
 interface Props {
   title: string;
@@ -88,7 +89,7 @@ const corpusCount = (await getCollection('problems')).length.toLocaleString('en-
         </a>
         <a class="foot-link" href={`${base}/help`}>Help</a>
         <button type="button" class="foot-link" data-action="shortcuts">Shortcuts</button>
-        <span class="foot-count">{corpusCount} questions</span>
+        <span class="foot-count">{plural(corpusCount, "question")}</span>
       </div>
     </footer>
 

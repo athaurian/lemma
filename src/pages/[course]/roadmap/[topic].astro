@@ -11,6 +11,7 @@ import {
   renderMd,
   type Course,
 } from '../../../lib/problems';
+import { plural } from '../../../lib/plural';
 
 type RoadmapItem = { id: string; label: string; detail: string };
 type RoadmapGroup = { heading: string; items: RoadmapItem[] };
@@ -146,7 +147,7 @@ const outcomeHtml = (await renderMd(entry.outcome))
     <div>
       <h2>Archive coverage</h2>
       <p>
-        {inTopic.length} questions carry this topic tag ({primaryCount} as their primary topic).
+        {plural(inTopic.length, "question")} {inTopic.length === 1 ? "carries" : "carry"} this topic tag ({primaryCount} as primary).
       </p>
       <ul>
         {difficultySplit.map((row) => (

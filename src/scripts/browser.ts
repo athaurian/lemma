@@ -1,6 +1,7 @@
 import { courseOfId } from "../lib/course";
 import { courseName } from "../lib/courses";
 import { assessmentLabel, PAPER_TYPES, TYPE_ORDER } from "../lib/paper-types";
+import { plural } from "../lib/plural";
 import { fetchJson, prefetchJson, whenIdle } from "../lib/prefetch";
 import type {
   Course,
@@ -271,7 +272,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     const match = q<HTMLElement>("#filter-match", root);
     const count = q<HTMLElement>("#filter-match-count", root);
     if (count)
-      count.textContent = `${state.filtered.length} matched questions out of ${state.all.length} available questions`;
+      count.textContent = `${plural(state.filtered.length, "matched question")} out of ${plural(state.all.length, "available question")}`;
     if (match) match.hidden = !filtersActive();
   }
 
