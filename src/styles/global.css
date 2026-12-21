@@ -592,7 +592,9 @@ hr {
 
 .search-control input {
   width: 100%;
-  padding: var(--space-2) var(--space-7) var(--space-2) var(--space-3);
+  /* 0.4rem vertical padding balances the clear button's inset against its
+     0.25rem right offset. */
+  padding: 0.4rem var(--space-7) 0.4rem var(--space-3);
   border: 1px solid var(--ink);
   background: var(--bg);
   color: var(--ink);
