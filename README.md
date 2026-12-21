@@ -1,7 +1,7 @@
 <div align="center">
 <img src="public/favicon.svg" alt="Lemma monogram" width="128">
 
-# Lemma - Math Archive
+# Lemma - Math archive
 
 [![Calculus 1](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fathaurian.github.io%2Flemma%2Fdata%2Fcounts.json&query=%24.calc1&label=Calculus%201&style=flat-square&color=1f1f1f)](https://athaurian.github.io/lemma/calc1/)
 [![Discrete Mathematics 1](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fathaurian.github.io%2Flemma%2Fdata%2Fcounts.json&query=%24.dm1&label=Discrete%20Mathematics%201&style=flat-square&color=1f1f1f)](https://athaurian.github.io/lemma/dm1/)
@@ -14,16 +14,28 @@
 
 Hi. This is my math archive.
 
-It contains past-paper problems and typeset solutions for five university courses. Calculus 1 and Discrete Mathematics 1 cover material from after the midterm, while Linear Algebra, Calculus 2, and Discrete Mathematics 2 cover the entire semester. The scope for each course is outlined in "pipeline/scope.md".
+It gathers mathematics learning materials, primarily from courses at the Faculty of Computer Science, Universitas Indonesia (Fasilkom UI), and preserves them for the long term. Exams, quizzes, and other course materials are transcribed in full. The original wording, numbering, and structure are kept. Individual problems are also indexed so they can be searched, browsed, and studied independently.
 
-- **Sources:** the SCeLE course archive, the course textbooks, and the MIT _Mathematics for Computer Science_ notes.
-- **Stack:** Astro and KaTeX, strictly black and white, locally bundled Merriweather, Geist Mono, and Latin Modern fonts, no external assets.
-- **Browse:** search and filter by topic, type, status, and verification, with previous and next navigation and keyboard shortcuts.
-- **Papers and topics:** a paper index with per-paper question lists, and a Topics index with study roadmaps.
-- **Progress:** solved and flagged marks plus display preferences are stored in the browser and exportable as JSON.
-- **Verification:** every problem carries a verification badge, and `/audit` collects items flagged for human review.
+Every archived problem is accompanied by a typeset solution. When an original document includes a solution, it is also preserved verbatim as a Rubric Note, keeping the source material distinguishable from the accompanying solutions.
 
-## Local development
+Materials come from Fasilkom UI course archives, including SCeLE, course textbooks, lecture slides, open-access textbooks, and other educational references such as MIT's _Mathematics for Computer Science_ notes. The source documents remain the property of their authors, publishers, and institutions. This is a personal study archive, not a publication, and it is not intended for wide distribution. Rights holders can reach the maintainer through the repository.
+
+## Explore the archive
+
+- **Search and browse:** Find problems by keyword and filter by topic, material type, status, and verification. Navigate between problems with previous and next controls or keyboard shortcuts.
+- **Papers:** Browse the original materials through a document index, with a list of their individual questions.
+- **Topics:** Explore mathematical subjects through a topic index and study roadmaps.
+- **Solutions and notes:** Read typeset solutions alongside original Rubric Notes where available.
+- **Progress:** Mark problems as solved or flagged. Progress and display preferences are saved in your browser and can be exported as JSON.
+- **Verification:** Each problem has a verification status. Items flagged for human review are collected in the `/audit` view.
+
+## Course coverage
+
+The archive currently covers five university courses. Calculus 1 and Discrete Mathematics 1 cover material from after the midterm, while Linear Algebra, Calculus 2, and Discrete Mathematics 2 cover the entire semester.
+
+## For maintainers
+
+### Local development
 
 Requires Bun.
 
@@ -42,10 +54,10 @@ bun run preview
 
 Python 3, TeX, Poppler, and OCR are only needed to re-extract source material. See `pipeline/SCHEMA.md`.
 
-## Deployment
+### Deployment
 
-Every push to `main` deploys to GitHub Pages at https://athaurian.github.io/lemma/ through `.github/workflows/deploy.yml`.
+Every push to `main` deploys to GitHub Pages at <https://athaurian.github.io/lemma/> through `.github/workflows/deploy.yml`.
 
-## Archive extraction
+### Archive extraction
 
-The incremental pipeline under `pipeline/` extracts problems from read-only source PDFs and resumes from the manifest without reprocessing unchanged units. Contracts are in `pipeline/SCHEMA.md`, and subagent rules are in `pipeline/SUBAGENT_PROTOCOL.md`.
+The incremental extraction pipeline under `pipeline/` processes read-only source PDFs and resumes from its manifest without reprocessing unchanged units. Its contracts are documented in `pipeline/SCHEMA.md`, and subagent instructions are in `pipeline/SUBAGENT_PROTOCOL.md`.
