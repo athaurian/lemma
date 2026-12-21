@@ -40,6 +40,13 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: "Geist Mono";
+  src: url("../assets/fonts/geist-mono-variable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   color-scheme: light;
@@ -48,9 +55,10 @@
   --muted: #333333;
   --hair: #c9c9c9;
   --measure: 102ch;
+  --measure-question: 108ch;
   --sidebar: 18rem;
   --serif: "Merriweather", Georgia, serif;
-  --mono: "Merriweather", Georgia, serif;
+  --mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* spacing scale, 4px base with a 20px step for page rhythm */
   --space-0: 0;
@@ -63,6 +71,26 @@
   --space-7: 2rem;
   --space-8: 3rem;
   --space-9: 4rem;
+
+  /* Type scale: five UI steps around the 17px reading size. */
+  --text-xs: 0.75rem;
+  --text-sm: 0.85rem;
+  --text-md: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+
+  /* Line heights */
+  --leading-tight: 1.25;
+  --leading-ui: 1.35;
+  --leading-normal: 1.65;
+  --leading-prose: 1.85;
+
+  /* Control sizes */
+  --control-sm: 1.75rem;
+  --control: 2rem;
+  --control-lg: 2.5rem;
+
+  --skeleton: #e4e4e4;
 }
 
 [data-theme="dark"] {
@@ -71,6 +99,7 @@
   --ink: #ffffff;
   --muted: #cccccc;
   --hair: #555555;
+  --skeleton: #2b2b2b;
 }
 
 /* Typography toggle: data-type="cmu" restores the original Computer Modern
@@ -92,10 +121,6 @@
   display: inline;
 }
 
-[data-theme="dark"] .sk {
-  background: #2b2b2b;
-}
-
 * {
   box-sizing: border-box;
   border-radius: 0;
@@ -115,7 +140,7 @@ body {
   color: var(--ink);
   font-family: var(--serif);
   font-size: 17px;
-  line-height: 1.65;
+  line-height: var(--leading-normal);
   text-rendering: optimizeLegibility;
 }
 
@@ -128,6 +153,10 @@ a {
 
 a:hover {
   text-decoration-thickness: 2px;
+}
+
+h1 {
+  font-size: var(--text-xl);
 }
 
 button,
@@ -143,6 +172,13 @@ button {
   border: 0;
   padding: 0;
   cursor: pointer;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  width: var(--space-4);
+  height: var(--space-4);
+  margin: 0;
 }
 
 code,
@@ -221,7 +257,7 @@ hr {
 
 .brand {
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: var(--text-md);
   text-decoration: none;
   letter-spacing: 0.01em;
 }
@@ -240,7 +276,7 @@ hr {
   border: 1px solid transparent;
   color: var(--muted);
   text-decoration: none;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .utilities a:hover,
@@ -281,7 +317,7 @@ hr {
   padding: var(--space-1) 0;
   border-bottom: 2px solid transparent;
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
   text-decoration: none;
 }
 
@@ -327,7 +363,7 @@ hr {
   flex-wrap: wrap;
   gap: var(--space-5);
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .foot-link {
@@ -351,16 +387,16 @@ hr {
 }
 
 .page-title {
-  font-size: 1.5rem;
+  font-size: var(--text-xl);
   font-weight: 700;
   margin: 0 0 var(--space-1);
-  line-height: 1.25;
+  line-height: var(--leading-tight);
   text-wrap: balance;
 }
 
 .page-sub {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-md);
   margin: 0 0 var(--space-7);
 }
 
@@ -383,7 +419,7 @@ hr {
   margin: 0 0 var(--space-4);
   padding-bottom: var(--space-2);
   border-bottom: 1px solid var(--hair);
-  font-size: 1rem;
+  font-size: var(--text-md);
   font-weight: 700;
 }
 
@@ -397,14 +433,14 @@ hr {
 
 .course-card h3 {
   margin: 0;
-  font-size: 1.2rem;
-  line-height: 1.25;
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
 }
 
 .course-count {
   margin: 0;
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
 .course-actions {
@@ -412,7 +448,7 @@ hr {
   flex-wrap: wrap;
   gap: var(--space-2) var(--space-4);
   margin-top: var(--space-2);
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
 }
 
 .course-actions a {
@@ -456,7 +492,7 @@ hr {
   padding: var(--space-1) var(--space-2);
   border: 1px solid transparent;
   text-decoration: none;
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
 }
 
 .course-link:hover {
@@ -500,14 +536,14 @@ hr {
 .course-menu-heading {
   margin: var(--space-1) var(--space-3);
   color: var(--muted);
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
 }
 
 .course-menu-item {
   display: block;
   padding: var(--space-1) var(--space-3);
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
   text-decoration: none;
 }
 
@@ -532,7 +568,7 @@ hr {
 
 .sidebar-label {
   margin: 0 0 var(--space-2);
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   color: var(--muted);
 }
@@ -548,10 +584,10 @@ hr {
   gap: var(--space-2);
   width: 100%;
   text-align: left;
-  padding: var(--space-1) var(--space-2);
+  padding: 0.35rem var(--space-2);
   border-bottom: 1px solid var(--hair);
-  font-size: 0.85rem;
-  line-height: 1.35;
+  font-size: var(--text-sm);
+  line-height: var(--leading-ui);
 }
 
 /* A selected topic is already emphasized by the inversion, so no underline
@@ -570,7 +606,7 @@ hr {
 }
 
 .topic-count {
-  font-size: 0.72rem;
+  font-size: var(--text-xs);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -579,7 +615,7 @@ hr {
 .check-row {
   gap: var(--space-2);
   padding: var(--space-1) 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
 .check-row input {
@@ -592,6 +628,7 @@ hr {
 
 .search-control input {
   width: 100%;
+  height: var(--control-lg);
   /* 0.4rem vertical padding balances the clear button's inset against its
      0.25rem right offset. */
   padding: 0.4rem var(--space-7) 0.4rem var(--space-3);
@@ -599,7 +636,7 @@ hr {
   background: var(--bg);
   color: var(--ink);
   font: inherit;
-  font-size: 0.95rem;
+  font-size: var(--text-md);
   /* No focus outline: the sidebar edge clips it and the border stays visible. */
   outline: none;
 }
@@ -630,7 +667,7 @@ hr {
 
 .sidebar-hint {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   margin: var(--space-2) 0 0;
 }
 
@@ -645,7 +682,7 @@ hr {
   margin: 0 0 var(--space-1);
   padding: 0;
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   font-weight: 700;
 }
 
@@ -663,12 +700,12 @@ hr {
   align-items: center;
   gap: var(--space-2);
   width: 100%;
-  padding: 2px 0;
+  padding: calc(var(--space-1) / 2) 0;
 }
 
 .filter-match {
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
   margin: var(--space-4) 0 0;
 }
 
@@ -687,7 +724,7 @@ hr {
 .sidebar-roadmap-link {
   display: inline-block;
   margin-top: var(--space-2);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   font-weight: 700;
 }
 
@@ -711,7 +748,7 @@ hr {
 
 .question-progress {
   margin: 0;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   color: var(--muted);
   font-variant-numeric: tabular-nums;
 }
@@ -727,19 +764,20 @@ hr {
   /* Fixed so the toolbar does not reflow when the options populate. */
   width: 18rem;
   max-width: 18rem;
+  height: var(--control);
   border: 1px solid var(--hair);
   background: var(--bg);
   color: var(--ink);
   padding: var(--space-1) var(--space-1);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .icon-button {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 2rem;
-  height: 2rem;
+  width: var(--control);
+  height: var(--control);
   border: 1px solid transparent;
 }
 
@@ -760,7 +798,7 @@ hr {
 .question-context {
   margin: 0 0 var(--space-1);
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .context-link {
@@ -776,7 +814,7 @@ hr {
 /* ---------- one question ---------- */
 .question {
   /* Left-anchored in the panel, so a wider article extends to the right. */
-  max-width: 108ch;
+  max-width: var(--measure-question);
 }
 
 .question-head {
@@ -791,8 +829,8 @@ hr {
 
 .question-title {
   margin: 0;
-  font-size: 1.35rem;
-  line-height: 1.25;
+  font-size: var(--text-lg);
+  line-height: var(--leading-tight);
   text-wrap: balance;
 }
 
@@ -835,7 +873,7 @@ hr {
 
 .info-panel-head h2 {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-md);
 }
 
 .info-list {
@@ -850,7 +888,7 @@ hr {
   gap: var(--space-3);
   border-bottom: 1px solid var(--hair);
   padding: var(--space-1) 0;
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .info-row dt {
@@ -868,19 +906,19 @@ hr {
 
 .info-section {
   margin-top: var(--space-4);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
 .info-section h3 {
   margin: 0 0 var(--space-1);
   padding-bottom: var(--space-1);
   border-bottom: 1px solid var(--hair);
-  font-size: 0.9rem;
+  font-size: var(--text-md);
 }
 
 .info-section h4 {
   margin: var(--space-2) 0 var(--space-1);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .info-panel p {
@@ -906,7 +944,7 @@ hr {
 
 .reference-heading {
   margin: 0 0 var(--space-2);
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   font-weight: 400;
   color: var(--muted);
 }
@@ -925,7 +963,7 @@ hr {
   gap: var(--space-2);
   width: 100%;
   padding: var(--space-1) 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   text-align: left;
 }
 
@@ -936,7 +974,7 @@ hr {
 .reference-kind {
   padding: 0 var(--space-1);
   border: 1px solid var(--hair);
-  font-size: 0.7rem;
+  font-size: var(--text-xs);
   color: var(--muted);
 }
 
@@ -948,12 +986,12 @@ hr {
 
 .reference-panel {
   padding: var(--space-1) 0 var(--space-2) var(--space-6);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
 .reference-target-meta {
   margin: 0 0 var(--space-1);
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   color: var(--muted);
 }
 
@@ -975,12 +1013,12 @@ hr {
 }
 
 .reference-open {
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
 }
 
 .reference-source {
   margin: 0;
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   color: var(--muted);
   overflow-wrap: anywhere;
 }
@@ -1002,7 +1040,7 @@ hr {
 .meta-chip {
   border: 1px solid var(--hair);
   padding: var(--space-0) var(--space-1);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
 }
 
 .audit-warning {
@@ -1036,7 +1074,7 @@ hr {
 .problem-statement,
 .fold-body,
 .choice-text {
-  line-height: 1.85;
+  line-height: var(--leading-prose);
   overflow-wrap: break-word;
   text-wrap: pretty;
 }
@@ -1062,8 +1100,8 @@ hr {
   overflow-x: auto;
   border: 1px solid var(--hair);
   padding: var(--space-2) var(--space-3);
-  font-size: 0.82rem;
-  line-height: 1.45;
+  font-size: var(--text-sm);
+  line-height: var(--leading-ui);
 }
 
 /* Markdown tables render in statements and in folded notes alike. */
@@ -1289,7 +1327,7 @@ hr {
   flex-wrap: wrap;
   gap: var(--space-1) var(--space-3);
   margin: var(--space-1) 0 var(--space-4);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .choice-actions button {
@@ -1309,7 +1347,7 @@ hr {
   margin: var(--space-4) 0 var(--space-1);
   padding-top: var(--space-2);
   border-top: 1px solid var(--hair);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .question-actions button,
@@ -1346,7 +1384,7 @@ hr {
   margin: var(--space-3) 0;
   padding: var(--space-2) var(--space-3);
   border-left: 2px solid var(--ink);
-  font-size: 0.95rem;
+  font-size: var(--text-md);
 }
 
 .fold[hidden] {
@@ -1355,7 +1393,7 @@ hr {
 
 .fold-label {
   margin-bottom: var(--space-1);
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   font-weight: 700;
   color: var(--muted);
 }
@@ -1379,12 +1417,12 @@ hr {
 /* ---------- loading and empty states ---------- */
 .question-skeleton {
   /* Same content column as .question, so the layout does not shift on load. */
-  max-width: 72ch;
+  max-width: var(--measure-question);
   padding: var(--space-4) 0 var(--space-7);
 }
 
 .sk {
-  background: #e4e4e4;
+  background: var(--skeleton);
   animation: pulse 1.4s ease-in-out infinite;
 }
 
@@ -1484,7 +1522,7 @@ hr {
   padding: 0 var(--space-2) var(--space-2);
   border-bottom: 1px solid var(--ink);
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   font-weight: 700;
   text-align: left;
 }
@@ -1550,13 +1588,13 @@ hr {
 
 .paper-type-cell {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   white-space: nowrap;
 }
 
 .paper-count {
   color: var(--muted);
-  font-size: 0.78rem;
+  font-size: var(--text-sm);
   text-align: right;
   white-space: nowrap;
 }
@@ -1569,15 +1607,15 @@ hr {
 
 .paper-head h1 {
   margin: 0 0 var(--space-1);
-  font-size: 1.5rem;
-  line-height: 1.25;
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
   text-wrap: balance;
   overflow-wrap: anywhere;
 }
 
 .paper-meta {
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .summary-title a {
@@ -1591,12 +1629,12 @@ hr {
 
 .summary-meta {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
 }
 
 .summary-difficulty {
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   text-align: right;
   white-space: nowrap;
 }
@@ -1607,8 +1645,8 @@ hr {
 }
 
 .summary-marks .icon-button {
-  width: 1.75rem;
-  height: 1.75rem;
+  width: var(--control-sm);
+  height: var(--control-sm);
   color: var(--muted);
   vertical-align: middle;
 }
@@ -1634,12 +1672,12 @@ hr {
 .paper-progress {
   margin: 0;
   color: var(--muted);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
 }
 
 .paper-reviewed-toggle {
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   border-bottom: 1px solid var(--hair);
 }
 
@@ -1650,7 +1688,7 @@ hr {
 
 .paper-stale {
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
 }
 
 .topic-index {
@@ -1683,14 +1721,14 @@ hr {
 .topic-index .topic-kind {
   margin-left: var(--space-2);
   color: var(--muted);
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
   font-weight: 400;
   white-space: nowrap;
 }
 
 .topic-index .topic-count {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   white-space: nowrap;
 }
 
@@ -1703,7 +1741,7 @@ hr {
 }
 
 .roadmap-outcome h2 {
-  font-size: 1rem;
+  font-size: var(--text-md);
   margin: 0 0 var(--space-2);
 }
 
@@ -1714,7 +1752,7 @@ hr {
 
 .roadmap-progress {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-md);
   margin: 0 0 var(--space-6);
   min-height: 1.65em;
 }
@@ -1729,7 +1767,7 @@ hr {
 }
 
 .roadmap-facts h2 {
-  font-size: 1.05rem;
+  font-size: var(--text-md);
   margin: 0 0 var(--space-2);
 }
 
@@ -1747,18 +1785,18 @@ hr {
 }
 
 .roadmap-checklist-title {
-  font-size: 1.25rem;
+  font-size: var(--text-lg);
   margin: var(--space-7) 0 var(--space-1);
 }
 
 .roadmap-checklist-note {
   color: var(--muted);
-  font-size: 0.9rem;
+  font-size: var(--text-md);
   margin: 0 0 var(--space-6);
 }
 
 .roadmap-group h3 {
-  font-size: 1.05rem;
+  font-size: var(--text-md);
   margin: var(--space-7) 0 var(--space-3);
   border-bottom: 1px solid var(--hair);
   padding-bottom: var(--space-1);
@@ -1809,7 +1847,7 @@ hr {
 
 .roadmap-item-detail {
   color: var(--muted);
-  font-size: 0.92rem;
+  font-size: var(--text-md);
   margin-top: var(--space-1);
 }
 
@@ -1824,7 +1862,7 @@ hr {
 }
 
 .roadmap-pitfalls h2 {
-  font-size: 1.05rem;
+  font-size: var(--text-md);
   margin: 0 0 var(--space-3);
 }
 
@@ -1852,7 +1890,7 @@ hr {
 
 .roadmap-footnote {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
   margin-top: var(--space-4);
 }
 
@@ -1892,25 +1930,25 @@ hr {
 
 .overlay-head h2 {
   margin: 0;
-  font-size: 1rem;
+  font-size: var(--text-md);
 }
 
 .overlay-note {
   color: var(--muted);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
 .shortcut-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: var(--text-md);
 }
 
 .shortcut-table th {
   padding: 0 var(--space-2) var(--space-1);
   border-bottom: 1px solid var(--hair);
   color: var(--muted);
-  font-size: 0.75rem;
+  font-size: var(--text-xs);
   text-align: left;
 }
 
@@ -1932,7 +1970,7 @@ hr {
   flex-wrap: wrap;
   gap: var(--space-3);
   margin-top: var(--space-3);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
 .progress-actions button {
@@ -1947,7 +1985,7 @@ hr {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--mono);
-  font-size: 0.8rem;
+  font-size: var(--text-sm);
 }
 
 .toast {
@@ -1959,7 +1997,7 @@ hr {
   border: 1px solid var(--ink);
   padding: var(--space-2) var(--space-3);
   background: var(--bg);
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
 /* ---------- audit ---------- */
@@ -1970,14 +2008,14 @@ hr {
 .audit-section h2 {
   padding-bottom: var(--space-1);
   border-bottom: 1px solid var(--ink);
-  font-size: 1.05rem;
+  font-size: var(--text-md);
 }
 
 .audit-table {
   width: 100%;
   border-collapse: collapse;
   margin-bottom: var(--space-6);
-  font-size: 0.82rem;
+  font-size: var(--text-sm);
   /* Fixed layout keeps the column ratio independent of content length. */
   table-layout: fixed;
 }
@@ -2027,7 +2065,7 @@ hr {
 .audit-empty {
   color: var(--muted);
   font-style: italic;
-  font-size: 0.9rem;
+  font-size: var(--text-md);
 }
 
 .stat-grid {
@@ -2042,14 +2080,14 @@ hr {
   justify-content: space-between;
   border-bottom: 1px solid var(--hair);
   padding: var(--space-1) 0;
-  font-size: 0.88rem;
+  font-size: var(--text-sm);
 }
 
 .notice {
   border: 1px dashed var(--ink);
   padding: var(--space-2) var(--space-3);
   margin: var(--space-4) 0;
-  font-size: 0.85rem;
+  font-size: var(--text-sm);
 }
 
 /* ---------- desktop-only fallback ---------- */
@@ -2074,8 +2112,8 @@ hr {
 
 .desktop-only h1 {
   margin: 0 0 var(--space-2);
-  font-size: 1.5rem;
-  line-height: 1.25;
+  font-size: var(--text-xl);
+  line-height: var(--leading-tight);
   text-wrap: balance;
 }
 

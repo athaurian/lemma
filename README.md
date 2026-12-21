@@ -10,7 +10,7 @@ Hi. This is my math archive.
 It contains past-paper problems and typeset solutions for five university courses. Calculus 1 and Discrete Mathematics 1 cover material from after the midterm, while Linear Algebra, Calculus 2, and Discrete Mathematics 2 cover the entire semester. The scope for each course is outlined in "pipeline/scope.md".
 
 - **Sources:** the SCeLE course archive, the course textbooks, and the MIT _Mathematics for Computer Science_ notes.
-- **Stack:** Astro and KaTeX, strictly black and white, locally bundled Latin Modern fonts, no external assets.
+- **Stack:** Astro and KaTeX, strictly black and white, locally bundled Merriweather, Geist Mono, and Latin Modern fonts, no external assets.
 - **Browse:** search and filter by topic, type, status, and verification, with previous and next navigation and keyboard shortcuts.
 - **Papers and topics:** a paper index with per-paper question lists, and a Topics index with study roadmaps.
 - **Progress:** solved and flagged marks plus display preferences are stored in the browser and exportable as JSON.
