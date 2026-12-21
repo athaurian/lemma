@@ -765,7 +765,7 @@
   "dm2": {
   "number-theory": {
     "week": "Weeks 1-3",
-    "outcome": "Ketika dihadapkan pada permasalahan aritmetika modular, mahasiswa mampu: a. menjelaskan pentingnya mempelajari algoritma pembagian b. menjelaskan properti dan teorema terkait aritmetika modular c. menjelaskan kaitan aritmetika modular dengan permasalahan dalam bidang ilmu komputer",
+    "outcome": "Ketika dihadapkan pada permasalahan aritmetika modular, mahasiswa mampu: a. menjelaskan pentingnya mempelajari algoritma pembagian b. menjelaskan properti dan teorema terkait aritmetika modular c. menjelaskan kaitan aritmetika modular dengan permasalahan dalam bidang ilmu komputer.",
     "outcomeEn": "Given modular arithmetic problems: explain why the division algorithm matters, explain the properties and theorems of modular arithmetic, and explain how modular arithmetic connects to problems in computer science.",
     "prerequisites": [
       "Matematika Diskrit 1 material (proof methods), not a formal prerequisite"
@@ -855,7 +855,7 @@
   },
   "advanced-counting": {
     "week": "Weeks 4-7",
-    "outcome": "Jika diberikan sebuah deskripsi permasalahan terkait teknik berhitung lanjut (khususnya relasi rekurensi), mahasiswa mampu: a. memodelkan permasalahan tersebut ke dalam fungsi rekurensi matematis b. memahami bagaimana sebuah persamaan dapat dikatakan sebagai solusi dari sebuah fungsi rekurensi",
+    "outcome": "Jika diberikan sebuah deskripsi permasalahan terkait teknik berhitung lanjut (khususnya relasi rekurensi), mahasiswa mampu: a. memodelkan permasalahan tersebut ke dalam fungsi rekurensi matematis b. memahami bagaimana sebuah persamaan dapat dikatakan sebagai solusi dari sebuah fungsi rekurensi.",
     "outcomeEn": "Given a problem description in advanced counting (recurrence relations in particular): model the problem as a mathematical recurrence, and understand what makes an equation a solution of a recurrence.",
     "prerequisites": [
       "Matematika Diskrit 1 material (counting rules), not a formal prerequisite"
@@ -924,7 +924,7 @@
   },
   "relations": {
     "week": "Weeks 8-12",
-    "outcome": "Jika diberikan relasi pada sebuah himpunan (relasi dari suatu himpunan ke himpunan itu sendiri), dengan karakteristik tertentu mahasiswa mampu: a. menentukan kelas relasinya; b. membuat penutup relasinya c. membuat relasi ekivalen d. membuat relasi terurut",
+    "outcome": "Jika diberikan relasi pada sebuah himpunan (relasi dari suatu himpunan ke himpunan itu sendiri), dengan karakteristik tertentu mahasiswa mampu: a. menentukan kelas relasinya; b. membuat penutup relasinya c. membuat relasi ekivalen d. membuat relasi terurut.",
     "outcomeEn": "Given a relation on a set with certain characteristics: determine its class, build its closures, and construct equivalence and order relations.",
     "prerequisites": [
       "Matematika Diskrit 1 material (sets and functions), not a formal prerequisite"
@@ -1102,7 +1102,7 @@
   "calc2": {
   "derivative-and-integral-review": {
     "week": "Week 1",
-    "outcome": "Mahasiswa memahami konsep integral bentuk tak tentu",
+    "outcome": "Mahasiswa memahami konsep integral bentuk tak tentu.",
     "outcomeEn": "Understand the indefinite integral as the inverse of differentiation, and review the derivative and integral rules it relies on.",
     "prerequisites": [
       "Kalkulus 1 material (derivatives and integrals), referenced as background"
@@ -1191,7 +1191,7 @@
         "items": [
           {
             "id": "lhopital",
-            "label": "Apply l'H\\^opital to $0/0$ and $\\infty/\\infty$",
+            "label": "Apply l'Hôpital to $0/0$ and $\\infty/\\infty$",
             "detail": "Differentiate numerator and denominator separately, and only after confirming the form is indeterminate."
           },
           {
@@ -1223,7 +1223,7 @@
       }
     ],
     "pitfalls": [
-      "Using l'H\\^opital before checking that the limit is indeterminate.",
+      "Using l'Hôpital before checking that the limit is indeterminate.",
       "Splitting at a singularity and adding the two limits while one diverges: the integral $\\int_{-1}^{1} \\frac{1}{x} dx$ is not 0.",
       "Applying a comparison test without the required nonnegativity on both integrands."
     ]
@@ -1693,7 +1693,7 @@
   },
   "matrix-algebra": {
     "week": "Weeks 2-3",
-    "outcome": "Mahasiswa mampu melakukan operasi-operasi aritmetika (jumlahan dan perkalian dengan skalar)",
+    "outcome": "Mahasiswa mampu melakukan operasi-operasi aritmetika (jumlahan dan perkalian dengan skalar).",
     "outcomeEn": "Carry out matrix arithmetic, addition and scalar multiplication, and invert square matrices with elementary row operations.",
     "prerequisites": [
       "linear-systems"
@@ -1857,7 +1857,7 @@
   },
   "vectors-in-plane-and-space": {
     "week": "Weeks 4-5",
-    "outcome": "Mahasiswa mampu melakukan operasi-operasi jumlahan, perkalian dengan skalar, perkalian titik vektor pada bidang dan ruang (ruang vektor Euclid R^{2} dan R^{3}) baik secara aljabar maupun geometris.",
+    "outcome": "Mahasiswa mampu melakukan operasi-operasi jumlahan, perkalian dengan skalar, perkalian titik vektor pada bidang dan ruang (ruang vektor Euclid $R^{2}$ dan $R^{3}$) baik secara aljabar maupun geometris.",
     "outcomeEn": "Carry out vector addition, scalar multiplication, and dot products in the plane and in space, algebraically and geometrically.",
     "prerequisites": [],
     "textbooks": [

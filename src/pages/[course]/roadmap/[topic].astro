@@ -94,6 +94,10 @@ const renderedGroups = await Promise.all(
   })),
 );
 const renderedPitfalls = await Promise.all(entry.pitfalls.map((pitfall) => renderMd(pitfall)));
+const outcomeHtml = (await renderMd(entry.outcome))
+  .trim()
+  .replace(/^<p>/, '')
+  .replace(/<\/p>$/, '');
 ---
 
 <Base title={`${title} roadmap - ${COURSE_NAMES[course]}`} {course} view="topics">
@@ -104,7 +108,7 @@ const renderedPitfalls = await Promise.all(entry.pitfalls.map((pitfall) => rende
 
   <section class="roadmap-outcome">
     <h2>Syllabus outcome</h2>
-    <p>{entry.outcome}</p>
+    <p set:html={outcomeHtml} />
   </section>
 
   <p class="roadmap-progress" id="roadmap-progress" aria-live="polite">
