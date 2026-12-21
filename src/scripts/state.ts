@@ -7,7 +7,7 @@
 //
 // The `math_archive_state_v2` entry stores `version`, `progress` (problem id to
 // `solved` or `flagged`), `preferences` (`dedupe`, `types`, `status`,
-// `verification`, `theme`, `difficulty`, `years`, and `attention`), `papers`
+// `verification`, `theme`, `typography`, `difficulty`, `years`, and `attention`), `papers`
 // (paper slug to review state), and `roadmap` (roadmap item id to ticked).
 // Preference, paper, and roadmap fields are additive within version 2, so older
 // exports without them import cleanly and leave stored marks unchanged. The pre-v2 progress-only
@@ -19,6 +19,7 @@ export type ProgressMap = Record<string, ProgressStatus>;
 
 export type StatusFilter = "all" | "unseen" | "solved" | "flagged";
 export type ThemePreference = "light" | "dark";
+export type TypographyPreference = "merriweather" | "cmu";
 export type VerificationFilter = "all" | "verified" | "review";
 export type AttentionMarker = "illegible" | "rubric-typo" | "diagram-fallback" | "unverified";
 
@@ -35,6 +36,7 @@ export interface AppPreferences {
   status: StatusFilter;
   verification: VerificationFilter;
   theme: ThemePreference;
+  typography: TypographyPreference;
   difficulty: number[];
   years: string[];
   attention: AttentionMarker[];
@@ -73,6 +75,7 @@ export const DEFAULT_PREFERENCES: AppPreferences = {
   status: "all",
   verification: "all",
   theme: "light",
+  typography: "merriweather",
   difficulty: [],
   years: [],
   attention: [],
@@ -81,6 +84,7 @@ export const DEFAULT_PREFERENCES: AppPreferences = {
 const TYPE_FILTERS = ["exam", "quiz", "worksheet", "other"];
 const STATUS_FILTERS: StatusFilter[] = ["all", "unseen", "solved", "flagged"];
 const THEMES: ThemePreference[] = ["light", "dark"];
+const TYPOGRAPHIES: TypographyPreference[] = ["merriweather", "cmu"];
 const VERIFICATION_FILTERS: VerificationFilter[] = ["all", "verified", "review"];
 const DIFFICULTIES = [1, 2, 3];
 
@@ -161,12 +165,16 @@ export function parsePreferences(value: unknown): AppPreferences {
   const theme = THEMES.includes(record.theme as ThemePreference)
     ? (record.theme as ThemePreference)
     : DEFAULT_PREFERENCES.theme;
+  const typography = TYPOGRAPHIES.includes(record.typography as TypographyPreference)
+    ? (record.typography as TypographyPreference)
+    : DEFAULT_PREFERENCES.typography;
   return {
     dedupe: typeof record.dedupe === "boolean" ? record.dedupe : DEFAULT_PREFERENCES.dedupe,
     types,
     status,
     verification,
     theme,
+    typography,
     difficulty: parseDifficulty(record.difficulty),
     years: parseYears(record.years),
     attention: parseAttention(record.attention),

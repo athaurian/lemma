@@ -35,6 +35,9 @@ const corpusCount = (await getCollection('problems')).length.toLocaleString('en-
         if (themeState && themeState.preferences && themeState.preferences.theme === 'dark') {
           document.documentElement.dataset.theme = 'dark';
         }
+        if (themeState && themeState.preferences && themeState.preferences.typography === 'cmu') {
+          document.documentElement.dataset.type = 'cmu';
+        }
       } catch (error) {}
     </script>
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />

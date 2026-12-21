@@ -33,6 +33,13 @@
   font-style: normal;
   font-display: swap;
 }
+@font-face {
+  font-family: "Merriweather";
+  src: url("../assets/fonts/merriweather-variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
 
 :root {
   color-scheme: light;
@@ -42,8 +49,8 @@
   --hair: #c9c9c9;
   --measure: 102ch;
   --sidebar: 18rem;
-  --serif: "Latin Modern Roman", "Computer Modern Serif", Georgia, serif;
-  --mono: "Latin Modern Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --serif: "Merriweather", Georgia, serif;
+  --mono: "Merriweather", Georgia, serif;
 
   /* spacing scale, 4px base with a 20px step for page rhythm */
   --space-0: 0;
@@ -64,6 +71,13 @@
   --ink: #ffffff;
   --muted: #cccccc;
   --hair: #555555;
+}
+
+/* Typography toggle: data-type="cmu" restores the original Computer Modern
+   faces. The default scheme is Merriweather. */
+[data-type="cmu"] {
+  --serif: "Latin Modern Roman", "Computer Modern Serif", Georgia, serif;
+  --mono: "Latin Modern Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 
 .theme-icon-dark {

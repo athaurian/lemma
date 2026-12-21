@@ -84,8 +84,21 @@ function syncTheme(): void {
   button.setAttribute("aria-label", dark ? "Switch to light theme" : "Switch to dark theme");
 }
 
+function syncTypography(): void {
+  document.documentElement.dataset.type = preferences().typography;
+  const button = q<HTMLButtonElement>('[data-action="typography"]');
+  if (!button) return;
+  const cmu = preferences().typography === "cmu";
+  button.setAttribute("aria-pressed", String(cmu));
+  button.setAttribute(
+    "aria-label",
+    cmu ? "Use the Merriweather typography" : "Use the CMU typography",
+  );
+}
+
 function initGlobalActions(): void {
   syncTheme();
+  syncTypography();
   document.addEventListener("click", (event) => {
     const target = (event.target as HTMLElement).closest("[data-action]") as HTMLElement | null;
     if (!target) return;
@@ -109,6 +122,12 @@ function initGlobalActions(): void {
       case "theme":
         setPreferences({ theme: preferences().theme === "dark" ? "light" : "dark" });
         syncTheme();
+        break;
+      case "typography":
+        setPreferences({
+          typography: preferences().typography === "cmu" ? "merriweather" : "cmu",
+        });
+        syncTypography();
         break;
       case "progress-export": {
         const blob = new Blob([serializeState()], { type: "application/json" });
