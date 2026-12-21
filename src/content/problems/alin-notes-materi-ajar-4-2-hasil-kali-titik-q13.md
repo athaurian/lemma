@@ -1,0 +1,48 @@
+---
+id: "alin-notes-materi-ajar-4-2-hasil-kali-titik-q13"
+course: "alin"
+academic_year: "Unknown"
+term: "Unknown"
+assessment_type: "notes"
+assessment_title: "Aljabar Linear - Materi Ajar 4.2 Hasil Kali Titik"
+paper_slug: "alin-notes-materi-ajar-4-2-hasil-kali-titik"
+question_number: 13
+question_label: "Contoh 2: proyeksi ortogonal"
+points: null
+language: "id"
+topics:
+  - "inner-product-spaces"
+difficulty: 2
+question_format: "short-answer"
+verification: "computed-verified"
+verification_script: "pipeline/verify/alin-notes-materi-ajar-4-2-hasil-kali-titik-q13.py"
+source_files:
+  - "npc-guide/semester-2/Alin/alin drive kak sean/Aljabar Linear Farrel (2025／2026 Ganjil)/Materi/Annotated/Materi Ajar 4_2 Hasil Kali Titik.pdf (p. 24)"
+rubric_files: []
+has_diagram: false
+has_illegible: false
+audit_notes:
+  - "Worked example from the Hasil Kali Titik deck with the full answer printed on the slide. No rubric file exists."
+  - "Academic year and term are not printed on the slides."
+---
+
+## Problem
+
+Diberikan $\mathbf{u} = (1, 0, 0)$ dan $\mathbf{v} = (1, 1, 0)$. Tentukan: komponen $\mathbf{u}$ sepanjang $\mathbf{v}$ (proyeksi ortogonal $\mathbf{u}$ pada $\mathbf{v}$), dan komponen $\mathbf{u}$ tegak lurus $\mathbf{v}$.
+
+## Hint
+
+Use $\operatorname{proj}_{\mathbf{v}}\mathbf{u} = \dfrac{\mathbf{u}\cdot\mathbf{v}}{|\mathbf{v}|^2}\,\mathbf{v}$ for the parallel component, then subtract it from $\mathbf{u}$ for the perpendicular component.
+
+## Solution
+
+First compute the two quantities used by the formula:
+$$\mathbf{u}\cdot\mathbf{v} = 1\cdot 1 + 0\cdot 1 + 0\cdot 0 = 1, \qquad |\mathbf{v}|^2 = 1^2 + 1^2 + 0^2 = 2.$$
+
+The component of $\mathbf{u}$ along $\mathbf{v}$ is
+$$\operatorname{proj}_{\mathbf{v}}\mathbf{u} = \frac{\mathbf{u}\cdot\mathbf{v}}{|\mathbf{v}|^2}\,\mathbf{v} = \frac{1}{2}(1, 1, 0) = \left(\frac{1}{2}, \frac{1}{2}, 0\right).$$
+
+The component of $\mathbf{u}$ perpendicular to $\mathbf{v}$ is
+$$\mathbf{u} - \operatorname{proj}_{\mathbf{v}}\mathbf{u} = (1, 0, 0) - \left(\frac{1}{2}, \frac{1}{2}, 0\right) = \left(\frac{1}{2}, -\frac{1}{2}, 0\right).$$
+
+Check: $\left(\frac{1}{2}, -\frac{1}{2}, 0\right)\cdot(1, 1, 0) = 0$, so the second component is indeed perpendicular to $\mathbf{v}$, and the two components add back to $\mathbf{u}$.
