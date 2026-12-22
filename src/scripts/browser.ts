@@ -773,6 +773,28 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
     panel.dataset.loaded = "true";
   }
 
+  // Prefills a GitHub issue with the question's identifiers, so the report
+  // names the exact entry and where to find it.
+  function reportUrl(detail: ProblemSummaryPayload): string {
+    const permalink = `${BASE}/${detail.course}/questions/${detail.id}`;
+    const title = `Problem report: ${detail.id}`;
+    const body = [
+      "### What is wrong",
+      "",
+      "<!-- Describe the problem: wrong statement, broken math, missing diagram, bad metadata, ... -->",
+      "",
+      "### Question",
+      "",
+      `- ID: \`${detail.id}\``,
+      `- Course: ${courseName(detail.course)}`,
+      `- Paper: ${detail.paper.title}`,
+      `- Question: ${detail.label}`,
+      `- Permalink: \`${permalink}\``,
+    ].join("\n");
+    const params = new URLSearchParams({ title, body });
+    return `https://github.com/athaurian/lemma/issues/new?${params.toString()}`;
+  }
+
   function questionHtml(detail: ProblemSummaryPayload): string {
     const hasRubric = detail.rubric.trim().length > 0;
     const attention =
@@ -805,6 +827,7 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
         <button type="button" class="icon-label" data-action="solved" aria-pressed="false">${icon("circle-check")}<span data-status-label>Mark solved</span></button>
         <button type="button" class="icon-label" data-action="flagged" aria-pressed="false">${icon("flag")}<span data-status-label>Flag</span></button>
         ${urlMode === "query" ? `<a class="action-link icon-label" href="${BASE}/${course}/questions/${escapeAttr(detail.id)}">${icon("link-2")}<span>Permalink</span></a>` : ""}
+        <a class="action-link icon-label" href="${escapeAttr(reportUrl(detail))}" target="_blank" rel="noopener noreferrer">${icon("bug")}<span>Report</span></a>
       </div>
       ${foldHtml("hint", "Hint", detail.hint)}
       <div class="fold" data-fold-name="solution" hidden>

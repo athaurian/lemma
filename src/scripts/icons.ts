@@ -1,4 +1,5 @@
 import {
+  Bug,
   Check,
   ChevronLeft,
   ChevronRight,
@@ -20,6 +21,7 @@ import {
 } from "lucide";
 
 const ICONS = {
+  bug: Bug,
   check: Check,
   "chevron-left": ChevronLeft,
   "chevron-right": ChevronRight,
