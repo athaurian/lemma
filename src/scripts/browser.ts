@@ -16,6 +16,7 @@ import {
   toggleStatus,
   type VerificationFilter,
 } from "./state";
+import studyPromptTemplate from "./study-prompt.md?raw";
 
 const BASE = import.meta.env.BASE_URL.replace(/\/$/, "");
 
@@ -627,55 +628,31 @@ function initQuestionBrowser(root: HTMLElement, stage: HTMLElement): void {
 
   function studyPrompt(detail: ProblemSummaryPayload): string {
     const topics = detail.topics.map((slug) => state.topicTitles.get(slug) ?? slug);
-    const language = languageLabel(detail.language).toLowerCase();
-    const lines = [
-      "You are my study tutor for a university mathematics problem. Work through it with me interactively instead of handing me the solution.",
-      "",
-      "## Context",
-      `- Course: ${courseName(detail.course)}`,
-      `- Paper: ${detail.paper.title}`,
-      `- Question: ${detail.label}`,
-      `- Topics: ${topics.join(", ")}`,
-      `- Difficulty: ${detail.difficultyLabel}`,
-      `- Original language: ${languageLabel(detail.language)}`,
-      "",
-      "## Problem (verbatim source)",
-      fenceSource(detail.statementSource),
-    ];
-    if (detail.choices.length) {
-      lines.push(
-        "",
-        "## Answer options (verbatim source)",
-        fenceSource(detail.choices.map((choice) => `${choice.key}. ${choice.source}`).join("\n")),
-      );
-    }
-    lines.push(
-      "",
-      "## How to work with me",
-      "1. Restate the problem in your own words and confirm what is being asked before we start.",
-      "2. List the concepts and techniques the problem involves, from the most elementary to the most advanced.",
-      "3. Ask for my first step or attempt, then wait for my reply.",
-      "4. Respond to my attempt: confirm what is correct, point out the first error, and give a hint instead of the answer.",
-      "5. Increase the strength of your hints only when I ask or when I am clearly stuck.",
-      "6. If the problem has answer options, discuss why each option is plausible or not, without revealing which one is correct until I choose.",
-      "7. When I reach an answer, check it with me and summarize what I learned.",
-      "",
-      "## Potentially missing prerequisite knowledge",
-      "Treat this as the most important part of the session. Many mistakes in this kind of problem come from a gap in earlier material rather than from the problem itself. Before using any theorem, identity, definition, or technique, check whether I actually know it. If I might not, stop and teach the prerequisite first, with a definition, the intuition, and one worked micro-example. Do not assume I remember something just because it is standard.",
-      "",
-      "## Rules",
-      "- Do not give away the solution outright. Do not state the final answer unless I explicitly ask for it.",
-      "- Work one step at a time and keep the conversation interactive. End each turn with a question or a concrete task for me.",
-      "- If I ask for the full solution, give the reasoning step by step and explain why each step is valid, not just the result.",
-      "- Point out when my reasoning is wrong, and explain the misconception instead of just correcting it.",
-      "",
-      "## Response language",
-      `Respond in English even if the problem is written in another language (this one is ${language}). When the original text uses a term that is specific to its language, mention the original term next to the English one, so I learn the terminology in both languages rather than only in English.`,
-      "",
-      "## Formatting",
-      "Use Markdown. Write mathematics in LaTeX, with $...$ for inline math and $$...$$ for display equations.",
-    );
-    return lines.join("\n");
+    const language = languageLabel(detail.language);
+    // Ends with a blank line so the section slots in before the next heading
+    // when present, and disappears cleanly when absent.
+    const choices = detail.choices.length
+      ? `## Answer options (verbatim source)\n\n${fenceSource(
+          detail.choices.map((choice) => `${choice.key}. ${choice.source}`).join("\n"),
+        )}\n\n`
+      : "";
+    const values: Record<string, string> = {
+      course: courseName(detail.course),
+      paper: detail.paper.title,
+      question: detail.label,
+      topics: topics.join(", "),
+      difficulty: detail.difficultyLabel,
+      language,
+      languageLower: language.toLowerCase(),
+      statement: fenceSource(detail.statementSource),
+      choices,
+    };
+    // The statement is LaTeX, so a replacement string would interpret its `$`
+    // sequences. A function replacement inserts each value verbatim.
+    return studyPromptTemplate.replace(/\{\{(\w+)\}\}/g, (placeholder, name: string) => {
+      const value = values[name];
+      return value === undefined ? placeholder : value;
+    });
   }
 
   async function writeClipboard(text: string): Promise<boolean> {
